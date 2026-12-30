@@ -1,6 +1,6 @@
-/* Soya Russell Spotting Map — PWA Service Worker v3.1 */
-const SHELL_CACHE = "soya-shell-v3.1";
-const TILE_CACHE = "soya-tiles-v3.1";
+/* Soya Russell Spotting Map — PWA Service Worker v3.1.1 */
+const SHELL_CACHE = "soya-shell-v3.1.1";
+const TILE_CACHE = "soya-tiles-v3.1.1";
 const MAX_TILES = 180;
 
 const SHELL_ASSETS = [

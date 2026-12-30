@@ -14,8 +14,8 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://unpkg.com 'sha256-cD9BzqaxArusz7jpV99jUvetcsmiMiyJy9QSnpCJDkI=' 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH'; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://cyberjapandata.gsi.go.jp https://cyberjapandata2.gsi.go.jp https://*.basemaps.cartocdn.com https://unpkg.com https://fojbjqnbloytxbthgzlz.supabase.co; connect-src 'self' https://cyberjapandata2.gsi.go.jp https://fojbjqnbloytxbthgzlz.supabase.co; font-src 'self' data: https://unpkg.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self';" />
-<title>宗谷ラッセル 2026-27 確定スジ & 1:50,000 地形図ビューア v3.1</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://unpkg.com 'sha256-xZ16aLATs3Bch9gebGHK3quTkG8JnI+SjXApSeyPisY=' 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH'; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://cyberjapandata.gsi.go.jp https://cyberjapandata2.gsi.go.jp https://*.basemaps.cartocdn.com https://unpkg.com https://fojbjqnbloytxbthgzlz.supabase.co; connect-src 'self' https://cyberjapandata2.gsi.go.jp https://fojbjqnbloytxbthgzlz.supabase.co; font-src 'self' data: https://unpkg.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self';" />
+<title>宗谷ラッセル 2026-27 確定スジ & 1:50,000 地形図ビューア v3.1.1</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
       crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -982,6 +982,64 @@
     }
     .mbn-badge.show { display: inline-block; }
   }
+
+  /* =====================================================================
+   *  v3.1.1 HOTFIX CSS: Header Ellipsis, divIcon Letterboxes, Link Wrap, Feedback
+   * ===================================================================== */
+  .title-wrap { min-width: 0; flex: 1; overflow: hidden; }
+  .mobile-short-title { display: none; }
+
+  /* Bulletproof Letterbox Sizing inside Leaflet 0x0 divIcon containers */
+  .stn-letterbox { width: max-content !important; }
+  .sun-lbl-tag {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: max-content !important;
+    max-width: none !important;
+    line-height: 1.25;
+    padding: 3px 7px !important;
+  }
+  .sun-lbl-tag.cardinal { min-width: 22px; padding: 2px 5px !important; }
+
+  /* Modal Link Wrapping & Creator Contact Box (Fix GitHub URL Overflow) */
+  .modal-body a { overflow-wrap: anywhere; word-break: break-word; }
+  .creator-contact-box {
+    background: #1e293b; padding: 10px 12px; border-radius: 8px;
+    border: 1px solid #334155; margin-bottom: 12px;
+    display: flex; flex-direction: column; gap: 4px;
+    overflow: hidden; max-width: 100%;
+  }
+  .creator-contact-box div { overflow-wrap: anywhere; word-break: break-word; }
+  .creator-contact-box a { overflow-wrap: anywhere; word-break: break-all; }
+
+  /* 4-Tab Admin Center */
+  .adm-tabs.adm-tabs-4 { grid-template-columns: repeat(4, 1fr); }
+  .fb-cat-badge {
+    display: inline-block; font-size: 10px; font-weight: 800; padding: 1px 6px;
+    border-radius: 4px; background: rgba(56, 189, 248, 0.18); color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.45); margin-right: 4px;
+  }
+  .fb-cat-badge.bug { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); }
+  .fb-cat-badge.feature { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); }
+  .fb-cat-badge.spot { background: rgba(245, 158, 11, 0.18); color: #fde68a; border-color: rgba(245, 158, 11, 0.45); }
+
+  @media (max-width: 960px) {
+    /* Mobile Slim Header: Compact Title with Strict Zero-Overlap Flex Constraints */
+    .header { gap: 6px; overflow: hidden; }
+    .brand { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+    .title-wrap { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+    .title-wrap h1 { display: none !important; }
+    .mobile-short-title {
+      display: block !important;
+      font-size: 13px; font-weight: 800; color: #f8fafc;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .header-controls #btnOpenFeedback { display: none !important; }
+    .hdr-btn.date-pill { padding: 4px 7px; font-size: 11px; gap: 3px; flex-shrink: 0; }
+  }
 </style>
 </head>
 <body>
@@ -1016,6 +1074,7 @@
           <option value="tab" id="optRemTab">현재 탭만 유지</option>
           <option value="24h" id="optRem24h">24시간 기억</option>
           <option value="7d" id="optRem7d">7일 기억</option>
+          <option value="forever" id="optRemForever">상시 기억</option>
         </select>
       </div>
       <div class="gate-terms-row">
@@ -1049,7 +1108,8 @@
       <span class="de15-badge">DE15</span>
       <div class="title-wrap">
         <h1 id="hdrTitle">宗谷ラッセル 2026-27 確定スジ & 1:50,000 地形図ビューア</h1>
-        <div class="sub" id="hdrSub">v3 · NOAA 태양광량 · 5개 국어 · Google Maps 직결</div>
+        <div class="mobile-short-title" id="hdrMobileTitle">소야 러셀 26-27</div>
+        <div class="sub" id="hdrSub">v3.1.1 · 모바일 앱 UI · PWA 오프라인 설치 · Supabase 실시간 DB</div>
       </div>
     </div>
 
@@ -1114,6 +1174,7 @@
       <button class="hdr-btn icon-only adm-badge-btn" id="btnOpenPw" title="관리자 센터 (Supabase 인증)" style="display:none;">🛡</button>
       <button class="hdr-btn pwa-install-btn" id="btnPwaInstallHdr" title="앱으로 설치 (PWA)">📲 <span id="lblPwaInstallHdr">앱 설치</span></button>
       <button class="hdr-btn icon-only" id="btnHeaderLock" title="화면 즉시 잠금">🔒</button>
+      <button class="hdr-btn icon-only" id="btnOpenFeedback" title="피드백·오류 제보">💬</button>
       <button class="hdr-btn icon-only" id="btnOpenInfo" title="제작자 연락처 & 이용약관">ⓘ</button>
       <button class="hdr-btn icon-only mobile-only" id="btnMobileMoreHdr" title="메뉴">⋯</button>
     </div>
@@ -1474,10 +1535,11 @@
             <option value="zh-TW">🇹🇼 繁體中文</option>
           </select>
         </div>
-        <div class="md-grid-2">
+        <div class="md-grid-2" style="margin-bottom:7px;">
+          <button type="button" class="md-action blue" id="mdBtnFeedback">💬 피드백 · 오류 제보</button>
           <button type="button" class="md-action" id="mdBtnInfo">📜 제작자 · 이용약관</button>
-          <button type="button" class="md-action danger" id="mdBtnLock">🔒 화면 즉시 잠금</button>
         </div>
+        <button type="button" class="md-action danger" id="mdBtnLock" style="width:100%;">🔒 화면 즉시 잠금</button>
       </div>
     </div>
   </div>
@@ -1579,10 +1641,11 @@
         </div>
       </div>
 
-      <div class="adm-tabs">
-        <button type="button" class="adm-tab active" data-adm-tab="mod" id="admTabMod">📋 게시물 관리</button>
-        <button type="button" class="adm-tab" data-adm-tab="sync" id="admTabSync">☁️ DB · 이관</button>
-        <button type="button" class="adm-tab" data-adm-tab="gate" id="admTabGate">🔐 입장 잠금</button>
+      <div class="adm-tabs adm-tabs-4">
+        <button type="button" class="adm-tab active" data-adm-tab="mod" id="admTabMod">📋 게시물</button>
+        <button type="button" class="adm-tab" data-adm-tab="fb" id="admTabFb">💬 피드백</button>
+        <button type="button" class="adm-tab" data-adm-tab="sync" id="admTabSync">☁️ DB·이관</button>
+        <button type="button" class="adm-tab" data-adm-tab="gate" id="admTabGate">🔐 잠금</button>
       </div>
 
       <!-- Tab 1: Moderation -->
@@ -1594,6 +1657,15 @@
         </div>
         <input class="inp" id="admSearchInput" type="search" placeholder="작성자 · 제목 · 역 검색..." style="margin-bottom:8px;" />
         <div id="admModList" style="max-height:290px;overflow-y:auto;"></div>
+      </div>
+
+      <!-- Tab 1.5: User Feedback Inbox (Admin Only) -->
+      <div id="admPaneFb" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;">
+          <span style="font-size:11.5px;color:#94a3b8;" id="admFbSummary">접수된 피드백 조회 중...</span>
+          <button type="button" class="mini-btn" id="btnAdmFbRefresh">🔄 새로고침</button>
+        </div>
+        <div id="admFbList" style="max-height:310px;overflow-y:auto;"></div>
       </div>
 
       <!-- Tab 2: Cloud Sync & Local Migration -->
@@ -1667,7 +1739,7 @@
     <div class="modal-body">
       <!-- C4: ICS Export -->
       <div class="pw-section">
-        <h4 id="icsSecTitle">📆 C4. 선택 운행일 스지 → 스마트폰 캘린더 (.ics)</h4>
+        <h4 id="icsSecTitle">📆 선택 운행일 스지 → 스마트폰 캘린더 (.ics)</h4>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;color:#94a3b8;">
           <span id="icsDateLabel">기준일: 2027-02-05</span>
           <select class="lang-select" id="icsDateMode">
@@ -1686,12 +1758,53 @@
 
       <!-- F6: Offline Pocket Suji Card -->
       <div class="pw-section" style="margin-bottom:0;">
-        <h4 id="pocketSecTitle">🖨 F6. 오프라인 생존용 포켓 스지 카드 (인쇄 / 스마트폰 잠금화면 PNG)</h4>
+        <h4 id="pocketSecTitle">🖨 오프라인 생존용 포켓 스지 카드 (인쇄 / 스마트폰 잠금화면 PNG)</h4>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button class="submit-btn" type="button" id="btnPrintPocket" style="flex:1;">🖨 A4 인쇄 / PDF 저장</button>
           <button class="submit-btn" type="button" id="btnPngPocket" style="flex:1;background:linear-gradient(135deg,#059669,#0d9488);">🖼 스마트폰용 PNG 저장 (1080×1920)</button>
         </div>
         <div class="pocket-preview" id="pocketPreview"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- v3.1.1 User Feedback & Bug Report Modal -->
+<div class="modal-backdrop" id="feedbackModal" style="z-index:2600;">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-head">
+      <h3 id="fbModalTitle">💬 이용자 피드백 · 오류 제보</h3>
+      <button type="button" class="icon-btn" data-close="feedbackModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:11.5px;color:#94a3b8;margin-bottom:10px;" id="fbModalDesc">
+        버그 제보, UI 개선 아이디어, 시각표·촬영 포인트 제보를 남겨주시면 개발자에게 바로 전달됩니다. (접수 내용은 관리자만 열람합니다.)
+      </p>
+      <form class="memo-form" id="feedbackForm" style="margin:0;border:none;padding:0;background:none;">
+        <select class="sel" id="fbCategory" aria-label="Feedback Category">
+          <option value="bug" id="optFbBug">🐛 버그 · 화면 깨짐 제보</option>
+          <option value="feature" id="optFbFeat">💡 기능 개선 제안</option>
+          <option value="spot" id="optFbSpot">🚂 시각표 · 촬영 포인트 제보</option>
+          <option value="other" id="optFbOther">❓ 기타 문의</option>
+        </select>
+        <div class="form-row">
+          <input class="inp" id="fbAuthor" type="text" maxlength="60" placeholder="닉네임 (선택·익명 가능)" />
+          <input class="inp" id="fbContact" type="text" maxlength="120" placeholder="회신 연락처 (선택·이메일 등)" />
+        </div>
+        <textarea class="txt" id="fbMessage" required maxlength="2000" style="min-height:95px;" placeholder="내용을 입력해 주세요... *"></textarea>
+        <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#cbd5e1;cursor:pointer;">
+          <input type="checkbox" id="fbIncludeMeta" checked />
+          <span id="lblFbIncludeMeta">현재 앱 버전·화면 크기·선택 노선 정보 자동 첨부 (오류 확인용)</span>
+        </label>
+        <button class="submit-btn" type="submit" id="btnFbSubmit">📨 피드백 전송하기</button>
+        <div class="pw-msg" id="fbStatusMsg"></div>
+      </form>
+      <div id="fbFallbackBox" style="display:none;margin-top:8px;padding:9px;border-radius:8px;background:#131d31;border:1px solid #334155;">
+        <div style="font-size:11px;color:#fde68a;margin-bottom:7px;" id="fbFallbackText"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <a class="mini-btn" id="btnFbMailto" href="#" style="flex:1;text-align:center;padding:6px 8px;border-color:#38bdf8;color:#bae6fd;">📧 이메일로 보내기</a>
+          <button type="button" class="mini-btn" id="btnFbCopy" style="flex:1;padding:6px 8px;">📋 내용 복사</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1706,7 +1819,7 @@ const CREATOR_CONFIG = {
   handle: "@le2eseojun",
   email: "seojunlee@chungbuk.ac.kr",
   github: "https://github.com/le2eseojun/soya_russell_spotting_map_v1",
-  version: "v3.1 (Mobile App UI · Installable PWA · Supabase Cloud DB)"
+  version: "v3.1.1 (Hotfix · Feedback · Letterbox Fix · Mobile PWA)"
 };
 
 /* =====================================================================
@@ -1743,7 +1856,7 @@ function _safeMail(raw) {
 const I18N = {
   ko: {
     title: "宗谷ラッセル 2026-27 確定スジ & 1:50,000 地形図ビューア",
-    sub: "v3.1 · 모바일 앱 UI · PWA 오프라인 설치 · Supabase 실시간 DB",
+    sub: "v3.1.1 · 모바일 앱 UI · PWA 오프라인 설치 · Supabase 실시간 DB",
     opsLabel: "운용조회",
     galleryBtn: "작례·메모",
     tabDay1: "1일차 하행",
@@ -1805,7 +1918,7 @@ const I18N = {
         <span><strong>정식 이용약관 (제1조~제8조)</strong></span>
         <span>개정일: 2026-12-31 · ${_esc(CREATOR_CONFIG.version)}</span>
       </div>
-      <div style="background:#1e293b;padding:10px;border-radius:8px;border:1px solid #334155;margin-bottom:12px;">
+      <div class="creator-contact-box">
         <div style="font-weight:800;color:#38bdf8;margin-bottom:4px;">제작자 연락처 (Creator Contact)</div>
         <div><strong>제작자:</strong> ${_esc(CREATOR_CONFIG.name)} (${_esc(CREATOR_CONFIG.handle)})</div>
         <div><strong>이메일:</strong> <a href="${_esc(_safeMail(CREATOR_CONFIG.email))}">${_esc(CREATOR_CONFIG.email)}</a></div>
@@ -1846,7 +1959,7 @@ const I18N = {
   },
   en: {
     title: "Soya Russell 2026-27 Confirmed Diagram & 1:50,000 Topo Viewer",
-    sub: "v3.1 · Mobile App UI · Installable PWA · Supabase Cloud DB",
+    sub: "v3.1.1 · Mobile App UI · Installable PWA · Supabase Cloud DB",
     opsLabel: "Ops Lookup",
     galleryBtn: "Samples & Notes",
     tabDay1: "Day 1 Down",
@@ -1908,7 +2021,7 @@ const I18N = {
         <span><strong>Formal Terms of Use (Articles 1–8)</strong></span>
         <span>Updated: 2026-12-31 · ${_esc(CREATOR_CONFIG.version)}</span>
       </div>
-      <div style="background:#1e293b;padding:10px;border-radius:8px;border:1px solid #334155;margin-bottom:12px;">
+      <div class="creator-contact-box">
         <div style="font-weight:800;color:#38bdf8;margin-bottom:4px;">Creator Contact</div>
         <div><strong>Creator:</strong> ${_esc(CREATOR_CONFIG.name)} (${_esc(CREATOR_CONFIG.handle)})</div>
         <div><strong>Email:</strong> <a href="${_esc(_safeMail(CREATOR_CONFIG.email))}">${_esc(CREATOR_CONFIG.email)}</a></div>
@@ -1949,7 +2062,7 @@ const I18N = {
   },
   ja: {
     title: "宗谷ラッセル 2026-27 確定スジ & 1:50,000 地形図ビューア",
-    sub: "v3.1 · モバイルアプリUI · PWAオフライン対応 · Supabase連携",
+    sub: "v3.1.1 · モバイルアプリUI · PWAオフライン対応 · Supabase連携",
     opsLabel: "運用照会",
     galleryBtn: "作例・メモ",
     tabDay1: "1日目 下り",
@@ -2011,7 +2124,7 @@ const I18N = {
         <span><strong>利用規約（第1条〜第8条）</strong></span>
         <span>改定日: 2026-12-31 · ${_esc(CREATOR_CONFIG.version)}</span>
       </div>
-      <div style="background:#1e293b;padding:10px;border-radius:8px;border:1px solid #334155;margin-bottom:12px;">
+      <div class="creator-contact-box">
         <div style="font-weight:800;color:#38bdf8;margin-bottom:4px;">制作者連絡先</div>
         <div><strong>制作者:</strong> ${_esc(CREATOR_CONFIG.name)} (${_esc(CREATOR_CONFIG.handle)})</div>
         <div><strong>メール:</strong> <a href="${_esc(_safeMail(CREATOR_CONFIG.email))}">${_esc(CREATOR_CONFIG.email)}</a></div>
@@ -2052,7 +2165,7 @@ const I18N = {
   },
   "zh-CN": {
     title: "宗谷除雪列车 2026-27 确定时刻 & 1:50,000 地形图浏览器",
-    sub: "v3.1 · 移动端App界面 · PWA离线安装 · Supabase云端DB",
+    sub: "v3.1.1 · 移动端App界面 · PWA离线安装 · Supabase云端DB",
     opsLabel: "运用查询",
     galleryBtn: "样片·笔记",
     tabDay1: "第1天 下行",
@@ -2114,7 +2227,7 @@ const I18N = {
         <span><strong>正式使用条款（第1条至第8条）</strong></span>
         <span>修订日期: 2026-12-31 · ${_esc(CREATOR_CONFIG.version)}</span>
       </div>
-      <div style="background:#1e293b;padding:10px;border-radius:8px;border:1px solid #334155;margin-bottom:12px;">
+      <div class="creator-contact-box">
         <div style="font-weight:800;color:#38bdf8;margin-bottom:4px;">制作者联系方式</div>
         <div><strong>制作者:</strong> ${_esc(CREATOR_CONFIG.name)} (${_esc(CREATOR_CONFIG.handle)})</div>
         <div><strong>邮箱:</strong> <a href="${_esc(_safeMail(CREATOR_CONFIG.email))}">${_esc(CREATOR_CONFIG.email)}</a></div>
@@ -2155,7 +2268,7 @@ const I18N = {
   },
   "zh-TW": {
     title: "宗谷除雪列車 2026-27 確定時刻 & 1:50,000 地形圖檢視器",
-    sub: "v3.1 · 行動端App介面 · PWA離線安裝 · Supabase雲端DB",
+    sub: "v3.1.1 · 行動端App介面 · PWA離線安裝 · Supabase雲端DB",
     opsLabel: "運用查詢",
     galleryBtn: "作例·筆記",
     tabDay1: "第1天 下行",
@@ -2217,7 +2330,7 @@ const I18N = {
         <span><strong>正式使用條款（第1條至第8條）</strong></span>
         <span>修訂日期: 2026-12-31 · ${_esc(CREATOR_CONFIG.version)}</span>
       </div>
-      <div style="background:#1e293b;padding:10px;border-radius:8px;border:1px solid #334155;margin-bottom:12px;">
+      <div class="creator-contact-box">
         <div style="font-weight:800;color:#38bdf8;margin-bottom:4px;">製作者聯絡方式</div>
         <div><strong>製作者:</strong> ${_esc(CREATOR_CONFIG.name)} (${_esc(CREATOR_CONFIG.handle)})</div>
         <div><strong>信箱:</strong> <a href="${_esc(_safeMail(CREATOR_CONFIG.email))}">${_esc(CREATOR_CONFIG.email)}</a></div>
@@ -3020,7 +3133,7 @@ const customPinLayer = L.layerGroup().addTo(map);
 
 const trainIcon = L.divIcon({
   className: "",
-  html: `<div style="background:#dc2626;color:#fff;font-weight:900;font-size:10px;padding:3px 6px;border-radius:6px;border:2px solid #fef08a;box-shadow:0 0 12px rgba(220,38,38,0.85);white-space:nowrap;transform:translate(-50%,-50%);">🚂 DE15</div>`,
+  html: `<div style="display:inline-flex;align-items:center;gap:3px;width:max-content;background:#dc2626;color:#fff;font-weight:900;font-size:10px;padding:3px 6px;border-radius:6px;border:2px solid #fef08a;box-shadow:0 0 12px rgba(220,38,38,0.85);white-space:nowrap;transform:translate(-50%,-50%);">🚂 DE15</div>`,
   iconSize: [0, 0]
 });
 const trainMarker = L.marker([43.76268, 142.35842], { icon: trainIcon, zIndexOffset: 2000 }).addTo(map);
@@ -3644,7 +3757,7 @@ function renderCustomPins() {
   state.pins.forEach(p => {
     const icon = L.divIcon({
       className: "",
-      html: `<div style="background:#059669;color:#fff;font-weight:800;font-size:11px;padding:3px 7px;border-radius:6px;border:1.5px solid #a7f3d0;box-shadow:0 3px 10px rgba(0,0,0,0.6);white-space:nowrap;transform:translate(-50%,-100%);">📌 ${escapeHtml(p.title)}</div>`,
+      html: `<div style="display:inline-flex;align-items:center;gap:3px;width:max-content;background:#059669;color:#fff;font-weight:800;font-size:11px;padding:3px 7px;border-radius:6px;border:1.5px solid #a7f3d0;box-shadow:0 3px 10px rgba(0,0,0,0.6);white-space:nowrap;transform:translate(-50%,-100%);">📌 ${escapeHtml(p.title)}</div>`,
       iconSize: [0, 0]
     });
     const marker = L.marker([p.lat, p.lng], { icon }).addTo(customPinLayer);
@@ -4016,7 +4129,7 @@ document.getElementById("pinForm").addEventListener("submit", async e => {
 // C5: Unified JSON Export / Import (Memos + Pins + Settings + Optional Hashes)
 document.getElementById("btnExportJson").addEventListener("click", () => {
   const payload = {
-    version: "3.1",
+    version: "3.1.1",
     exportedAt: new Date().toISOString(),
     settings: {
       lang: state.lang,
@@ -4091,6 +4204,7 @@ document.getElementById("inpImportJson").addEventListener("change", e => {
       if (typeof applyV206I18n === "function") applyV206I18n();
       if (typeof applyV3I18n === "function") applyV3I18n();
       if (typeof applyV31I18n === "function") applyV31I18n();
+  if (typeof applyV311I18n === "function") applyV311I18n();
       renderRouteAndTimeline();
       renderRightPanel();
       renderCustomPins();
@@ -4176,6 +4290,7 @@ const GATE_I18N = {
     remTab: "현재 탭만 유지",
     rem24h: "24시간 기억",
     rem7d: "7일 기억",
+    remForever: "상시 기억",
     cooldownMsg: "5회 연속 오입력으로 잠겼습니다. {s}초 후 다시 시도하세요.",
     attemptsLeft: " ({n}/5회 실패)",
     pwModalTitle: "🔐 보안 · 비밀번호 설정",
@@ -4212,6 +4327,7 @@ const GATE_I18N = {
     remTab: "This tab only",
     rem24h: "Remember 24h",
     rem7d: "Remember 7 days",
+    remForever: "Remember permanently",
     cooldownMsg: "Too many failed attempts. Try again in {s}s.",
     attemptsLeft: " ({n}/5 failed)",
     pwModalTitle: "🔐 Security & Password Settings",
@@ -4248,6 +4364,7 @@ const GATE_I18N = {
     remTab: "このタブのみ",
     rem24h: "24時間記憶",
     rem7d: "7日間記憶",
+    remForever: "常に記憶",
     cooldownMsg: "5回連続で誤入力されたためロック中です。あと{s}秒お待ちください。",
     attemptsLeft: " ({n}/5回失敗)",
     pwModalTitle: "🔐 セキュリティ・パスワード設定",
@@ -4284,6 +4401,7 @@ const GATE_I18N = {
     remTab: "仅当前标签页",
     rem24h: "记住 24 小时",
     rem7d: "记住 7 天",
+    remForever: "永久记住",
     cooldownMsg: "连续输错 5 次，已临时锁定，请 {s} 秒后重试。",
     attemptsLeft: "（已失败 {n}/5 次）",
     pwModalTitle: "🔐 安全与密码设置",
@@ -4320,6 +4438,7 @@ const GATE_I18N = {
     remTab: "僅限目前分頁",
     rem24h: "記住 24 小時",
     rem7d: "記住 7 天",
+    remForever: "永久記住",
     cooldownMsg: "連續輸入錯誤 5 次，已暫時鎖定，請 {s} 秒後再試。",
     attemptsLeft: "（已失敗 {n}/5 次）",
     pwModalTitle: "🔐 安全與密碼設定",
@@ -4405,6 +4524,7 @@ function applyGateI18n() {
   document.getElementById("optRemTab").textContent = gt("remTab");
   document.getElementById("optRem24h").textContent = gt("rem24h");
   document.getElementById("optRem7d").textContent = gt("rem7d");
+  document.getElementById("optRemForever").textContent = gt("remForever");
   document.getElementById("pwLocalTitle").textContent = gt("pwLocalTitle");
   document.getElementById("pwLocalDesc").textContent = gt("pwLocalDesc");
   document.getElementById("btnPwSaveLocal").textContent = gt("pwSaveLocal");
@@ -4432,6 +4552,7 @@ function initUnlockedApp() {
   applyV206I18n();
   applyV3I18n();
   if (typeof applyV31I18n === "function") applyV31I18n();
+  if (typeof applyV311I18n === "function") applyV311I18n();
   if (typeof updateMobilePanelBadge === "function") updateMobilePanelBadge();
   restoreSbAdminSession();
   syncFromSupabase();
@@ -4506,8 +4627,10 @@ function unlockAccessGate(rememberMode) {
   safeStorageRemove(ACCESS_STORAGE.failCount);
   safeStorageRemove(ACCESS_STORAGE.lockUntil);
   storeSessionUnlock(activeHash);
-  if (rememberMode === "24h" || rememberMode === "7d") {
-    const ms = rememberMode === "24h" ? 24 * 3600 * 1000 : 7 * 24 * 3600 * 1000;
+  if (rememberMode === "24h" || rememberMode === "7d" || rememberMode === "forever") {
+    const ms = rememberMode === "24h"
+      ? 24 * 3600 * 1000
+      : (rememberMode === "7d" ? 7 * 24 * 3600 * 1000 : 3650 * 24 * 3600 * 1000);
     safeStorageSet(ACCESS_STORAGE.rememberToken, makeUnlockRecord(activeHash, Date.now() + ms));
   } else if (rememberMode === "tab") {
     safeStorageRemove(ACCESS_STORAGE.rememberToken);
@@ -4587,6 +4710,7 @@ function openAdminCenterModal() {
   document.getElementById("pwGenInput").value = "";
   applyGateI18n();
   if (typeof applyV3I18n === "function") applyV3I18n();
+  if (typeof applyV311I18n === "function") applyV311I18n();
   if (typeof renderAdminCenter === "function") renderAdminCenter();
   document.getElementById("pwModal").classList.add("open");
 }
@@ -5210,11 +5334,11 @@ const STEP4_I18N = {
     importErr: "올바르지 않은 JSON 백업 파일입니다.",
     calPocketBtn: "📆 .ics 캘린더 · 🖨 포켓 스지 카드",
     pocketModalTitle: "🖨 오프라인 포켓 스지 카드 & 캘린더(.ics)",
-    icsSecTitle: "📆 C4. 선택 운행일 스지 → 스마트폰 캘린더 (.ics)",
+    icsSecTitle: "📆 선택 운행일 스지 → 스마트폰 캘린더 (.ics)",
     optIcsSame: "선택일 당일 동시운행 기준",
     optIcsSeq: "3일 연속 운용 기준 (+0/+1/+2일)",
     btnDownloadIcs: "📆 .ics 캘린더 파일 다운로드 (30분 전 알림 포함)",
-    pocketSecTitle: "🖨 F6. 오프라인 생존용 포켓 스지 카드 (인쇄 / 잠금화면 PNG)",
+    pocketSecTitle: "🖨 오프라인 생존용 포켓 스지 카드 (인쇄 / 잠금화면 PNG)",
     btnPrintPocket: "🖨 A4 인쇄 / PDF 저장",
     btnPngPocket: "🖼 스마트폰용 PNG 저장 (1080×1920)",
     icsNone: "내보낼 운행 스지를 1개 이상 선택하세요.",
@@ -5264,11 +5388,11 @@ const STEP4_I18N = {
     importErr: "Invalid JSON backup file.",
     calPocketBtn: "📆 .ics Calendar · 🖨 Pocket Suji Card",
     pocketModalTitle: "🖨 Offline Pocket Suji Card & .ics Export",
-    icsSecTitle: "📆 C4. Export Diagram to Calendar (.ics)",
+    icsSecTitle: "📆 Export Diagram to Calendar (.ics)",
     optIcsSame: "Same-day concurrent operations",
     optIcsSeq: "3-day sequential (+0/+1/+2 days)",
     btnDownloadIcs: "📆 Download .ics File (with 30m alert)",
-    pocketSecTitle: "🖨 F6. Offline Pocket Timetable Card (Print / Lockscreen PNG)",
+    pocketSecTitle: "🖨 Offline Pocket Timetable Card (Print / Lockscreen PNG)",
     btnPrintPocket: "🖨 Print A4 / Save PDF",
     btnPngPocket: "🖼 Save Lockscreen PNG (1080×1920)",
     icsNone: "Select at least one route to export.",
@@ -5318,11 +5442,11 @@ const STEP4_I18N = {
     importErr: "無効なJSONファイルです。",
     calPocketBtn: "📆 .icsカレンダー · 🖨 ポケットスジカード",
     pocketModalTitle: "🖨 オフライン用ポケットスジ & カレンダー(.ics)",
-    icsSecTitle: "📆 C4. 選択日のスジ → カレンダー (.ics) 出力",
+    icsSecTitle: "📆 選択日のスジ → カレンダー (.ics) 出力",
     optIcsSame: "選択日当日の同時運行基準",
     optIcsSeq: "3日間連続運用基準 (+0/+1/+2日)",
     btnDownloadIcs: "📆 .icsファイルをダウンロード (30分前通知付)",
-    pocketSecTitle: "🖨 F6. オフライン携帯スジカード (A4印刷 / 待受PNG)",
+    pocketSecTitle: "🖨 オフライン携帯スジカード (A4印刷 / 待受PNG)",
     btnPrintPocket: "🖨 A4印刷 / PDF保存",
     btnPngPocket: "🖼 スマホ用PNG保存 (1080×1920)",
     icsNone: "出力するスジを1つ以上選択してください。",
@@ -5372,11 +5496,11 @@ const STEP4_I18N = {
     importErr: "JSON 备份文件无效。",
     calPocketBtn: "📆 .ics日历 · 🖨 口袋时刻卡",
     pocketModalTitle: "🖨 离线口袋时刻卡 & 日历(.ics)导出",
-    icsSecTitle: "📆 C4. 导出所选日期时刻至手机日历 (.ics)",
+    icsSecTitle: "📆 导出所选日期时刻至手机日历 (.ics)",
     optIcsSame: "所选日当天同时运行基准",
     optIcsSeq: "连续3天交路基准 (+0/+1/+2天)",
     btnDownloadIcs: "📆 下载 .ics 日历文件（含提前30分钟提醒）",
-    pocketSecTitle: "🖨 F6. 离线便携时刻卡（A4打印 / 锁屏PNG）",
+    pocketSecTitle: "🖨 离线便携时刻卡（A4打印 / 锁屏PNG）",
     btnPrintPocket: "🖨 A4打印 / 存为PDF",
     btnPngPocket: "🖼 保存手机锁屏PNG (1080×1920)",
     icsNone: "请至少选择一条运行交路。",
@@ -5426,11 +5550,11 @@ const STEP4_I18N = {
     importErr: "無效的 JSON 備份檔案。",
     calPocketBtn: "📆 .ics行事曆 · 🖨 口袋時刻卡",
     pocketModalTitle: "🖨 離線口袋時刻卡 & 行事曆(.ics)",
-    icsSecTitle: "📆 C4. 匯出所選日期時刻至手機行事曆 (.ics)",
+    icsSecTitle: "📆 匯出所選日期時刻至手機行事曆 (.ics)",
     optIcsSame: "所選日當天同時開行基準",
     optIcsSeq: "連續3天運用基準 (+0/+1/+2天)",
     btnDownloadIcs: "📆 下載 .ics 行事曆檔（含提前30分鐘提醒）",
-    pocketSecTitle: "🖨 F6. 離線隨身時刻卡（A4列印 / 鎖屏PNG）",
+    pocketSecTitle: "🖨 離線隨身時刻卡（A4列印 / 鎖屏PNG）",
     btnPrintPocket: "🖨 A4列印 / 存為PDF",
     btnPngPocket: "🖼 儲存手機鎖屏PNG (1080×1920)",
     icsNone: "請至少勾選一條運轉路線。",
@@ -5567,7 +5691,7 @@ function renderFovOverlay() {
     zIndexOffset: 1600,
     icon: L.divIcon({
       className: "",
-      html: `<div style="background:#0284c7;color:#fff;font-size:11px;font-weight:800;padding:2px 6px;border-radius:6px;border:2px solid #e0f2fe;box-shadow:0 3px 10px rgba(0,0,0,0.65);white-space:nowrap;transform:translate(-50%,-50%);cursor:grab;">📷 ${focalMm}mm</div>`,
+      html: `<div style="display:inline-flex;align-items:center;gap:3px;width:max-content;background:#0284c7;color:#fff;font-size:11px;font-weight:800;padding:2px 6px;border-radius:6px;border:2px solid #e0f2fe;box-shadow:0 3px 10px rgba(0,0,0,0.65);white-space:nowrap;transform:translate(-50%,-50%);cursor:grab;">📷 ${focalMm}mm</div>`,
       iconSize: [0, 0]
     })
   }).addTo(fovLayer);
@@ -5588,7 +5712,7 @@ function renderFovOverlay() {
     zIndexOffset: 1610,
     icon: L.divIcon({
       className: "",
-      html: `<div style="background:#0f172a;color:#38bdf8;font-size:11px;font-weight:800;padding:2px 5px;border-radius:99px;border:2px solid #38bdf8;box-shadow:0 2px 8px rgba(0,0,0,0.65);transform:translate(-50%,-50%);cursor:grab;">🎯</div>`,
+      html: `<div style="display:inline-flex;align-items:center;justify-content:center;width:max-content;background:#0f172a;color:#38bdf8;font-size:11px;font-weight:800;padding:2px 5px;border-radius:99px;border:2px solid #38bdf8;box-shadow:0 2px 8px rgba(0,0,0,0.65);transform:translate(-50%,-50%);cursor:grab;">🎯</div>`,
       iconSize: [0, 0]
     })
   }).addTo(fovLayer);
@@ -6011,7 +6135,7 @@ function downloadIcsCalendar() {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Soya Russell Spotting Map v3.1//EN",
+    "PRODID:-//Soya Russell Spotting Map v3.1.1.1//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH"
   ];
@@ -6190,7 +6314,7 @@ function downloadPocketPng() {
   // Footer
   ctx.fillStyle = "#64748b";
   ctx.font = "20px sans-serif";
-  ctx.fillText("Soya Russell Spotting Map v3.1 · Offline Pocket Reference · 運転期日 12/10~3/14", 40, 1892);
+  ctx.fillText("Soya Russell Spotting Map v3.1.1 · Offline Pocket Reference · 運転期日 12/10~3/14", 40, 1892);
 
   const a = document.createElement("a");
   a.href = c.toDataURL("image/png");
@@ -7033,8 +7157,10 @@ document.querySelectorAll(".adm-tab").forEach(tab => {
     tab.classList.add("active");
     const target = tab.dataset.admTab;
     document.getElementById("admPaneMod").style.display = target === "mod" ? "block" : "none";
+    document.getElementById("admPaneFb").style.display = target === "fb" ? "block" : "none";
     document.getElementById("admPaneSync").style.display = target === "sync" ? "block" : "none";
     document.getElementById("admPaneGate").style.display = target === "gate" ? "block" : "none";
+    if (target === "fb" && typeof loadAdminFeedbacks === "function") loadAdminFeedbacks();
     renderAdminCenter();
   });
 });
@@ -7529,6 +7655,343 @@ function applyV31I18n() {
 document.getElementById("langSelect").addEventListener("change", applyV31I18n);
 document.getElementById("gateLangSelect").addEventListener("change", applyV31I18n);
 applyV31I18n();
+
+
+/* =====================================================================
+ *  v3.1.1 HOTFIX MODULE: MOBILE TITLE I18N + USER FEEDBACK & ADMIN INBOX
+ * ===================================================================== */
+const V311_I18N = {
+  ko: {
+    mobShortTitle: "소야 러셀 26-27",
+    fbTitle: "💬 이용자 피드백 · 오류 제보",
+    fbDesc: "버그 제보, UI 개선 아이디어, 시각표·촬영 포인트 제보를 남겨주시면 개발자에게 바로 전달됩니다. (접수 내용은 관리자만 열람합니다.)",
+    fbBtnDrawer: "💬 피드백 · 오류 제보",
+    fbBug: "🐛 버그 · 화면 깨짐 제보",
+    fbFeat: "💡 기능 개선 제안",
+    fbSpot: "🚂 시각표 · 촬영 포인트 제보",
+    fbOther: "❓ 기타 문의",
+    fbAuthorPh: "닉네임 (선택·익명 가능)",
+    fbContactPh: "회신 연락처 (선택·이메일 등)",
+    fbMsgPh: "내용을 입력해 주세요... *",
+    fbMetaLbl: "현재 앱 버전·화면 크기·선택 노선 정보 자동 첨부 (오류 확인용)",
+    fbSubmit: "📨 피드백 전송하기",
+    fbSending: "☁️ 피드백 전송 중...",
+    fbSentOk: "✅ 피드백이 정상 접수되었습니다! 소중한 의견 감사합니다.",
+    fbErrFallback: "클라우드 피드백 저장에 연결할 수 없습니다. 아래 버튼으로 이메일 전송 또는 내용을 복사해 전달해 주세요.",
+    fbMailBtn: "📧 이메일로 보내기",
+    fbCopyBtn: "📋 내용 복사",
+    fbCopied: "✅ 피드백 내용이 클립보드에 복사되었습니다.",
+    fbAnon: "익명",
+    admTabMod: "📋 게시물",
+    admTabFb: "💬 피드백",
+    admTabSync: "☁️ DB·이관",
+    admTabGate: "🔐 잠금",
+    admFbCount: "접수된 피드백 총 {n}건",
+    admFbEmpty: "아직 접수된 피드백이 없습니다.",
+    admFbSetupHint: "Supabase에 feedbacks 테이블을 생성하면 이곳에서 실시간 피드백을 열람·관리할 수 있습니다.",
+    admFbDelConfirm: "이 피드백을 서버 DB에서 영구 삭제할까요?"
+  },
+  en: {
+    mobShortTitle: "Soya DE15 26-27",
+    fbTitle: "💬 User Feedback & Bug Report",
+    fbDesc: "Report bugs, suggest UI improvements, or submit schedule/spot tips. Submissions are private and readable only by the administrator.",
+    fbBtnDrawer: "💬 Feedback / Report",
+    fbBug: "🐛 Bug / UI Issue",
+    fbFeat: "💡 Feature Suggestion",
+    fbSpot: "🚂 Schedule / Spot Tip",
+    fbOther: "❓ Other Inquiry",
+    fbAuthorPh: "Nickname (optional, anonymous OK)",
+    fbContactPh: "Contact for reply (optional email)",
+    fbMsgPh: "Write your feedback... *",
+    fbMetaLbl: "Attach app version, screen size & active route (helps debugging)",
+    fbSubmit: "📨 Send Feedback",
+    fbSending: "☁️ Sending feedback...",
+    fbSentOk: "✅ Feedback received! Thank you for helping improve the app.",
+    fbErrFallback: "Could not reach the cloud feedback inbox. Send via email or copy the text below.",
+    fbMailBtn: "📧 Send via Email",
+    fbCopyBtn: "📋 Copy Text",
+    fbCopied: "✅ Feedback copied to clipboard.",
+    fbAnon: "Anonymous",
+    admTabMod: "📋 Posts",
+    admTabFb: "💬 Feedback",
+    admTabSync: "☁️ DB·Sync",
+    admTabGate: "🔐 Gate",
+    admFbCount: "{n} feedback submission(s)",
+    admFbEmpty: "No feedback submitted yet.",
+    admFbSetupHint: "Create the feedbacks table in Supabase SQL Editor to view user feedback here.",
+    admFbDelConfirm: "Permanently delete this feedback from Supabase?"
+  },
+  ja: {
+    mobShortTitle: "宗谷ラッセル 26-27",
+    fbTitle: "💬 フィードバック・不具合報告",
+    fbDesc: "不具合の報告、UI改善の提案、スジ・撮影地の情報提供はこちらから送信できます。（内容は管理者のみ閲覧します）",
+    fbBtnDrawer: "💬 フィードバック・報告",
+    fbBug: "🐛 バグ・画面崩れ報告",
+    fbFeat: "💡 機能改善の提案",
+    fbSpot: "🚂 時刻表・撮影地情報",
+    fbOther: "❓ その他のお問い合わせ",
+    fbAuthorPh: "ニックネーム（任意・匿名可）",
+    fbContactPh: "返信先連絡先（任意・メール等）",
+    fbMsgPh: "内容をご入力ください... *",
+    fbMetaLbl: "アプリ版・画面サイズ・選択路線を自動添付（不具合調査用）",
+    fbSubmit: "📨 フィードバックを送信",
+    fbSending: "☁️ 送信中...",
+    fbSentOk: "✅ フィードバックを受け付けました。ご協力ありがとうございます！",
+    fbErrFallback: "クラウドへの送信に失敗しました。下のボタンからメール送信またはコピーをご利用ください。",
+    fbMailBtn: "📧 メールで送信",
+    fbCopyBtn: "📋 内容をコピー",
+    fbCopied: "✅ クリップボードにコピーしました。",
+    fbAnon: "匿名",
+    admTabMod: "📋 投稿",
+    admTabFb: "💬 報告",
+    admTabSync: "☁️ DB・移行",
+    admTabGate: "🔐 ロック",
+    admFbCount: "受信フィードバック {n}件",
+    admFbEmpty: "受信したフィードバックはまだありません。",
+    admFbSetupHint: "Supabaseにfeedbacksテーブルを作成するとここに表示されます。",
+    admFbDelConfirm: "このフィードバックをサーバーDBから完全削除しますか？"
+  },
+  "zh-CN": {
+    mobShortTitle: "宗谷除雪 26-27",
+    fbTitle: "💬 用户反馈与问题报告",
+    fbDesc: "欢迎提交 Bug 报告、界面优化建议或时刻表/机位线索。提交内容仅管理员可见。",
+    fbBtnDrawer: "💬 用户反馈 · 报障",
+    fbBug: "🐛 Bug · 界面错位报告",
+    fbFeat: "💡 功能改进建议",
+    fbSpot: "🚂 时刻表 · 机位线索",
+    fbOther: "❓ 其他咨询",
+    fbAuthorPh: "昵称（可选·可匿名）",
+    fbContactPh: "联系方式（可选·邮箱等）",
+    fbMsgPh: "请输入详细内容... *",
+    fbMetaLbl: "自动附加应用版本、屏幕尺寸与当前线路（便于排查问题）",
+    fbSubmit: "📨 提交反馈",
+    fbSending: "☁️ 正在发送...",
+    fbSentOk: "✅ 反馈已成功提交！感谢您的宝贵建议。",
+    fbErrFallback: "无法连接云端反馈库，请通过下方按钮发送邮件或复制内容。",
+    fbMailBtn: "📧 通过邮件发送",
+    fbCopyBtn: "📋 复制内容",
+    fbCopied: "✅ 已复制到剪贴板。",
+    fbAnon: "匿名",
+    admTabMod: "📋 内容",
+    admTabFb: "💬 反馈",
+    admTabSync: "☁️ 数据库",
+    admTabGate: "🔐 门锁",
+    admFbCount: "共收到 {n} 条反馈",
+    admFbEmpty: "暂无收到的反馈。",
+    admFbSetupHint: "在 Supabase 中创建 feedbacks 表后即可在此查看用户反馈。",
+    admFbDelConfirm: "确认从云端永久删除此条反馈吗？"
+  },
+  "zh-TW": {
+    mobShortTitle: "宗谷除雪 26-27",
+    fbTitle: "💬 使用者回饋與問題回報",
+    fbDesc: "歡迎回報錯誤、提出介面改進建議或提供時刻表／機位資訊。送出內容僅管理員可見。",
+    fbBtnDrawer: "💬 回饋 · 錯誤回報",
+    fbBug: "🐛 錯誤 · 畫面破版回報",
+    fbFeat: "💡 功能改進建議",
+    fbSpot: "🚂 時刻表 · 機位情報",
+    fbOther: "❓ 其他詢問",
+    fbAuthorPh: "暱稱（選填·可匿名）",
+    fbContactPh: "回覆聯絡方式（選填·信箱等）",
+    fbMsgPh: "請輸入詳細內容... *",
+    fbMetaLbl: "自動附加版本、螢幕尺寸與目前路線（利於除錯）",
+    fbSubmit: "📨 送出回饋",
+    fbSending: "☁️ 傳送中...",
+    fbSentOk: "✅ 回饋已成功送出！感謝您的寶貴意見。",
+    fbErrFallback: "無法連線至雲端回饋收件匣，請使用下方按鈕寄信或複製內容。",
+    fbMailBtn: "📧 以電子郵件傳送",
+    fbCopyBtn: "📋 複製內容",
+    fbCopied: "✅ 已複製到剪貼簿。",
+    fbAnon: "匿名",
+    admTabMod: "📋 內容",
+    admTabFb: "💬 回饋",
+    admTabSync: "☁️ 資料庫",
+    admTabGate: "🔐 門鎖",
+    admFbCount: "共收到 {n} 則回饋",
+    admFbEmpty: "尚未收到任何回饋。",
+    admFbSetupHint: "於 Supabase 建立 feedbacks 資料表後即可在此檢視回饋。",
+    admFbDelConfirm: "確定要從雲端永久刪除此則回饋嗎？"
+  }
+};
+const v311 = k => (V311_I18N[state.lang] && V311_I18N[state.lang][k]) || V311_I18N.ko[k] || k;
+
+let lastFbFallbackBody = "";
+
+function buildFeedbackEnvMeta() {
+  const mode = (typeof isStandalonePwa === "function" && isStandalonePwa()) ? "PWA" : (window.innerWidth <= 960 ? "MobileWeb" : "DesktopWeb");
+  return `${CREATOR_CONFIG.version} | ${mode} | ${window.innerWidth}x${window.innerHeight} | ${state.lang} | ${activeRouteKey()} | ${state.date}`;
+}
+
+function openFeedbackModal() {
+  document.getElementById("fbStatusMsg").textContent = "";
+  document.getElementById("fbFallbackBox").style.display = "none";
+  document.getElementById("feedbackModal").classList.add("open");
+}
+
+document.getElementById("btnOpenFeedback").addEventListener("click", openFeedbackModal);
+document.getElementById("mdBtnFeedback").addEventListener("click", () => {
+  if (typeof setMobileView === "function") setMobileView("map");
+  openFeedbackModal();
+});
+
+document.getElementById("feedbackForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const cat = document.getElementById("fbCategory").value || "other";
+  const author = clampStr(document.getElementById("fbAuthor").value.trim() || v311("fbAnon"), 60);
+  const contact = clampStr(document.getElementById("fbContact").value.trim(), 120);
+  const message = clampStr(document.getElementById("fbMessage").value.trim(), 2000);
+  const includeMeta = document.getElementById("fbIncludeMeta").checked;
+  if (!message) return;
+
+  const envMeta = includeMeta ? buildFeedbackEnvMeta() : "";
+  const msgEl = document.getElementById("fbStatusMsg");
+  const fbBox = document.getElementById("fbFallbackBox");
+  const btn = document.getElementById("btnFbSubmit");
+
+  btn.disabled = true;
+  btn.textContent = v311("fbSending");
+  msgEl.textContent = "";
+  fbBox.style.display = "none";
+
+  const payload = {
+    category: cat,
+    author,
+    contact,
+    message,
+    app_meta: envMeta
+  };
+
+  try {
+    const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/feedbacks`, {
+      method: "POST",
+      headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }, false),
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    msgEl.className = "pw-msg ok";
+    msgEl.textContent = v311("fbSentOk");
+    e.target.reset();
+    document.getElementById("fbIncludeMeta").checked = true;
+    if (state.adminLoggedIn && typeof loadAdminFeedbacks === "function") loadAdminFeedbacks();
+  } catch (err) {
+    msgEl.className = "pw-msg err";
+    msgEl.textContent = "";
+    const subject = `[SoyaDE15 Feedback - ${cat.toUpperCase()}] ${author}`;
+    const bodyText = `[Category] ${cat}\n[Author] ${author}${contact ? "\n[Contact] " + contact : ""}\n${envMeta ? "[Env] " + envMeta + "\n" : ""}\n${message}`;
+    lastFbFallbackBody = bodyText;
+    document.getElementById("fbFallbackText").textContent = v311("fbErrFallback");
+    document.getElementById("btnFbMailto").href = `mailto:${encodeURIComponent(CREATOR_CONFIG.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+    fbBox.style.display = "block";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = v311("fbSubmit");
+  }
+});
+
+document.getElementById("btnFbCopy").addEventListener("click", async () => {
+  if (!lastFbFallbackBody) return;
+  const msgEl = document.getElementById("fbStatusMsg");
+  try {
+    await navigator.clipboard.writeText(lastFbFallbackBody);
+    msgEl.className = "pw-msg ok";
+    msgEl.textContent = v311("fbCopied");
+  } catch {
+    prompt("Feedback", lastFbFallbackBody);
+  }
+});
+
+// Admin Center Feedback Inbox Loader & Deletion
+async function loadAdminFeedbacks() {
+  const sumEl = document.getElementById("admFbSummary");
+  const listEl = document.getElementById("admFbList");
+  if (!sumEl || !listEl) return;
+  if (!(await ensureAdminJwt())) {
+    sumEl.textContent = v3("errServerDel");
+    return;
+  }
+  try {
+    const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/feedbacks?select=id,category,author,contact,message,app_meta,created_at&order=created_at.desc&limit=200`, {
+      headers: sbHeaders({}, true)
+    });
+    if (!res.ok) {
+      sumEl.textContent = v311("admFbSetupHint");
+      listEl.innerHTML = `<p style="color:#94a3b8;font-size:11px;padding:12px 4px;line-height:1.5;">${escapeHtml(v311("admFbSetupHint"))}</p>`;
+      return;
+    }
+    const rows = await res.json();
+    const items = Array.isArray(rows) ? rows : [];
+    sumEl.textContent = v311("admFbCount").replace("{n}", String(items.length));
+    listEl.innerHTML = "";
+    if (!items.length) {
+      listEl.innerHTML = `<p style="text-align:center;color:#94a3b8;padding:18px 6px;font-size:11.5px;">${escapeHtml(v311("admFbEmpty"))}</p>`;
+      return;
+    }
+    const catLabels = { bug: "BUG", feature: "IDEA", spot: "SPOT", other: "ETC" };
+    items.forEach(fb => {
+      const catKey = ["bug","feature","spot","other"].includes(fb.category) ? fb.category : "other";
+      const row = document.createElement("div");
+      row.className = "adm-item-row";
+      row.style.flexDirection = "column";
+      row.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px;">
+          <div>
+            <span class="fb-cat-badge ${catKey}">${catLabels[catKey]}</span>
+            <strong style="font-size:11.5px;color:#f8fafc;">${escapeHtml(fb.author || v311("fbAnon"))}</strong>
+            ${fb.contact ? `<span style="font-size:10.5px;color:#7dd3fc;"> · ${escapeHtml(fb.contact)}</span>` : ""}
+          </div>
+          <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+            <span style="font-size:10px;color:#94a3b8;">${escapeHtml(formatCloudIsoToJst(fb.created_at))}</span>
+            <button type="button" class="mini-btn danger" data-del-fb="${escapeAttr(fb.id)}">${escapeHtml(t("deleteBtn"))}</button>
+          </div>
+        </div>
+        <div style="font-size:11.5px;color:#e2e8f0;white-space:pre-wrap;line-height:1.45;margin-top:4px;overflow-wrap:anywhere;">${escapeHtml(fb.message)}</div>
+        ${fb.app_meta ? `<div style="font-family:monospace;font-size:9.5px;color:#64748b;margin-top:3px;overflow-wrap:anywhere;">${escapeHtml(fb.app_meta)}</div>` : ""}
+      `;
+      listEl.appendChild(row);
+    });
+    listEl.querySelectorAll("[data-del-fb]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        if (!confirm(v311("admFbDelConfirm"))) return;
+        if (!(await ensureAdminJwt())) return;
+        const delRes = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/feedbacks?id=eq.${encodeURIComponent(btn.dataset.delFb)}`, {
+          method: "DELETE",
+          headers: sbHeaders({}, true)
+        });
+        if (delRes.ok) loadAdminFeedbacks();
+        else alert(v3("errServerDel"));
+      });
+    });
+  } catch {
+    sumEl.textContent = v3("errCloudNet");
+  }
+}
+
+document.getElementById("btnAdmFbRefresh").addEventListener("click", loadAdminFeedbacks);
+
+function applyV311I18n() {
+  document.getElementById("hdrMobileTitle").textContent = v311("mobShortTitle");
+  document.getElementById("fbModalTitle").textContent = v311("fbTitle");
+  document.getElementById("fbModalDesc").textContent = v311("fbDesc");
+  document.getElementById("mdBtnFeedback").textContent = v311("fbBtnDrawer");
+  document.getElementById("optFbBug").textContent = v311("fbBug");
+  document.getElementById("optFbFeat").textContent = v311("fbFeat");
+  document.getElementById("optFbSpot").textContent = v311("fbSpot");
+  document.getElementById("optFbOther").textContent = v311("fbOther");
+  document.getElementById("fbAuthor").placeholder = v311("fbAuthorPh");
+  document.getElementById("fbContact").placeholder = v311("fbContactPh");
+  document.getElementById("fbMessage").placeholder = v311("fbMsgPh");
+  document.getElementById("lblFbIncludeMeta").textContent = v311("fbMetaLbl");
+  document.getElementById("btnFbSubmit").textContent = v311("fbSubmit");
+  document.getElementById("btnFbMailto").textContent = v311("fbMailBtn");
+  document.getElementById("btnFbCopy").textContent = v311("fbCopyBtn");
+  document.getElementById("admTabMod").textContent = v311("admTabMod");
+  document.getElementById("admTabFb").textContent = v311("admTabFb");
+  document.getElementById("admTabSync").textContent = v311("admTabSync");
+  document.getElementById("admTabGate").textContent = v311("admTabGate");
+}
+
+document.getElementById("langSelect").addEventListener("change", applyV311I18n);
+document.getElementById("gateLangSelect").addEventListener("change", applyV311I18n);
+applyV311I18n();
 
 // Bootstrap Gate (S3: Zero map/data render until authenticated)
 applyGateI18n();
