@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>소야러셀(宗谷ラッセル) 운행 타임라인 & 1:50,000 지형도 뷰어 (작례 통합판)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Leaflet 1.9.4 -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Google Fonts: Inter, Noto Sans KR, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* Leaflet 다크 톤 조정 */
+    .leaflet-container {
+      background: #0b1120;
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+    }
+    .leaflet-control-scale-line {
+      background: rgba(15, 23, 42, 0.9) !important;
+      color: #f8fafc !important;
+      border-color: #94a3b8 !important;
+      border-width: 0 2px 2px 2px !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      padding: 2px 6px !important;
+      border-radius: 0 0 4px 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+    .leaflet-control-layers {
+      background: rgba(15, 23, 42, 0.92) !important;
+      color: #e2e8f0 !important;
+      border: 1px solid rgba(148, 163, 184, 0.25) !important;
+      border-radius: 10px !important;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45) !important;
+    }
+    .leaflet-control-layers-expanded {
+      padding: 8px 12px !important;
+      font-size: 12px !important;
+    }
+    .leaflet-control-layers-separator {
+      border-top-color: rgba(148, 163, 184, 0.2) !important;
+    }
+    .leaflet-popup-content-wrapper,
+    .leaflet-popup-tip {
+      background: #0f172a !important;
+      color: #f1f5f9 !important;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6) !important;
+    }
+    .leaflet-popup-content {
+      margin: 10px 12px !important;
+      line-height: 1.45 !important;
+    }
+
+    /* 영구 정차 라벨(Callout) */
+    .station-callout {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 8px;
+      padding: 3px 7px;
+      color: #f8fafc;
+      font-size: 11px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .station-callout:hover {
+      transform: translateY(-1px);
+      border-color: #38bdf8;
+      z-index: 900 !important;
+    }
+    .station-callout.active-callout {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45), 0 6px 16px rgba(0, 0, 0, 0.55);
+    }
+
+    /* 열차 시뮬레이션 마커 펄스 */
+    @keyframes trainPulse {
+      0% { transform: scale(1); opacity: 0.85; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .train-pulse-ring {
+      animation: trainPulse 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    /* 타임 스크러버 레인지 슬라이더 커스텀 */
+    input[type="range"].time-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].time-slider::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(
+        to right,
+        #3b82f6 0%,
+        #3b82f6 15%,
+        #f59e0b 17.3%,
+        #8b5cf6 20%,
+        #6d28d9 100%
+      );
+    }
+    input[type="range"].time-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #f8fafc;
+      border: 3px solid #38bdf8;
+      margin-top: -5px;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+      transition: transform 0.12s ease;
+    }
+    input[type="range"].time-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+  </style>
+</head>
+<body class="h-screen w-screen overflow-hidden flex flex-col bg-slate-950 text-slate-100 select-none">
+
+  <!-- 상단 헤더 -->
+  <header class="h-12 shrink-0 bg-slate-900/95 border-b border-slate-800 px-3 sm:px-4 flex items-center justify-between z-30">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button id="mobileSidebarToggle" class="md:hidden p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition" title="타임라인 열기/닫기">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-mono font-bold shrink-0">DE15</span>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-100 truncate">
+            소야러셀(宗谷ラッセル) 타임라인 &amp; <span class="text-sky-300 font-mono">1:50,000</span> 지형도 뷰어
+          </h1>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="btnToggleGallery" class="px-2.5 py-1 rounded-lg bg-indigo-600/90 hover:bg-indigo-500 border border-indigo-400/40 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow">
+        <span>📷</span>
+        <span class="hidden sm:inline">작례 패널</span>
+        <span id="headerGalleryCount" class="px-1.5 py-0.2 rounded bg-black/25 font-mono text-[10px]">0</span>
+      </button>
+      <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium">
+        <span>🌅 2027-02-05 일몰</span>
+        <span class="font-mono font-bold">16:46~16:49</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 워크스페이스 (좌측 타임라인 + 중앙 지도 + 우측 작례 프리뷰 패널) -->
+  <div class="flex-1 flex relative overflow-hidden">
+
+    <!-- 좌측 사이드바: 운행 타임라인 -->
+    <aside id="sidebar" class="absolute md:static inset-y-0 left-0 z-20 w-[86vw] max-w-[360px] md:w-[330px] lg:w-[350px] bg-slate-900/95 md:bg-slate-900 border-r border-slate-800 flex flex-col transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-out shadow-2xl md:shadow-none">
+
+      <!-- 방향 선택 탭 -->
+      <div class="p-3 border-b border-slate-800 shrink-0 space-y-2">
+        <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-950 rounded-xl border border-slate-800">
+          <button id="tabDown" class="py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center bg-sky-600 text-white shadow">
+            <span>하행 (下り)</span>
+            <span class="text-[10px] font-normal opacity-90">旭川 14:10 → 南稚内 05:14</span>
+          </button>
+          <button id="tabUp" class="py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 hover:bg-slate-800/70">
+            <span>상행 (上り)</span>
+            <span class="text-[10px] font-normal opacity-80">南稚内 14:20 → 旭川 06:01</span>
+          </button>
+        </div>
+
+        <!-- 선택 방향 요약 배너 -->
+        <div id="directionSummary" class="px-2.5 py-2 rounded-lg bg-slate-800/70 border border-slate-700/70 text-[11px] text-slate-300 leading-relaxed">
+          <!-- JS 렌더링 -->
+        </div>
+      </div>
+
+      <!-- 타임라인 리스트 -->
+      <div id="timelineContainer" class="flex-1 overflow-y-auto px-3 py-3 space-y-0">
+        <!-- JS 렌더링 -->
+      </div>
+
+      <!-- 사이드바 하단 안내 -->
+      <div class="px-3 py-2 border-t border-slate-800 bg-slate-950/60 text-[11px] text-slate-400 flex items-center justify-between shrink-0">
+        <span>역 클릭 → <strong class="text-sky-300">1:50,000</strong> 이동 + 작례</span>
+        <span class="font-mono text-[10px] text-slate-500">WGS84 · GSI</span>
+      </div>
+    </aside>
+
+    <!-- 모바일 사이드바 백드롭 -->
+    <div id="sidebarBackdrop" class="hidden md:hidden fixed inset-0 bg-black/50 z-10 backdrop-blur-[1px]"></div>
+
+    <!-- 중앙 지도 영역 -->
+    <main class="flex-1 relative overflow-hidden">
+      <div id="map" class="w-full h-full z-0"></div>
+
+      <!-- 우상단 카토그래픽 축척 HUD -->
+      <div id="scaleHud" class="absolute top-3 right-3 z-[450] w-[250px] sm:w-[270px] bg-slate-900/92 backdrop-blur-md border border-slate-700/80 rounded-xl p-2.5 shadow-2xl space-y-2 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">실시간 지도 축척 (96 DPI)</div>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span id="liveScaleText" class="font-mono text-sm font-bold text-slate-100">1 : 50,000</span>
+              <span id="scaleMatchBadge" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">정확</span>
+            </div>
+          </div>
+          <button id="btnSnap50k" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 active:scale-95 text-white font-semibold text-[11px] transition shadow shrink-0">
+            1:50,000 맞추기
+          </button>
+        </div>
+
+        <!-- 축척 고정 체크박스 -->
+        <div class="flex items-center justify-between pt-1 border-t border-slate-800">
+          <label class="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
+            <input id="chkLock50k" type="checkbox" class="w-3.5 h-3.5 rounded border-slate-600 bg-slate-800 text-sky-500 focus:ring-sky-500" />
+            <span>축척 고정 (Auto-Lock)</span>
+          </label>
+          <span id="zoomReadout" class="font-mono text-[10px] text-slate-400">z 13.04</span>
+        </div>
+
+        <!-- 빠른 뷰 버튼 -->
+        <div class="grid grid-cols-3 gap-1 pt-1 border-t border-slate-800">
+          <button id="btnViewAll" class="py-1.5 px-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-medium transition text-center">
+            전체 노선<br/><span class="text-[9px] text-slate-400">256.7km</span>
+          </button>
+          <button id="btnViewDownDay" class="py-1.5 px-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-blue-300 text-[10px] font-medium transition text-center">
+            하행 주간<br/><span class="text-[9px] text-slate-400">旭川~和寒</span>
+          </button>
+          <button id="btnViewUpDay" class="py-1.5 px-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-blue-300 text-[10px] font-medium transition text-center">
+            상행 주간<br/><span class="text-[9px] text-slate-400">南稚内~幌延</span>
+          </button>
+        </div>
+
+        <!-- 노선선 투명도 & 라벨 토글 -->
+        <div class="flex items-center justify-between gap-1.5 pt-1 border-t border-slate-800">
+          <button id="btnLineOpacity" class="flex-1 py-1 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-medium transition">
+            노선선: 진하게
+          </button>
+          <button id="btnToggleLabels" class="flex-1 py-1 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-[11px] font-medium transition">
+            라벨: 표시
+          </button>
+        </div>
+      </div>
+
+      <!-- 좌하단 범례 카드 -->
+      <div class="hidden sm:block absolute bottom-9 left-3 z-[400] max-w-[235px] bg-slate-900/90 backdrop-blur-md border border-slate-700/80 rounded-xl p-2.5 shadow-xl text-[11px]">
+        <div class="font-bold text-slate-200 mb-1.5">광량 구간 범례 (2027-02-05)</div>
+        <div class="space-y-1 text-slate-300">
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-1.5 rounded-full bg-[#3b82f6] ring-1 ring-white/70"></span>
+            <span>주간 안정 (~16:25)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-1.5 rounded-full bg-[#f59e0b] ring-1 ring-white/70"></span>
+            <span>박명·일몰 전후 (16:25~16:55)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-1.5 rounded-full bg-[#8b5cf6] ring-1 ring-white/70"></span>
+            <span>야간·심야 (16:55 이후)</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 우측(모바일 하단) 작례 프리뷰 카드 패널 -->
+    <aside id="galleryPanel" class="absolute lg:static inset-x-0 bottom-0 lg:inset-y-0 lg:right-0 z-20 w-full lg:w-[360px] xl:w-[390px] h-[52vh] lg:h-full bg-slate-900/98 lg:bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col transform translate-y-full lg:translate-y-0 transition-transform duration-200 ease-out shadow-2xl lg:shadow-none">
+      <!-- 패널 헤더 -->
+      <div class="px-3.5 py-2.5 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0 bg-slate-950/60">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm font-bold text-white truncate" id="galleryTitle">塩狩 (시오카리)</span>
+            <span id="galleryCountBadge" class="px-1.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 font-mono text-[10px] font-bold">0건</span>
+          </div>
+          <p id="gallerySubtitle" class="text-[11px] text-slate-400 truncate mt-0.5">선택한 촬영 포인트의 검증된 작례 링크</p>
+        </div>
+        <button id="btnCloseGallery" class="lg:hidden p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs" title="닫기">
+          ✕
+        </button>
+      </div>
+
+      <!-- 작례 카드 리스트 -->
+      <div id="galleryList" class="flex-1 overflow-y-auto p-3 space-y-3">
+        <!-- JS 렌더링 -->
+      </div>
+
+      <!-- 패널 하단 검증 안내 -->
+      <div class="px-3.5 py-2 border-t border-slate-800 bg-slate-950/60 text-[10px] text-slate-400 shrink-0 leading-snug">
+        ※ 본 패널의 링크는 채팅에서 검증된 실제 URL만 수록했습니다. 썸네일은 외부 핫링크 차단 방지용 안전 SVG 프리뷰 카드입니다.
+      </div>
+    </aside>
+  </div>
+
+  <!-- 하단 인터랙티브 타임 스크러버 / 열차 시뮬레이션 바 -->
+  <footer class="shrink-0 bg-slate-900/95 border-t border-slate-800 px-3 sm:px-4 py-2.5 z-30">
+    <div class="max-w-screen-2xl mx-auto flex flex-col lg:flex-row lg:items-center gap-2.5 lg:gap-4">
+
+      <!-- 재생 컨트롤 + 현재 시각/상태 -->
+      <div class="flex items-center justify-between lg:justify-start gap-2.5 shrink-0">
+        <div class="flex items-center gap-1.5">
+          <button id="btnPlayPause" class="w-9 h-9 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-95 text-white flex items-center justify-center transition shadow" title="재생 / 일시정지">
+            <svg id="iconPlay" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg id="iconPause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+            </svg>
+          </button>
+
+          <select id="selSpeed" class="h-9 px-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-mono focus:outline-none focus:border-sky-500">
+            <option value="1">1x</option>
+            <option value="5">5x</option>
+            <option value="20" selected>20x</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 font-mono text-sm font-bold text-sky-300 min-w-[78px] text-center" id="simTimeDisplay">
+            15:30
+          </div>
+          <span id="simLightBadge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/40">
+            주간
+          </span>
+        </div>
+
+        <div id="simStatusText" class="text-xs text-slate-300 truncate max-w-[190px] sm:max-w-[260px] font-medium">
+          塩狩 정차 중 (남은 25분)
+        </div>
+      </div>
+
+      <!-- 타임라인 슬라이더 (일몰선 16:48 표시) -->
+      <div class="flex-1 flex flex-col justify-center relative pt-3 pb-1">
+        <div class="absolute top-0 left-[17.32%] -translate-x-1/2 flex flex-col items-center pointer-events-none z-10">
+          <span class="px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-400/60 text-amber-300 text-[9px] font-mono font-bold whitespace-nowrap leading-none">
+            일몰 16:48
+          </span>
+          <div class="w-px h-3 bg-amber-400/80"></div>
+        </div>
+
+        <input id="timeSlider" type="range" min="840" max="1810" step="1" value="930" class="w-full time-slider" />
+
+        <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
+          <span>14:00</span>
+          <span class="hidden sm:inline">18:00</span>
+          <span>22:00</span>
+          <span class="hidden sm:inline">02:00</span>
+          <span>익일 06:10</span>
+        </div>
+      </div>
+
+      <!-- 열차 추적 옵션 -->
+      <div class="flex items-center justify-end shrink-0">
+        <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 cursor-pointer hover:border-sky-500/50 transition text-xs text-slate-200">
+          <input id="chkFollowTrain" type="checkbox" class="w-3.5 h-3.5 rounded border-slate-600 bg-slate-900 text-sky-500 focus:ring-sky-500" />
+          <span>열차 추적 (1:50,000 유지)</span>
+        </label>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 검증된 작례 링크 데이터베이스 (채팅 내 등장 URL 100% 그대로 사용)
+    // =========================================================================
+    const GALLERY_GROUPS = {
+      kitaasahikawa: {
+        title: '北旭川 (북아사히카와)',
+        links: [
+          { url: 'https://ameblo.jp/jq0001-jq0001/entry-12956722140.html', title: '2026年 宗谷ラッセル撮影遠征 その4 北旭川', platform: 'Ameba', tag: 'DE15' },
+          { url: 'https://ameblo.jp/jq0001-jq0001/entry-12954437473.html', title: '鉄道とバスで行く宗谷ラッセル南線 撮影地ガイド 2026年1月', platform: 'Ameba', tag: '대중교통' },
+        ],
+      },
+      nagayama_kitanagayama: {
+        title: '永山 · 北永山 (나가야마·기타나가야마)',
+        links: [
+          { url: 'https://ameblo.jp/de152511/entry-12885411053.html', title: '北永山 ラッセル車久しぶりの排雪', platform: 'Ameba', tag: '排雪' },
+          { url: 'https://ameblo.jp/duckn-rail/entry-12955549440.html', title: '2026年1月29日 永山駅 宗谷ラッセル', platform: 'Ameba', tag: '2026' },
+          { url: 'http://blog.livedoor.jp/tamanotetsu/archives/82348803.html', title: '【Archive-79】宗谷ラッセル JR 도보', platform: 'livedoor', tag: 'JR도보' },
+        ],
+      },
+      kitanagayama_pippu: {
+        title: '北永山 ~ 比布 (永山町16丁目踏切)',
+        links: [
+          { url: 'https://yukikattin0321.blog.fc2.com/blog-entry-91.html', title: '雪351レ 60mm F11 1/1250s ISO400 14:40', platform: 'FC2', tag: 'EXIF' },
+          { url: 'https://kawaturu-tetudouroku.hatenablog.com/entry/2026/03/07/211240', title: '宗谷ラッセルを撮る その1', platform: 'Hatena', tag: '雪351レ' },
+          { url: 'https://rokko1gophoto.hateblo.jp/entry/2024/08/24/215127', title: '永山町16丁目踏切 도호쿠버스 당마선', platform: 'Hatena', tag: '버스접근' },
+          { url: 'https://okimamani.blogspot.com/2024/01/324125-27.html', title: '北永山~比布 S자 커브 雪351レ', platform: 'Blogger', tag: 'S커브' },
+          { url: 'https://mtile.cloudfree.jp/archives/tag/%E3%83%A9%E3%83%83%E3%82%BB%E3%83%AB', title: '第3石狩川橋梁·比布スキー場俯瞰', platform: '개인블로그', tag: '교량/부감' },
+        ],
+      },
+      pippu: {
+        title: '比布 (핍푸)',
+        links: [
+          { url: 'https://tentetsuki.info/akj/russell/pippu.html', title: 'ラッセル車撮影ガイド 比布', platform: 'tentetsuki', tag: '가이드' },
+          { url: 'https://ameblo.jp/jq0001-jq0001/entry-12785346213.html', title: '2023 宗谷ラッセル撮影記 比布・和寒', platform: 'Ameba', tag: 'JR접근' },
+          { url: 'https://ninotugi.blog.fc2.com/blog-entry-72.html', title: '남선 전 구간 도보 가이드 DE15', platform: 'FC2', tag: '도보총정리' },
+          { url: 'https://sonic8835.blog.fc2.com/blog-entry-3696.html?sp', title: '複線型 DE15 雪351レ 蘭留 방면', platform: 'FC2', tag: '복선형' },
+          { url: 'https://www.youtube.com/watch?v=MV7plJ2ebU8', title: '【DE15-2515】始動･宗谷ラッセル2026', platform: 'YouTube', tag: '영상' },
+        ],
+      },
+      ranru_shiokari: {
+        title: '蘭留 ~ 塩狩 (란루 과선교·시오카리 고개)',
+        links: [
+          { url: 'https://ameblo.jp/duckn-rail/entry-12955288004.html', title: '2026年1月27日 蘭留跨線橋 雪351レ', platform: 'Ameba', tag: '2026' },
+          { url: 'https://yukikattin0321.blog.fc2.com/blog-entry-432.html?sp', title: '蘭留跨線橋 135mm F5.6 1/640s ISO320', platform: 'FC2', tag: 'EXIF' },
+          { url: 'https://osatsu-liner.hatenablog.com/entry/2025/02/24/060000', title: '【北海道遠征⑦】蘭留跨線橋 雪351レ', platform: 'Hatena', tag: '雪351レ' },
+          { url: 'http://blog.livedoor.jp/shinjin3822/archives/51224727.html', title: 'DE15 2514 雪351レ 46mm 1/25s ND4', platform: 'livedoor', tag: 'EXIF' },
+          { url: 'http://kp23.blog.fc2.com/blog-entry-438.html', title: 'DE15-2511 대설산계 배경 雪351レ', platform: 'FC2', tag: '대설산계' },
+        ],
+      },
+      shiokari: {
+        title: '塩狩 (시오카리역 구내 15:20~15:55)',
+        links: [
+          { url: 'https://tentetsuki.info/akj/russell/shiokari.html', title: 'ラッセル車撮影ガイド 塩狩・和寒・士別', platform: 'tentetsuki', tag: '가이드' },
+          { url: 'https://jinseigaikidomari.blog.fc2.com/blog-entry-1031.html', title: '塩狩駅 雪351レ 대중교통 기록', platform: 'FC2', tag: 'JR하차' },
+          { url: 'https://fortysonseason.blog.fc2.com/blog-entry-5626.html', title: '2026-12-28 최신 시오카리역 정차', platform: 'FC2', tag: '최신' },
+        ],
+      },
+      wassamu_shibetsu: {
+        title: '和寒 ~ 剣淵 ~ 士別 (왓사무~겐부치~시베쓰)',
+        links: [
+          { url: 'https://ameblo.jp/duckn-rail/entry-12882593696.html', title: '2025年1月10日 和寒～剣淵 跨線橋', platform: 'Ameba', tag: '과선교' },
+          { url: 'https://ameblo.jp/jq0001-jq0001/entry-12883740686.html', title: '宗谷ラッセル撮影地ガイド 和寒', platform: 'Ameba', tag: '가이드' },
+          { url: 'https://iideosaka.exblog.jp/38560092/', title: '2025-26 시즌 和寒~剣淵 DE15', platform: 'Excite', tag: '2025-26' },
+          { url: 'https://1980jnr.net/contents-de15-220206.html', title: '2월 6일 실전 노출 검증 15:57~16:54', platform: '1980jnr', tag: '광량검증' },
+          { url: 'https://rail.hobidas.com/rmnews/357370/', title: '복선형 DE15 1534 雪351レ', platform: '鉄道ホビダス', tag: '복선형' },
+          { url: 'https://note.com/tabisuru_ls/n/n930394cc2b65', title: '2025년 2월 12일 남선 패닝 雪351レ', platform: 'note', tag: '패닝' },
+        ],
+      },
+      north_top: {
+        title: '南稚内 ~ 구 抜海 ~ 勇知 (상행 최북단)',
+        links: [
+          { url: 'https://note.com/miyabi_again/n/n35289075b4a9', title: '2026년 12월 북선 최신 리포트', platform: 'note', tag: '최신' },
+          { url: 'https://ameblo.jp/duckn-rail/entry-12882846175.html', title: '南稚内・抜海～勇知・勇知～兜沼', platform: 'Ameba', tag: '리시리산' },
+          { url: 'https://osatsu-liner.hatenablog.com/entry/2025/02/12/060000', title: '抜海～勇知 雪372レ DE15 2515', platform: 'Hatena', tag: '雪372レ' },
+          { url: 'https://jinseigaikidomari.blog.fc2.com/blog-entry-1378.html', title: '抜海駅 DE15-2515 통과', platform: 'FC2', tag: '구 밧카이' },
+          { url: 'https://jinseigaikidomari.blog.fc2.com/blog-entry-1667.html', title: '氷柱下がる最果て 抜海駅', platform: 'FC2', tag: '구 밧카이' },
+          { url: 'https://michinoku-lab.com/2024/06/13/post-7896/', title: '勇知跨線橋 2024-02-03 DE15 2515', platform: 'michinoku-lab', tag: '과선교' },
+          { url: 'https://ukkaritetsu.hatenablog.com/entry/202201article_4.html', title: '勇知の雪原とDE15宗谷ラッセル', platform: 'Hatena', tag: '설원' },
+        ],
+      },
+      toyotomi_horonobe: {
+        title: '豊富 ~ 下沼 ~ 幌延 (도요토미~시모누마~호로노베)',
+        links: [
+          { url: 'https://osatsu-liner.hatenablog.com/entry/2025/02/11/060000', title: '下沼～豊富 雪371レ DE15 2515', platform: 'Hatena', tag: '雪371レ' },
+          { url: 'http://mayakan.blog137.fc2.com/blog-entry-139.html', title: '北線 연속 작례 抜海~幌延', platform: 'FC2', tag: '연속작례' },
+          { url: 'https://ps22b.blog.fc2.com/blog-entry-577.html', title: 'DE15 2514 下沼‐幌延', platform: 'FC2', tag: 'DE15' },
+          { url: 'https://lazuliblue.exblog.jp/27977453/', title: '幌延町撮影会 버스 이동', platform: 'Excite', tag: '버스이동' },
+          { url: 'http://blog.livedoor.jp/mokko_su/archives/7280519.html', title: '북선 5개 지점 화각별 작례', platform: 'livedoor', tag: '화각정리' },
+          { url: 'https://mister54f.blog.fc2.com/blog-entry-212.html', title: '勇知~兜沼・豊富~下沼', platform: 'FC2', tag: '설원' },
+          { url: 'http://1980jnr.net/contents-de15-210107.html', title: '2021 북선 연속 작례', platform: '1980jnr', tag: '연속작례' },
+          { url: 'https://www.1980jnr.net/contents-de15-250212.html', title: '2025-02-12 북선 연속 작례', platform: '1980jnr', tag: '2025' },
+          { url: 'https://michinoku-lab.com/2024/05/30/post-7778/', title: '幌延冬季閉鎖踏切 2024-02-01', platform: 'michinoku-lab', tag: '건널목' },
+        ],
+      },
+      onoppunai_toikanbetsu: {
+        title: '구 雄信内 ~ 糠南 ~ 問寒別 (박명 한계 구간)',
+        links: [
+          { url: 'https://ganref.jp/m/tomita1964/portfolios/photo_detail/3530046', title: '雄信内俯瞰 GANREF', platform: 'GANREF', tag: '부감' },
+          { url: 'https://nanbee233.blog.fc2.com/blog-entry-1071.html?sp', title: '1/25 宗谷ラッセル 雄信内', platform: 'FC2', tag: '오놋푸나이' },
+          { url: 'https://michinoku-lab.com/2024/05/31/post-7780/', title: '雄信内 직선 패닝 2024-02-01', platform: 'michinoku-lab', tag: '패닝' },
+          { url: 'https://ukkaritetsu.hatenablog.com/entry/202201article_10.html', title: '雄信内俯瞰 雪372', platform: 'Hatena', tag: '부감' },
+          { url: 'https://kawaturu-tetudouroku.hatenablog.com/entry/2021/02/26/215317', title: '糠南駅 雪372レ DE15 2515', platform: 'Hatena', tag: '비경역' },
+          { url: 'https://osatsu-liner.hatenablog.com/entry/2025/02/15/060000', title: '問寒別～天塩中川 雪372レ', platform: 'Hatena', tag: '雪372レ' },
+          { url: 'http://e31059.blog.fc2.com/blog-entry-249.html', title: '問寒別カーブ 雪372レ', platform: 'FC2', tag: '커브' },
+          { url: 'https://stringkonjac.blog.fc2.com/blog-category-40.html', title: '問寒別橋梁カーブ', platform: 'FC2', tag: '교량커브' },
+          { url: 'https://michinoku-lab.com/2024/06/03/post-7817/', title: '問寒別川橋梁 2024-02-01', platform: 'michinoku-lab', tag: '교량' },
+          { url: 'https://www.youtube.com/watch?v=282EJBu0aow', title: 'DE15 糠南〜問寒別 영상', platform: 'YouTube', tag: '영상' },
+        ],
+      },
+      teshionakagawa: {
+        title: '天塩中川 (야간 정차 17:08~17:41)',
+        links: [
+          { url: 'https://jinseigaikidomari.blog.fc2.com/blog-entry-1373.html', title: '夜中の天塩中川駅 宗谷ラッセル', platform: 'FC2', tag: '야간정차' },
+        ],
+      },
+    };
+
+    const PLATFORM_COLORS = {
+      Ameba: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+      FC2: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+      Hatena: 'bg-blue-500/20 text-blue-300 border-blue-500/40',
+      livedoor: 'bg-orange-500/20 text-orange-300 border-orange-500/40',
+      Excite: 'bg-pink-500/20 text-pink-300 border-pink-500/40',
+      note: 'bg-teal-500/20 text-teal-300 border-teal-500/40',
+      YouTube: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+      GANREF: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+      '1980jnr': 'bg-violet-500/20 text-violet-300 border-violet-500/40',
+      '鉄道ホビダス': 'bg-red-500/20 text-red-300 border-red-500/40',
+      'michinoku-lab': 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+      tentetsuki: 'bg-lime-500/20 text-lime-300 border-lime-500/40',
+      Blogger: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+      '개인블로그': 'bg-slate-600/40 text-slate-200 border-slate-500/40',
+    };
+
+    // =========================================================================
+    // 2. 검증된 소야본선 28개 역 WGS84 좌표 및 영업거리 데이터
+    // =========================================================================
+    const STATIONS = [
+      { id: 'asahikawa', name: '旭川', ko: '아사히카와', km: 0.0, lat: 43.762694, lng: 142.358556, note: '하행 시발 / 상행 종착', galleryKey: 'kitaasahikawa' },
+      { id: 'shinasahikawa', name: '新旭川', ko: '신아사히카와', km: 3.7, lat: 43.779861, lng: 142.384444, note: '세키호쿠본선 분기', galleryKey: 'kitaasahikawa' },
+      { id: 'kitaasahikawa', name: '北旭川', ko: '북아사히카와', km: 6.6, lat: 43.800000, lng: 142.411111, spot: true, note: '도호쿠버스 81계통 접근 · 화물역 인근 직선', galleryKey: 'kitaasahikawa' },
+      { id: 'nagayama', name: '永山', ko: '나가야마', km: 9.3, lat: 43.814028, lng: 142.434361, spot: true, note: '역 구내 및 이시카리가와 교량 접근 거점', galleryKey: 'nagayama_kitanagayama' },
+      { id: 'kitanagayama', name: '北永山', ko: '기타나가야마', km: 11.4, lat: 43.826806, lng: 142.454667, spot: true, note: '승강장 직결 망원 압축 · 永山町16丁目踏切', galleryKey: 'kitanagayama_pippu' },
+      { id: 'pippu', name: '比布', ko: '핍푸', km: 17.1, lat: 43.874889, lng: 142.471667, note: '역 과선교 · 북측 건널목 · 도호쿠버스 환승', galleryKey: 'pippu' },
+      { id: 'ranru', name: '蘭留', ko: '란루', km: 22.8, lat: 43.925000, lng: 142.473611, spot: true, note: '란루 과선교 · 시오카리 고개 초입 (적설 최상)', galleryKey: 'ranru_shiokari' },
+      { id: 'shiokari', name: '塩狩', ko: '시오카리', km: 28.4, lat: 43.967639, lng: 142.454722, note: '시오카리 고개 정상 · 하행 35분 정차 (추격 핵심)', galleryKey: 'shiokari' },
+      { id: 'wassamu', name: '和寒', ko: '왓사무', km: 36.3, lat: 44.026806, lng: 142.415278, note: '하행 12분 정차 · 2차 추격 거점 · 북측 과선교', galleryKey: 'wassamu_shibetsu' },
+      { id: 'kenbuchi', name: '剣淵', ko: '겐부치', km: 45.2, lat: 44.096389, lng: 142.364444, spot: true, note: '왓사무~겐부치 설원 직선 (2/5 하행 박명 한계)', galleryKey: 'wassamu_shibetsu' },
+      { id: 'shibetsu', name: '士別', ko: '시베쓰', km: 53.9, lat: 44.172500, lng: 142.388278, note: '하행 16:52착 (일몰 16:48 직후)', galleryKey: 'wassamu_shibetsu' },
+      { id: 'furen', name: '風連', ko: '후렌', km: 68.1, lat: 44.292222, lng: 142.421389, note: '하행 19분 정차 (야간)' },
+      { id: 'nayoro', name: '名寄', ko: '나요로', km: 76.2, lat: 44.349444, lng: 142.465278, note: '하행 6시간 23분 / 상행 8시간 2분 야간 장기대기' },
+      { id: 'bifuka', name: '美深', ko: '비후카', km: 98.3, lat: 44.483283, lng: 142.350286, note: '심야 통과 구간' },
+      { id: 'otoineppu', name: '音威子府', ko: '오토이넷푸', km: 129.3, lat: 44.729167, lng: 142.260000, note: '하행 01:31 / 상행 18:28 야간 정차' },
+      { id: 'osashima', name: '筬島', ko: '오사시마', km: 135.6, lat: 44.738722, lng: 142.197639, note: '데시오가와 연선 (이번 스지 야간 통과)' },
+      { id: 'saku', name: '佐久', ko: '사쿠', km: 153.6, lat: 44.744000, lng: 142.048472, note: '국도 40호선 과선교 명소 (이번 스지 야간 통과)' },
+      { id: 'teshionakagawa', name: '天塩中川', ko: '데시오나카가와', km: 161.9, lat: 44.811889, lng: 142.075222, note: '상행 17:08~17:41 (33분 야간 정차 스냅)', galleryKey: 'teshionakagawa' },
+      { id: 'toikanbetsu', name: '問寒別', ko: '도이칸베쓰', km: 175.8, lat: 44.912472, lng: 142.025528, spot: true, note: '도이칸베쓰강 철교 커브 (2/5 상행 박명 한계)', galleryKey: 'onoppunai_toikanbetsu' },
+      { id: 'nukanan', name: '糠南', ko: '누카난', km: 178.0, lat: 44.920639, lng: 142.000778, spot: true, note: '목조 간이승강장 비경역 (2/5 상행 박명)', galleryKey: 'onoppunai_toikanbetsu' },
+      { id: 'onoppunai', name: '구 雄信内 신호장', ko: '구 오놋푸나이', km: 183.7, lat: 44.911417, lng: 141.935972, spot: true, note: '2025.03 폐역 · 오놋푸나이 부감 (2/5 상행 박명)', galleryKey: 'onoppunai_toikanbetsu' },
+      { id: 'horonobe', name: '幌延', ko: '호로노베', km: 199.4, lat: 45.014611, lng: 141.845917, note: '상행 15:44~15:49 (5분 정차) · 북선 최우선 거점', galleryKey: 'toyotomi_horonobe' },
+      { id: 'shimonuma', name: '下沼', ko: '시모누마', km: 207.2, lat: 45.037083, lng: 141.758060, spot: true, note: '사로베쓰 원야 · 시모누마 과선교', galleryKey: 'toyotomi_horonobe' },
+      { id: 'toyotomi', name: '豊富', ko: '도요토미', km: 215.9, lat: 45.104528, lng: 141.772389, spot: true, note: '특급 정차 · 엔간버스 연계 · 사로베쓰 직선', galleryKey: 'toyotomi_horonobe' },
+      { id: 'kabutonuma', name: '兜沼', ko: '가부토누마', km: 230.9, lat: 45.220250, lng: 141.697222, spot: true, note: '유치~가부토누마 설원 구간', galleryKey: 'north_top' },
+      { id: 'yuchi', name: '勇知', ko: '유치', km: 236.7, lat: 45.259139, lng: 141.684944, spot: true, note: '유치 설원 및 과선교 포인트', galleryKey: 'north_top' },
+      { id: 'bakkai', name: '구 抜海', ko: '구 밧카이', km: 245.0, lat: 45.316861, lng: 141.644556, spot: true, note: '2025.03 폐역 · 맑은 날 리시리산 배경 절경', galleryKey: 'north_top' },
+      { id: 'minamiwakkanai', name: '南稚内', ko: '미나미왓카나이', km: 256.7, lat: 45.398194, lng: 141.683000, note: '상행 시발 14:20 / 하행 종착 05:14', galleryKey: 'north_top' },
+    ];
+
+    const STATION_INDEX = Object.fromEntries(STATIONS.map((s, idx) => [s.id, idx]));
+
+    // =========================================================================
+    // 3. 하행 / 상행 운행 시각표 데이터 (분 단위: 익일은 +1440)
+    // =========================================================================
+    const SCHEDULES = {
+      down: {
+        id: 'down',
+        title: '하행 (下り · 旭川 → 南稚内)',
+        summary: '주간 촬영 핵심은 <strong class="text-blue-300">旭川~和寒</strong> 구간입니다. <strong class="text-amber-300">塩狩 35분 정차(15:20~15:55)</strong>를 활용해 JR+도호쿠버스로 2회 추격이 가능합니다.',
+        stops: [
+          { stationId: 'asahikawa', arr: null, dep: 850, dwellLabel: '시발', light: 'day', highlight: false },
+          { stationId: 'pippu', arr: 898, dep: 898, dwellLabel: '통과/단시간', light: 'day', highlight: false },
+          { stationId: 'shiokari', arr: 920, dep: 955, dwellLabel: '35분 정차 (추격 핵심)', light: 'day', highlight: true },
+          { stationId: 'wassamu', arr: 968, dep: 980, dwellLabel: '12분 정차 (16:08 보정)', light: 'day', highlight: true },
+          { stationId: 'shibetsu', arr: 1012, dep: 1013, dwellLabel: '1분 정차 (일몰 16:48 직후)', light: 'twilight', highlight: false },
+          { stationId: 'furen', arr: 1036, dep: 1055, dwellLabel: '19분 정차', light: 'night', highlight: false },
+          { stationId: 'nayoro', arr: 1072, dep: 1455, dwellLabel: '6시간 23분 야간대기', light: 'night', highlight: true },
+          { stationId: 'otoineppu', arr: 1531, dep: 1532, dwellLabel: '1분 정차', light: 'night', highlight: false },
+          { stationId: 'teshionakagawa', arr: 1579, dep: 1579, dwellLabel: '통과/단시간', light: 'night', highlight: false },
+          { stationId: 'horonobe', arr: 1668, dep: 1669, dwellLabel: '1분 정차', light: 'night', highlight: false },
+          { stationId: 'minamiwakkanai', arr: 1754, dep: null, dwellLabel: '종착', light: 'night', highlight: false },
+        ],
+      },
+      up: {
+        id: 'up',
+        title: '상행 (上り · 南稚内 → 旭川)',
+        summary: '주간 촬영 핵심은 <strong class="text-blue-300">南稚内~幌延</strong> 구간입니다. 호로노베(15:44~15:49) 이후 <strong class="text-amber-300">누카난~도이칸베쓰</strong>가 박명 한계이며, 데시오나카가와는 야간 33분 정차합니다.',
+        stops: [
+          { stationId: 'minamiwakkanai', arr: null, dep: 860, dwellLabel: '시발', light: 'day', highlight: false },
+          { stationId: 'horonobe', arr: 944, dep: 949, dwellLabel: '5분 정차 (북선 거점)', light: 'day', highlight: true },
+          { stationId: 'teshionakagawa', arr: 1028, dep: 1061, dwellLabel: '33분 정차 (야간 스냅)', light: 'night', highlight: true },
+          { stationId: 'otoineppu', arr: 1108, dep: 1109, dwellLabel: '1분 정차', light: 'night', highlight: false },
+          { stationId: 'nayoro', arr: 1185, dep: 1667, dwellLabel: '8시간 2분 야간대기', light: 'night', highlight: true },
+          { stationId: 'furen', arr: 1680, dep: 1680, dwellLabel: '통과/단시간', light: 'night', highlight: false },
+          { stationId: 'wassamu', arr: 1732, dep: 1732, dwellLabel: '통과/단시간', light: 'night', highlight: false },
+          { stationId: 'shiokari', arr: 1744, dep: 1744, dwellLabel: '통과/단시간', light: 'night', highlight: false },
+          { stationId: 'pippu', arr: 1763, dep: 1763, dwellLabel: '통과/단시간', light: 'night', highlight: false },
+          { stationId: 'asahikawa', arr: 1801, dep: null, dwellLabel: '종착', light: 'night', highlight: false },
+        ],
+      },
+    };
+
+    // 광량 색상 정의 (2027-02-05 일몰 16:46~16:49 기준)
+    const LIGHT_STYLES = {
+      day: { color: '#3b82f6', label: '주간', badgeCls: 'bg-blue-500/20 text-blue-300 border-blue-500/40' },
+      twilight: { color: '#f59e0b', label: '박명', badgeCls: 'bg-amber-500/20 text-amber-300 border-amber-500/40' },
+      night: { color: '#8b5cf6', label: '야간', badgeCls: 'bg-violet-500/20 text-violet-300 border-violet-500/40' },
+    };
+
+    // =========================================================================
+    // 4. 유틸리티 함수 (시간 포맷, 1:50,000 축척 계산)
+    // =========================================================================
+    const TARGET_SCALE = 50000;
+    const METERS_PER_PX_CSS = 0.0254 / 96;
+
+    function formatMin(m, showNextDay = true) {
+      if (m === null || m === undefined) return '--:--';
+      const isNext = m >= 1440;
+      const norm = ((m % 1440) + 1440) % 1440;
+      const hh = String(Math.floor(norm / 60)).padStart(2, '0');
+      const mm = String(Math.floor(norm % 60)).padStart(2, '0');
+      return (isNext && showNextDay ? '익일 ' : '') + `${hh}:${mm}`;
+    }
+
+    function classifyLightByMin(m) {
+      if (m <= 985) return 'day';      // ~ 16:25
+      if (m <= 1015) return 'twilight'; // 16:25 ~ 16:55
+      return 'night';                   // 16:55 이후
+    }
+
+    function getScaleDenom(lat, zoom) {
+      const metersPerPixel = (156543.03392 * Math.cos((lat * Math.PI) / 180)) / Math.pow(2, zoom);
+      return Math.round(metersPerPixel / METERS_PER_PX_CSS);
+    }
+
+    function getZoomForScale(lat, scaleDenom = TARGET_SCALE) {
+      return Math.log2((156543.03392 * Math.cos((lat * Math.PI) / 180)) / (scaleDenom * METERS_PER_PX_CSS));
+    }
+
+    function createSafeThumbnailSvg(platform, tag, idx) {
+      const palettes = [
+        ['#0f172a', '#1e3a8a', '#38bdf8'],
+        ['#0f172a', '#1e293b', '#f59e0b'],
+        ['#111827', '#312e81', '#a78bfa'],
+        ['#0c1425', '#0f766e', '#5eead4'],
+      ];
+      const [bg1, bg2, accent] = palettes[idx % palettes.length];
+      return `
+        <svg viewBox="0 0 320 112" class="w-full h-24 rounded-lg block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g${idx}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}" />
+              <stop offset="100%" stop-color="${bg2}" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="112" fill="url(#g${idx})" />
+          <!-- 설원 능선 실루엣 -->
+          <path d="M0 84 Q 70 58, 150 76 T 320 66 L 320 112 L 0 112 Z" fill="rgba(241,245,249,0.12)" />
+          <path d="M0 92 Q 95 72, 195 88 T 320 80 L 320 112 L 0 112 Z" fill="rgba(248,250,252,0.18)" />
+          <!-- 선로 원근 -->
+          <line x1="120" y1="74" x2="60" y2="112" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+          <line x1="138" y1="74" x2="195" y2="112" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+          <!-- DE15 러셀 실루엣 아이콘 -->
+          <g transform="translate(112, 42)">
+            <rect x="8" y="14" width="38" height="22" rx="3" fill="${accent}" opacity="0.9" />
+            <rect x="16" y="4" width="22" height="12" rx="2" fill="#f8fafc" opacity="0.92" />
+            <polygon points="0,36 10,20 10,36" fill="#f8fafc" opacity="0.95" />
+            <polygon points="46,36 58,24 58,36" fill="#cbd5e1" opacity="0.85" />
+            <circle cx="18" cy="37" r="3.5" fill="#0f172a" />
+            <circle cx="36" cy="37" r="3.5" fill="#0f172a" />
+          </g>
+          <!-- 눈보라 입자 -->
+          <circle cx="72" cy="52" r="2.2" fill="white" opacity="0.55" />
+          <circle cx="94" cy="40" r="1.5" fill="white" opacity="0.45" />
+          <circle cx="84" cy="68" r="2.8" fill="white" opacity="0.5" />
+          <circle cx="220" cy="30" r="1.5" fill="white" opacity="0.35" />
+          <circle cx="255" cy="48" r="2" fill="white" opacity="0.4" />
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 5. 전역 상태
+    // =========================================================================
+    let currentDir = 'down';
+    let activeStationId = 'shiokari';
+    let isScaleLocked = false;
+    let isAdjustingZoom = false;
+    let lineOpacityMode = 0;
+    let showCallouts = true;
+
+    // 시뮬레이션 상태
+    let simMin = 930; // 15:30 시오카리 정차 중
+    let isPlaying = false;
+    let simSpeed = 20;
+    let lastFrameTs = null;
+    let followTrain = false;
+
+    // =========================================================================
+    // 6. Leaflet 지도 초기화 (GSI 지형도 + 기본 축척 1:50,000)
+    // =========================================================================
+    const initialLat = STATIONS[STATION_INDEX['shiokari']].lat;
+    const initialLng = STATIONS[STATION_INDEX['shiokari']].lng;
+    const initialZoom = getZoomForScale(initialLat, TARGET_SCALE);
+
+    const map = L.map('map', {
+      center: [initialLat, initialLng],
+      zoom: initialZoom,
+      zoomSnap: 0.01,
+      zoomDelta: 0.25,
+      wheelPxPerZoomLevel: 120,
+      zoomControl: false,
+    });
+
+    L.control.zoom({ position: 'topleft' }).addTo(map);
+    L.control.scale({ imperial: false, maxWidth: 160, position: 'bottomleft' }).addTo(map);
+
+    const baseGsiStd = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
+      maxNativeZoom: 18,
+      maxZoom: 19,
+      attribution: '国土地理院 (GSI Japan)',
+    });
+    const baseGsiPale = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
+      maxNativeZoom: 18,
+      maxZoom: 19,
+      attribution: '国土地理院 (GSI Japan · 淡色地図)',
+    });
+    const baseGsiPhoto = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg', {
+      maxNativeZoom: 18,
+      maxZoom: 19,
+      attribution: '国土地理院 (GSI Japan · 航空写真)',
+    });
+    const baseOsm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxNativeZoom: 19,
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors',
+    });
+
+    baseGsiStd.addTo(map);
+
+    L.control.layers(
+      {
+        'GSI 표준 지형도 (등고선·철도)': baseGsiStd,
+        'GSI 담색 지도 (경로 강조용)': baseGsiPale,
+        'GSI 위성·항공사진': baseGsiPhoto,
+        'OpenStreetMap': baseOsm,
+      },
+      null,
+      { position: 'topleft' }
+    ).addTo(map);
+
+    const routeLayerGroup = L.layerGroup().addTo(map);
+    const spotMarkerGroup = L.layerGroup().addTo(map);
+    const stopMarkerGroup = L.layerGroup().addTo(map);
+    const calloutLayerGroup = L.layerGroup().addTo(map);
+
+    // =========================================================================
+    // 7. 실시간 1:50,000 축척 HUD 업데이트 및 잠금 로직
+    // =========================================================================
+    const elLiveScale = document.getElementById('liveScaleText');
+    const elScaleBadge = document.getElementById('scaleMatchBadge');
+    const elZoomReadout = document.getElementById('zoomReadout');
+
+    function updateScaleHud() {
+      const center = map.getCenter();
+      const z = map.getZoom();
+      const denom = getScaleDenom(center.lat, z);
+
+      elLiveScale.textContent = `1 : ${denom.toLocaleString('ko-KR')}`;
+      elZoomReadout.textContent = `z ${z.toFixed(2)}`;
+
+      const errRatio = Math.abs(denom - TARGET_SCALE) / TARGET_SCALE;
+      if (errRatio <= 0.02) {
+        elScaleBadge.textContent = '1:50,000 일치';
+        elScaleBadge.className = 'px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      } else if (denom < TARGET_SCALE) {
+        elScaleBadge.textContent = '확대됨';
+        elScaleBadge.className = 'px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40';
+      } else {
+        elScaleBadge.textContent = '축소됨';
+        elScaleBadge.className = 'px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-700 text-slate-300 border border-slate-600';
+      }
+    }
+
+    function snapTo50k(lat, lng, animate = true) {
+      const targetLat = lat !== undefined ? lat : map.getCenter().lat;
+      const targetLng = lng !== undefined ? lng : map.getCenter().lng;
+      const targetZoom = getZoomForScale(targetLat, TARGET_SCALE);
+      if (animate) {
+        map.flyTo([targetLat, targetLng], targetZoom, { duration: 0.7 });
+      } else {
+        map.setView([targetLat, targetLng], targetZoom, { animate: false });
+      }
+    }
+
+    map.on('zoom move', () => {
+      if (isScaleLocked && !isAdjustingZoom) {
+        const c = map.getCenter();
+        const idealZ = getZoomForScale(c.lat, TARGET_SCALE);
+        if (Math.abs(map.getZoom() - idealZ) > 0.005) {
+          isAdjustingZoom = true;
+          map.setZoom(idealZ, { animate: false });
+          isAdjustingZoom = false;
+        }
+      }
+      updateScaleHud();
+    });
+
+    // =========================================================================
+    // 8. 우측 작례 프리뷰 카드 패널 렌더링
+    // =========================================================================
+    function renderGalleryPanel(stationId) {
+      const st = STATIONS[STATION_INDEX[stationId]];
+      const gKey = st && st.galleryKey;
+      const group = gKey ? GALLERY_GROUPS[gKey] : null;
+
+      const titleEl = document.getElementById('galleryTitle');
+      const subEl = document.getElementById('gallerySubtitle');
+      const countBadge = document.getElementById('galleryCountBadge');
+      const headerCount = document.getElementById('headerGalleryCount');
+      const listEl = document.getElementById('galleryList');
+
+      if (!group) {
+        titleEl.textContent = `${st.name} (${st.ko})`;
+        subEl.textContent = st.note || '야간·심야 통과 구간';
+        countBadge.textContent = '0건';
+        headerCount.textContent = '0';
+        listEl.innerHTML = `
+          <div class="rounded-xl border border-slate-800 bg-slate-800/40 p-4 text-center text-xs text-slate-400">
+            <div class="text-2xl mb-2">🌙</div>
+            <div class="font-semibold text-slate-200 mb-1">등록된 주간 작례가 없는 구간입니다</div>
+            <p class="leading-relaxed">다른 촬영 포인트(예: 北旭川, 永山~比布, 蘭留~塩狩, 和寒~剣淵, 豊富~幌延, 구 雄信内~問寒別)를 클릭해 검증된 작례를 확인하세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      titleEl.textContent = group.title;
+      subEl.textContent = st.note || '검증된 작례 링크 목록';
+      countBadge.textContent = `${group.links.length}건`;
+      headerCount.textContent = String(group.links.length);
+
+      listEl.innerHTML = group.links
+        .map((item, idx) => {
+          const pCls = PLATFORM_COLORS[item.platform] || PLATFORM_COLORS['개인블로그'];
+          return `
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+               class="block rounded-xl overflow-hidden border border-slate-800 bg-slate-800/60 hover:bg-slate-800 hover:border-sky-400/60 transition group shadow-md">
+              <div class="relative overflow-hidden">
+                ${createSafeThumbnailSvg(item.platform, item.tag, idx)}
+                <div class="absolute top-2 left-2 flex items-center gap-1.5">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border backdrop-blur-sm ${pCls}">
+                    ${item.platform}
+                  </span>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-black/55 text-slate-100 border border-white/15 backdrop-blur-sm">
+                    ${item.tag}
+                  </span>
+                </div>
+                <div class="absolute bottom-1.5 right-2 px-1.5 py-0.5 rounded bg-black/60 text-[10px] font-mono text-sky-300 group-hover:bg-sky-600 group-hover:text-white transition">
+                  새 창 열기 ↗
+                </div>
+              </div>
+              <div class="p-2.5">
+                <div class="text-xs font-semibold text-slate-100 group-hover:text-sky-300 transition leading-snug">
+                  ${item.title}
+                </div>
+                <div class="mt-1 text-[10px] font-mono text-slate-400 truncate">
+                  ${item.url}
+                </div>
+              </div>
+            </a>
+          `;
+        })
+        .join('');
+    }
+
+    function openGalleryMobile() {
+      document.getElementById('galleryPanel').classList.remove('translate-y-full');
+    }
+    function closeGalleryMobile() {
+      document.getElementById('galleryPanel').classList.add('translate-y-full');
+    }
+
+    // =========================================================================
+    // 9. 방향별 노선 세그먼트 및 역 마커 렌더링
+    // =========================================================================
+    function getSegmentMidpointTime(dirKey, idxA, idxB) {
+      const sched = SCHEDULES[dirKey];
+      const kmMid = (STATIONS[idxA].km + STATIONS[idxB].km) / 2;
+
+      for (let i = 0; i < sched.stops.length - 1; i++) {
+        const s1 = sched.stops[i];
+        const s2 = sched.stops[i + 1];
+        const km1 = STATIONS[STATION_INDEX[s1.stationId]].km;
+        const km2 = STATIONS[STATION_INDEX[s2.stationId]].km;
+        const minKm = Math.min(km1, km2);
+        const maxKm = Math.max(km1, km2);
+
+        if (kmMid >= minKm - 0.001 && kmMid <= maxKm + 0.001) {
+          const ratio = km2 === km1 ? 0 : (kmMid - km1) / (km2 - km1);
+          return s1.dep + ratio * (s2.arr - s1.dep);
+        }
+      }
+      return 1000;
+    }
+
+    function buildPopupLinksHtml(station) {
+      if (!station.galleryKey || !GALLERY_GROUPS[station.galleryKey]) return '';
+      const links = GALLERY_GROUPS[station.galleryKey].links.slice(0, 2);
+      const total = GALLERY_GROUPS[station.galleryKey].links.length;
+      return `
+        <div class="mt-2 pt-1.5 border-t border-slate-800 space-y-1">
+          <div class="text-[10px] font-bold text-indigo-300">검증 작례 (${total}건 중 상위 2건):</div>
+          ${links
+            .map(
+              (l) => `
+            <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="block text-[11px] text-sky-300 hover:underline truncate">
+              ↗ [${l.platform}] ${l.title}
+            </a>`
+            )
+            .join('')}
+        </div>
+      `;
+    }
+
+    function renderMapLayers() {
+      routeLayerGroup.clearLayers();
+      spotMarkerGroup.clearLayers();
+      stopMarkerGroup.clearLayers();
+      calloutLayerGroup.clearLayers();
+
+      const sched = SCHEDULES[currentDir];
+      const stopMap = Object.fromEntries(sched.stops.map((s) => [s.stationId, s]));
+
+      const opacities = [0.92, 0.4, 0];
+      const currentOpacity = opacities[lineOpacityMode];
+
+      if (currentOpacity > 0) {
+        for (let i = 0; i < STATIONS.length - 1; i++) {
+          const stA = STATIONS[i];
+          const stB = STATIONS[i + 1];
+          const midMin = getSegmentMidpointTime(currentDir, i, i + 1);
+          const lightKey = classifyLightByMin(midMin);
+          const color = LIGHT_STYLES[lightKey].color;
+
+          L.polyline(
+            [[stA.lat, stA.lng], [stB.lat, stB.lng]],
+            { color: '#ffffff', weight: 7, opacity: currentOpacity * 0.85, lineCap: 'round' }
+          ).addTo(routeLayerGroup);
+
+          L.polyline(
+            [[stA.lat, stA.lng], [stB.lat, stB.lng]],
+            { color, weight: 4, opacity: currentOpacity, lineCap: 'round' }
+          ).addTo(routeLayerGroup);
+        }
+      }
+
+      // 중간 촬영 포인트(스팟) 마커
+      STATIONS.forEach((st) => {
+        if (stopMap[st.id]) return;
+        const isSpot = Boolean(st.spot);
+        const marker = L.circleMarker([st.lat, st.lng], {
+          radius: isSpot ? 6 : 4,
+          color: '#ffffff',
+          weight: 1.5,
+          fillColor: isSpot ? '#14b8a6' : '#64748b',
+          fillOpacity: 0.92,
+        });
+
+        marker.bindTooltip(
+          `<div class="text-xs"><strong>${st.name} (${st.ko})</strong> · ${st.km}km<br/><span class="text-slate-300">${st.note || ''}</span></div>`,
+          { direction: 'top', offset: [0, -6] }
+        );
+        marker.bindPopup(`
+          <div class="min-w-[210px] max-w-[250px]">
+            <div class="font-bold text-sm text-white">${st.name} <span class="text-xs font-normal text-slate-400">(${st.ko})</span></div>
+            <div class="text-[11px] text-slate-300 mt-1">${st.note || ''}</div>
+            ${buildPopupLinksHtml(st)}
+          </div>
+        `);
+        marker.on('click', () => focusStation(st.id, true, true));
+        marker.addTo(spotMarkerGroup);
+      });
+
+      // 시각표 주요 역 마커 & 영구 라벨
+      sched.stops.forEach((stop) => {
+        const st = STATIONS[STATION_INDEX[stop.stationId]];
+        const lightColor = LIGHT_STYLES[stop.light].color;
+        const isActive = activeStationId === st.id;
+
+        const marker = L.circleMarker([st.lat, st.lng], {
+          radius: stop.highlight ? 8.5 : 6.5,
+          color: '#ffffff',
+          weight: isActive ? 3 : 2,
+          fillColor: lightColor,
+          fillOpacity: 1,
+        });
+
+        const timeStr =
+          stop.arr !== null && stop.dep !== null && stop.arr !== stop.dep
+            ? `${formatMin(stop.arr, false)}착 / ${formatMin(stop.dep, false)}발`
+            : stop.arr === null
+            ? `${formatMin(stop.dep, false)} 발`
+            : stop.dep === null
+            ? `${formatMin(stop.arr, false)} 착`
+            : `${formatMin(stop.arr, false)} 통과`;
+
+        marker.bindPopup(`
+          <div class="min-w-[210px] max-w-[260px]">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-bold text-sm text-white">${st.name} <span class="text-xs font-normal text-slate-400">(${st.ko})</span></span>
+              <span class="font-mono text-[10px] text-slate-400">${st.km}km</span>
+            </div>
+            <div class="font-mono text-xs text-sky-300 font-semibold">${timeStr}</div>
+            <div class="text-[11px] text-amber-300 mt-0.5">${stop.dwellLabel}</div>
+            <div class="text-[11px] text-slate-400 mt-1 pt-1 border-t border-slate-800">${st.note}</div>
+            ${buildPopupLinksHtml(st)}
+          </div>
+        `);
+
+        marker.on('click', () => focusStation(st.id, false, true));
+        marker.addTo(stopMarkerGroup);
+
+        if (showCallouts) {
+          const dwellShort =
+            stop.arr !== null && stop.dep !== null && stop.dep > stop.arr
+              ? `${stop.dep - stop.arr >= 60 ? Math.floor((stop.dep - stop.arr) / 60) + '시간 ' + ((stop.dep - stop.arr) % 60) + '분' : (stop.dep - stop.arr) + '분'}`
+              : '';
+
+          const shortTime =
+            stop.arr !== null && stop.dep !== null && stop.arr !== stop.dep
+              ? `${formatMin(stop.arr, false)}-${formatMin(stop.dep, false)}`
+              : formatMin(stop.dep !== null ? stop.dep : stop.arr, false);
+
+          const calloutIcon = L.divIcon({
+            className: '',
+            iconAnchor: [-12, 14],
+            html: `
+              <div class="station-callout ${isActive ? 'active-callout' : ''}" data-station="${st.id}">
+                <span class="inline-block w-2 h-2 rounded-full mr-1" style="background:${lightColor}"></span>
+                <strong class="text-white">${st.name}</strong>
+                <span class="font-mono text-sky-300 ml-1">${shortTime}</span>
+                ${dwellShort ? `<span class="ml-1 px-1 py-0.2 rounded bg-amber-500/25 text-amber-300 font-bold text-[10px]">${dwellShort}</span>` : ''}
+              </div>
+            `,
+          });
+
+          const calloutMarker = L.marker([st.lat, st.lng], { icon: calloutIcon, interactive: true });
+          calloutMarker.on('click', () => focusStation(st.id, true, true));
+          calloutMarker.addTo(calloutLayerGroup);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 10. 좌측 시각적 타임라인 렌더링
+    // =========================================================================
+    function renderTimeline() {
+      const sched = SCHEDULES[currentDir];
+      document.getElementById('directionSummary').innerHTML = sched.summary;
+
+      const container = document.getElementById('timelineContainer');
+      container.innerHTML = '';
+
+      sched.stops.forEach((stop, idx) => {
+        const stIdx = STATION_INDEX[stop.stationId];
+        const st = STATIONS[stIdx];
+        const lightInfo = LIGHT_STYLES[stop.light];
+        const isActive = activeStationId === st.id;
+        const linkCount = st.galleryKey && GALLERY_GROUPS[st.galleryKey] ? GALLERY_GROUPS[st.galleryKey].links.length : 0;
+
+        const timeDisplay =
+          stop.arr !== null && stop.dep !== null && stop.arr !== stop.dep
+            ? `<span>${formatMin(stop.arr)}</span> <span class="text-slate-500">→</span> <span>${formatMin(stop.dep)}</span>`
+            : stop.arr === null
+            ? `<span>발 ${formatMin(stop.dep)}</span>`
+            : stop.dep === null
+            ? `<span>착 ${formatMin(stop.arr)}</span>`
+            : `<span>${formatMin(stop.arr)}</span>`;
+
+        const card = document.createElement('div');
+        card.className = 'relative pl-6 pb-3 cursor-pointer group';
+
+        let nextLineColor = '#334155';
+        if (idx < sched.stops.length - 1) {
+          const nextStop = sched.stops[idx + 1];
+          const midT = (stop.dep + nextStop.arr) / 2;
+          nextLineColor = LIGHT_STYLES[classifyLightByMin(midT)].color;
+        }
+
+        // 중간 촬영 포인트(스팟) 칩
+        let intermediateHtml = '';
+        if (idx < sched.stops.length - 1) {
+          const nextIdx = STATION_INDEX[sched.stops[idx + 1].stationId];
+          const step = nextIdx > stIdx ? 1 : -1;
+          const spots = [];
+          for (let k = stIdx + step; k !== nextIdx; k += step) {
+            if (STATIONS[k].spot) spots.push(STATIONS[k]);
+          }
+          if (spots.length > 0) {
+            intermediateHtml = `
+              <div class="mt-2 flex flex-wrap gap-1">
+                ${spots
+                  .map((sp) => {
+                    const spCnt = sp.galleryKey && GALLERY_GROUPS[sp.galleryKey] ? GALLERY_GROUPS[sp.galleryKey].links.length : 0;
+                    return `
+                      <button type="button" data-spot-id="${sp.id}" class="spot-pill px-1.5 py-0.5 rounded bg-slate-800/90 hover:bg-teal-500/20 border border-slate-700 hover:border-teal-400/60 text-[10px] text-teal-300 transition">
+                        📷 ${sp.name}${spCnt ? ` (${spCnt})` : ''}
+                      </button>`;
+                  })
+                  .join('')}
+              </div>
+            `;
+          }
+        }
+
+        card.innerHTML = `
+          ${idx < sched.stops.length - 1 ? `<div class="absolute left-[9px] top-4 bottom-0 w-0.5" style="background:${nextLineColor}"></div>` : ''}
+          <div class="absolute left-[3px] top-2.5 w-3.5 h-3.5 rounded-full border-2 border-white shadow" style="background:${lightInfo.color}"></div>
+
+          <div class="rounded-xl p-2.5 border transition ${
+            isActive
+              ? 'bg-sky-950/50 border-sky-400/70 shadow-lg shadow-sky-950/40'
+              : 'bg-slate-800/50 border-slate-800 hover:border-slate-600 hover:bg-slate-800/80'
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-baseline gap-1.5 min-w-0">
+                <span class="font-bold text-sm text-white truncate">${st.name}</span>
+                <span class="text-xs text-slate-400 truncate">${st.ko}</span>
+                ${linkCount ? `<span class="text-[10px] font-mono text-indigo-300">📷${linkCount}</span>` : ''}
+              </div>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 ${lightInfo.badgeCls}">
+                ${lightInfo.label}
+              </span>
+            </div>
+
+            <div class="mt-1 flex items-center justify-between gap-2">
+              <div class="font-mono text-xs font-semibold text-sky-300">${timeDisplay}</div>
+              <span class="text-[11px] font-medium ${stop.highlight ? 'text-amber-300 font-bold' : 'text-slate-400'}">
+                ${stop.dwellLabel}
+              </span>
+            </div>
+            ${intermediateHtml}
+          </div>
+        `;
+
+        card.addEventListener('click', (e) => {
+          const spotBtn = e.target.closest('.spot-pill');
+          if (spotBtn) {
+            e.stopPropagation();
+            focusStation(spotBtn.dataset.spotId, true, true);
+            return;
+          }
+          focusStation(st.id, true, true);
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    function focusStation(stationId, doFly = true, openPanelOnMobile = false) {
+      activeStationId = stationId;
+      const st = STATIONS[STATION_INDEX[stationId]];
+      if (doFly && st) {
+        snapTo50k(st.lat, st.lng, true);
+      }
+      renderTimeline();
+      renderMapLayers();
+      renderGalleryPanel(stationId);
+
+      if (window.innerWidth < 768) {
+        closeMobileSidebar();
+      }
+      if (openPanelOnMobile && window.innerWidth < 1024) {
+        openGalleryMobile();
+      }
+    }
+
+    // =========================================================================
+    // 11. 실시간 열차 위치 보간 및 시뮬레이션 엔진
+    // =========================================================================
+    const trainIcon = L.divIcon({
+      className: '',
+      iconSize: [32, 32],
+      iconAnchor: [16, 16],
+      html: `
+        <div class="relative w-8 h-8 flex items-center justify-center">
+          <div class="train-pulse-ring absolute inset-0 rounded-full bg-rose-500/50"></div>
+          <div class="relative w-7 h-7 rounded-full bg-rose-600 border-2 border-white shadow-lg flex items-center justify-center text-[10px] font-mono font-bold text-white">
+            DE15
+          </div>
+        </div>
+      `,
+    });
+
+    const trainMarker = L.marker([initialLat, initialLng], { icon: trainIcon, zIndexOffset: 1000 }).addTo(map);
+
+    function interpolateByKm(km) {
+      if (km <= STATIONS[0].km) return [STATIONS[0].lat, STATIONS[0].lng];
+      const last = STATIONS[STATIONS.length - 1];
+      if (km >= last.km) return [last.lat, last.lng];
+
+      for (let i = 0; i < STATIONS.length - 1; i++) {
+        const a = STATIONS[i];
+        const b = STATIONS[i + 1];
+        if (km >= a.km && km <= b.km) {
+          const t = (km - a.km) / (b.km - a.km);
+          return [a.lat + t * (b.lat - a.lat), a.lng + t * (b.lng - a.lng)];
+        }
+      }
+      return [STATIONS[0].lat, STATIONS[0].lng];
+    }
+
+    function computeTrainState(dirKey, minute) {
+      const stops = SCHEDULES[dirKey].stops;
+      const first = stops[0];
+      const last = stops[stops.length - 1];
+
+      const firstSt = STATIONS[STATION_INDEX[first.stationId]];
+      const lastSt = STATIONS[STATION_INDEX[last.stationId]];
+
+      if (minute < first.dep) {
+        return {
+          lat: firstSt.lat,
+          lng: firstSt.lng,
+          status: `${firstSt.name} 출발 대기 (출발 ${formatMin(first.dep, false)})`,
+        };
+      }
+      if (minute >= last.arr) {
+        return {
+          lat: lastSt.lat,
+          lng: lastSt.lng,
+          status: `${lastSt.name} 종착 완료 (${formatMin(last.arr, false)} 착)`,
+        };
+      }
+
+      for (let i = 0; i < stops.length; i++) {
+        const cur = stops[i];
+        const curSt = STATIONS[STATION_INDEX[cur.stationId]];
+
+        if (cur.arr !== null && cur.dep !== null && minute >= cur.arr && minute <= cur.dep && cur.dep > cur.arr) {
+          const rem = Math.ceil(cur.dep - minute);
+          const remText = rem >= 60 ? `${Math.floor(rem / 60)}시간 ${rem % 60}분` : `${rem}분`;
+          return {
+            lat: curSt.lat,
+            lng: curSt.lng,
+            status: `${curSt.name} 정차 중 (남은 ${remText})`,
+          };
+        }
+
+        if (i < stops.length - 1) {
+          const nxt = stops[i + 1];
+          if (minute >= cur.dep && minute <= nxt.arr) {
+            const nxtSt = STATIONS[STATION_INDEX[nxt.stationId]];
+            const ratio = nxt.arr === cur.dep ? 0 : (minute - cur.dep) / (nxt.arr - cur.dep);
+            const kmNow = curSt.km + ratio * (nxtSt.km - curSt.km);
+            const [lat, lng] = interpolateByKm(kmNow);
+            return {
+              lat,
+              lng,
+              status: `운행 중 · ${curSt.name} → ${nxtSt.name} (${kmNow.toFixed(1)}km)`,
+            };
+          }
+        }
+      }
+
+      return { lat: firstSt.lat, lng: firstSt.lng, status: '대기 중' };
+    }
+
+    function updateSimulationUI() {
+      const state = computeTrainState(currentDir, simMin);
+      trainMarker.setLatLng([state.lat, state.lng]);
+
+      document.getElementById('simTimeDisplay').textContent = formatMin(simMin);
+      document.getElementById('simStatusText').textContent = state.status;
+      document.getElementById('timeSlider').value = Math.round(simMin);
+
+      const lightKey = classifyLightByMin(simMin);
+      const lightInfo = LIGHT_STYLES[lightKey];
+      const badge = document.getElementById('simLightBadge');
+      badge.textContent = lightInfo.label;
+      badge.className = `px-2 py-0.5 rounded-md text-[11px] font-bold border ${lightInfo.badgeCls}`;
+
+      if (followTrain) {
+        snapTo50k(state.lat, state.lng, false);
+      }
+    }
+
+    function animationLoop(ts) {
+      if (isPlaying) {
+        if (lastFrameTs !== null) {
+          const dtSec = (ts - lastFrameTs) / 1000;
+          simMin += dtSec * simSpeed;
+          if (simMin >= 1810) {
+            simMin = 840;
+          }
+          updateSimulationUI();
+        }
+        lastFrameTs = ts;
+      } else {
+        lastFrameTs = null;
+      }
+      requestAnimationFrame(animationLoop);
+    }
+
+    // =========================================================================
+    // 12. UI 이벤트 바인딩
+    // =========================================================================
+    function switchDirection(dir) {
+      currentDir = dir;
+      const tabDown = document.getElementById('tabDown');
+      const tabUp = document.getElementById('tabUp');
+
+      if (dir === 'down') {
+        tabDown.className = 'py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center bg-sky-600 text-white shadow';
+        tabUp.className = 'py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 hover:bg-slate-800/70';
+        activeStationId = 'shiokari';
+        simMin = 930;
+      } else {
+        tabUp.className = 'py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center bg-sky-600 text-white shadow';
+        tabDown.className = 'py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 hover:bg-slate-800/70';
+        activeStationId = 'horonobe';
+        simMin = 946;
+      }
+
+      const st = STATIONS[STATION_INDEX[activeStationId]];
+      snapTo50k(st.lat, st.lng, true);
+      renderTimeline();
+      renderMapLayers();
+      renderGalleryPanel(activeStationId);
+      updateSimulationUI();
+    }
+
+    document.getElementById('tabDown').addEventListener('click', () => switchDirection('down'));
+    document.getElementById('tabUp').addEventListener('click', () => switchDirection('up'));
+
+    document.getElementById('btnSnap50k').addEventListener('click', () => {
+      snapTo50k(undefined, undefined, true);
+    });
+
+    document.getElementById('chkLock50k').addEventListener('change', (e) => {
+      isScaleLocked = e.target.checked;
+      if (isScaleLocked) {
+        map.scrollWheelZoom.disable();
+        map.doubleClickZoom.disable();
+        snapTo50k(undefined, undefined, true);
+      } else {
+        map.scrollWheelZoom.enable();
+        map.doubleClickZoom.enable();
+      }
+    });
+
+    function unlockScaleIfNeeded() {
+      if (isScaleLocked) {
+        isScaleLocked = false;
+        document.getElementById('chkLock50k').checked = false;
+        map.scrollWheelZoom.enable();
+        map.doubleClickZoom.enable();
+      }
+    }
+
+    document.getElementById('btnViewAll').addEventListener('click', () => {
+      unlockScaleIfNeeded();
+      map.fitBounds(L.latLngBounds(STATIONS.map((s) => [s.lat, s.lng])), { padding: [36, 36] });
+    });
+
+    document.getElementById('btnViewDownDay').addEventListener('click', () => {
+      unlockScaleIfNeeded();
+      if (currentDir !== 'down') switchDirection('down');
+      const sub = STATIONS.slice(STATION_INDEX['asahikawa'], STATION_INDEX['wassamu'] + 1);
+      map.fitBounds(L.latLngBounds(sub.map((s) => [s.lat, s.lng])), { padding: [44, 44] });
+    });
+
+    document.getElementById('btnViewUpDay').addEventListener('click', () => {
+      unlockScaleIfNeeded();
+      if (currentDir !== 'up') switchDirection('up');
+      const sub = STATIONS.slice(STATION_INDEX['horonobe'], STATION_INDEX['minamiwakkanai'] + 1);
+      map.fitBounds(L.latLngBounds(sub.map((s) => [s.lat, s.lng])), { padding: [44, 44] });
+    });
+
+    document.getElementById('btnLineOpacity').addEventListener('click', (e) => {
+      lineOpacityMode = (lineOpacityMode + 1) % 3;
+      const labels = ['노선선: 진하게', '노선선: 반투명', '노선선: 숨김'];
+      e.target.textContent = labels[lineOpacityMode];
+      renderMapLayers();
+    });
+
+    document.getElementById('btnToggleLabels').addEventListener('click', (e) => {
+      showCallouts = !showCallouts;
+      e.target.textContent = showCallouts ? '라벨: 표시' : '라벨: 숨김';
+      e.target.className = showCallouts
+        ? 'flex-1 py-1 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-[11px] font-medium transition'
+        : 'flex-1 py-1 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 text-[11px] font-medium transition';
+      renderMapLayers();
+    });
+
+    // 시뮬레이션 컨트롤
+    document.getElementById('btnPlayPause').addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      document.getElementById('iconPlay').classList.toggle('hidden', isPlaying);
+      document.getElementById('iconPause').classList.toggle('hidden', !isPlaying);
+    });
+
+    document.getElementById('selSpeed').addEventListener('change', (e) => {
+      simSpeed = Number(e.target.value);
+    });
+
+    document.getElementById('timeSlider').addEventListener('input', (e) => {
+      simMin = Number(e.target.value);
+      updateSimulationUI();
+    });
+
+    document.getElementById('chkFollowTrain').addEventListener('change', (e) => {
+      followTrain = e.target.checked;
+      if (followTrain) updateSimulationUI();
+    });
+
+    // 작례 패널 토글 (모바일/태블릿)
+    document.getElementById('btnToggleGallery').addEventListener('click', () => {
+      const panel = document.getElementById('galleryPanel');
+      if (window.innerWidth < 1024) {
+        panel.classList.toggle('translate-y-full');
+      } else {
+        panel.classList.toggle('hidden');
+        setTimeout(() => map.invalidateSize(), 220);
+      }
+    });
+    document.getElementById('btnCloseGallery').addEventListener('click', closeGalleryMobile);
+
+    // 모바일 사이드바 토글
+    const sidebarEl = document.getElementById('sidebar');
+    const backdropEl = document.getElementById('sidebarBackdrop');
+
+    function openMobileSidebar() {
+      sidebarEl.classList.remove('-translate-x-full');
+      backdropEl.classList.remove('hidden');
+    }
+    function closeMobileSidebar() {
+      sidebarEl.classList.add('-translate-x-full');
+      backdropEl.classList.add('hidden');
+    }
+
+    document.getElementById('mobileSidebarToggle').addEventListener('click', () => {
+      if (sidebarEl.classList.contains('-translate-x-full')) {
+        openMobileSidebar();
+      } else {
+        closeMobileSidebar();
+      }
+    });
+    backdropEl.addEventListener('click', closeMobileSidebar);
+
+    // 초기 실행
+    window.addEventListener('load', () => {
+      renderTimeline();
+      renderMapLayers();
+      renderGalleryPanel(activeStationId);
+      updateScaleHud();
+      updateSimulationUI();
+      requestAnimationFrame(animationLoop);
+    });
+  </script>
+</body>
+</html>
