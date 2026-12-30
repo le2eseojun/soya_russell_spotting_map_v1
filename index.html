@@ -2,12 +2,20 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0f172a" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="SoyaDE15" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://unpkg.com 'sha256-meK5yMRypAahLWj9tuTefTAeQ2Zjx7UVnLZ6Tdlk5T4=' 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH'; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://cyberjapandata.gsi.go.jp https://cyberjapandata2.gsi.go.jp https://*.basemaps.cartocdn.com https://unpkg.com https://fojbjqnbloytxbthgzlz.supabase.co; connect-src 'self' https://cyberjapandata2.gsi.go.jp https://fojbjqnbloytxbthgzlz.supabase.co; font-src 'self' data: https://unpkg.com; object-src 'none'; base-uri 'none'; form-action 'self';" />
-<title>宗谷ラッセル 2026-27 確定スジ & 1:50,000 地形図ビューア v3.0</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://unpkg.com 'sha256-cD9BzqaxArusz7jpV99jUvetcsmiMiyJy9QSnpCJDkI=' 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH'; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://cyberjapandata.gsi.go.jp https://cyberjapandata2.gsi.go.jp https://*.basemaps.cartocdn.com https://unpkg.com https://fojbjqnbloytxbthgzlz.supabase.co; connect-src 'self' https://cyberjapandata2.gsi.go.jp https://fojbjqnbloytxbthgzlz.supabase.co; font-src 'self' data: https://unpkg.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self';" />
+<title>宗谷ラッセル 2026-27 確定スジ & 1:50,000 地形図ビューア v3.1</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
       crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -734,6 +742,246 @@
   .adm-badge-btn {
     border-color: #10b981 !important; background: rgba(16, 185, 129, 0.2) !important; color: #a7f3d0 !important;
   }
+
+  /* v3.1 Strict Stacking Context Isolation so Leaflet Controls NEVER bleed over Drawers/Sheets */
+  .map-wrap { isolation: isolate; z-index: 1; }
+
+  /* In-App Browser Helper Banner (Instagram / KakaoTalk / LINE) */
+  .inapp-banner {
+    display: none; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 10px; background: linear-gradient(90deg, #7c2d12, #9a3412);
+    border-bottom: 1px solid #fb923c; color: #ffedd5; font-size: 11px; font-weight: 600;
+    flex-shrink: 0; z-index: 1400;
+  }
+  .inapp-banner.show { display: flex; }
+  .inapp-banner-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .inapp-btn {
+    background: #fed7aa; color: #431407; font-weight: 800; font-size: 10.5px;
+    padding: 3px 8px; border-radius: 5px; white-space: nowrap;
+  }
+
+  /* Desktop hidden mobile-only components */
+  .mobile-only { display: none; }
+  .mobile-bottom-nav { display: none; }
+  .mobile-sheet-backdrop { display: none; }
+  .mobile-fab-stack { display: none; }
+  .mobile-legend-toggle { display: none; }
+  .sheet-grab-bar { display: none; }
+
+  /* Desktop PWA Install button in header */
+  .hdr-btn.pwa-install-btn {
+    display: none; border-color: #10b981; background: rgba(16, 185, 129, 0.2); color: #a7f3d0;
+  }
+  .hdr-btn.pwa-install-btn.show { display: inline-flex; }
+
+  /* Mobile More Drawer (⋯) */
+  .mobile-drawer {
+    position: fixed; inset: 0; z-index: 2200;
+    background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(3px);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .mobile-drawer.open { display: flex; }
+  .mobile-drawer-sheet {
+    width: 100%; max-width: 540px; max-height: 82dvh;
+    background: #0f172a; border-top: 2px solid #38bdf8;
+    border-radius: 18px 18px 0 0; display: flex; flex-direction: column;
+    overflow: hidden; box-shadow: 0 -16px 40px rgba(0,0,0,0.8);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .md-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; border-bottom: 1px solid #1e293b;
+  }
+  .md-head h3 { font-size: 13.5px; font-weight: 800; color: #f8fafc; }
+  .md-body {
+    overflow-y: auto; padding: 12px 14px 18px; display: flex; flex-direction: column; gap: 11px;
+  }
+  .md-sec-title {
+    font-size: 10.5px; font-weight: 800; color: #7dd3fc; letter-spacing: 0.4px;
+    text-transform: uppercase; margin-bottom: 5px;
+  }
+  .md-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .md-action {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 10px; border-radius: 9px; font-size: 12px; font-weight: 700;
+    background: #1e293b; border: 1px solid #334155; color: #f1f5f9; text-align: center;
+  }
+  .md-action:hover, .md-action:active { border-color: #38bdf8; background: #263449; color: #fff; }
+  .md-action.accent { background: rgba(16, 185, 129, 0.18); border-color: #10b981; color: #a7f3d0; }
+  .md-action.blue { background: rgba(37, 99, 235, 0.22); border-color: #60a5fa; color: #dbeafe; }
+  .md-action.danger { background: rgba(220, 38, 38, 0.16); border-color: #ef4444; color: #fecaca; }
+  .md-list { display: flex; flex-direction: column; gap: 5px; }
+  .md-list-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 10px; border-radius: 8px; background: #131d31; border: 1px solid #263449;
+    color: #e2e8f0; font-size: 12px; font-weight: 600;
+  }
+  .md-list-link small { display: block; font-size: 10px; color: #94a3b8; font-weight: 500; }
+
+  /* =====================================================================
+   *  MOBILE APP MODE (≤ 960px) — Clean 1-Row Header, Bottom Sheets, Bottom Nav
+   * ===================================================================== */
+  @media (max-width: 960px) {
+    .mobile-only { display: inline-flex; }
+
+    /* 1-Row Slim Top Header (48px + safe area) */
+    .header {
+      padding: max(6px, env(safe-area-inset-top)) 10px 6px;
+      flex-wrap: nowrap; gap: 6px; min-height: 48px; z-index: 1300;
+    }
+    .brand { flex: 1; min-width: 0; gap: 6px; }
+    .mobile-nav { display: none !important; }
+    .title-wrap h1 { font-size: 13px; }
+    .title-wrap .sub { display: none; }
+    .header-controls { flex-wrap: nowrap; gap: 5px; flex-shrink: 0; }
+
+    /* Hide desktop-only header clutter on mobile (all moved to Bottom Nav & More Drawer) */
+    .header-controls .ops-widget,
+    .header-controls .field-dd,
+    .header-controls #btnOpenPocket,
+    .header-controls #langSelect,
+    .header-controls #btnTogglePanel,
+    .header-controls #btnHeaderLock,
+    .header-controls #btnOpenInfo,
+    .header-controls #btnPwaInstallHdr {
+      display: none !important;
+    }
+    .hdr-btn.date-pill {
+      padding: 4px 7px; font-size: 11px; gap: 3px;
+    }
+
+    /* Hide Leaflet +/- zoom buttons on touch mobile (pinch-zoom is native) */
+    .leaflet-control-zoom { display: none !important; }
+    .leaflet-top.leaflet-left { top: 6px; left: 6px; }
+    .leaflet-bottom.leaflet-left { bottom: 6px; left: 6px; }
+
+    /* Compact Scale HUD at Top-Right */
+    .scale-hud {
+      top: 8px; right: 8px; min-width: 0; padding: 6px 9px; border-radius: 9px;
+    }
+    .scale-readout { font-size: 12px; }
+    .scale-hud:not(.collapsed) { min-width: 196px; }
+
+    /* Hide Legend by default on mobile; show only when toggled via ? button */
+    .map-legend {
+      display: none; top: 94px; bottom: auto; left: 8px; max-width: 245px; font-size: 10.5px; z-index: 975;
+    }
+    .map-legend.mobile-show { display: block; }
+    .mobile-legend-toggle {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      position: absolute; top: 58px; left: 6px; z-index: 960;
+      background: rgba(10, 15, 28, 0.94); border: 1.5px solid #475569; color: #e2e8f0;
+      border-radius: 99px; padding: 5px 9px; font-size: 10.5px; font-weight: 800;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.55);
+    }
+    .mobile-legend-toggle.active { border-color: #38bdf8; color: #7dd3fc; }
+
+    /* Right-Edge Quick Floating Action Buttons (GPS / Sun / Pin) */
+    .mobile-fab-stack {
+      display: flex; flex-direction: column; gap: 8px;
+      position: absolute; right: 10px; bottom: 14px; z-index: 960;
+    }
+    .m-fab {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(15, 23, 42, 0.95); border: 1.5px solid #475569;
+      color: #f8fafc; font-size: 17px;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.65); transition: 0.15s;
+    }
+    .m-fab.gps { border-color: #60a5fa; }
+    .m-fab.sun { border-color: #f59e0b; }
+    .m-fab.pin { border-color: #10b981; }
+    .m-fab.active { background: #0284c7; border-color: #bae6fd; transform: scale(1.06); }
+
+    /* Mobile Tool Cards (Sun, FOV, Ruler): clean docked overlay card above sim bar */
+    .sun-card, .tool-card, .tool-card.ruler-card {
+      top: auto !important; bottom: 10px !important;
+      left: 8px !important; right: 60px !important;
+      width: auto !important; max-width: none !important;
+      max-height: 44dvh; overflow-y: auto; z-index: 990;
+    }
+
+    /* Dimmed Sheet Backdrop (above map, below bottom sheets) */
+    .mobile-sheet-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.56);
+      z-index: 1450; display: none;
+    }
+    .mobile-sheet-backdrop.show { display: block; }
+
+    /* Bottom Sheet transformation for Timeline (#sidebar) & Gallery/Memo (#rightPanel) */
+    .sidebar, .right-panel {
+      position: fixed !important; left: 0 !important; right: 0 !important; top: auto !important;
+      bottom: calc(56px + env(safe-area-inset-bottom, 0px)) !important;
+      width: 100% !important; max-width: 100% !important; height: 74dvh !important;
+      border-right: none !important; border-left: none !important;
+      border-top: 2px solid #38bdf8 !important;
+      border-radius: 16px 16px 0 0 !important;
+      box-shadow: 0 -14px 40px rgba(0,0,0,0.82) !important;
+      z-index: 1500 !important;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .sidebar { transform: translateY(110%) !important; }
+    .sidebar.mobile-open { transform: translateY(0) !important; }
+
+    .right-panel { display: flex !important; transform: translateY(110%) !important; }
+    .right-panel.mobile-open { transform: translateY(0) !important; }
+    .right-panel.hidden:not(.mobile-open) { transform: translateY(110%) !important; pointer-events: none; }
+
+    /* Mobile Grab Handle Header on Sidebar Sheet */
+    .sheet-grab-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px 6px; background: #0f172a; border-bottom: 1px solid #1e293b;
+      position: relative; flex-shrink: 0;
+    }
+    .sheet-grab-pill {
+      position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
+      width: 36px; height: 4px; border-radius: 99px; background: #475569;
+    }
+    .sheet-grab-title { font-size: 12.5px; font-weight: 800; color: #f8fafc; margin-top: 4px; }
+
+    /* Ultra-Slim 1-Row Mobile Simulation Bar */
+    .sim-bar {
+      padding: 5px 10px; gap: 7px; flex-wrap: nowrap;
+      z-index: 1200; min-height: 44px;
+    }
+    .play-btn { width: 28px; height: 28px; font-size: 11px; flex-shrink: 0; }
+    .speed-btn { padding: 3px 6px; font-size: 10.5px; flex-shrink: 0; }
+    .sim-clock { min-width: 0; gap: 4px; flex-shrink: 0; }
+    .train-chip { font-size: 10px; padding: 2px 5px; }
+    .clock-time { font-size: 13.5px; }
+    .sim-clock .light-pill { display: none; }
+    .sim-status { display: none; }
+    .slider-wrap { min-width: 70px; padding: 4px 0; }
+    .sunset-tag { display: none; }
+    .follow-label { font-size: 10.5px; gap: 3px; }
+    .follow-label span { display: none; }
+
+    /* Native-Style Fixed Bottom Navigation Bar (4 Tabs) */
+    .mobile-bottom-nav {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: #0b1120; border-top: 1px solid #263449;
+      height: calc(56px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      flex-shrink: 0; z-index: 1600;
+    }
+    .mbn-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      color: #94a3b8; font-size: 10.5px; font-weight: 700; position: relative;
+      transition: color 0.15s;
+    }
+    .mbn-btn .ico { font-size: 18px; line-height: 1.1; }
+    .mbn-btn.active { color: #38bdf8; }
+    .mbn-btn.active::before {
+      content: ""; position: absolute; top: 0; left: 22%; right: 22%; height: 2.5px;
+      background: #38bdf8; border-radius: 0 0 3px 3px;
+    }
+    .mbn-badge {
+      position: absolute; top: 5px; right: calc(50% - 20px);
+      background: #2563eb; color: #fff; font-size: 9px; font-weight: 900;
+      padding: 1px 4px; border-radius: 99px; line-height: 1.2; display: none;
+    }
+    .mbn-badge.show { display: inline-block; }
+  }
 </style>
 </head>
 <body>
@@ -785,6 +1033,15 @@
 </div>
 
 <div class="app app-locked" id="appRoot">
+  <!-- In-App Browser Detection Banner (Instagram / KakaoTalk / LINE) -->
+  <div class="inapp-banner" id="inappBanner">
+    <span id="inappBannerText">📱 인앱 브라우저입니다. Chrome/Safari로 열면 앱으로 설치할 수 있습니다.</span>
+    <div class="inapp-banner-actions">
+      <button type="button" class="inapp-btn" id="btnOpenExtBrowser">외부 브라우저</button>
+      <button type="button" class="mini-btn" id="btnCloseInapp" style="padding:2px 6px;">✕</button>
+    </div>
+  </div>
+
   <!-- Header -->
   <header class="header">
     <div class="brand">
@@ -855,8 +1112,10 @@
 
       <!-- Creator Contact & Terms Icon right next to Gallery/Memo -->
       <button class="hdr-btn icon-only adm-badge-btn" id="btnOpenPw" title="관리자 센터 (Supabase 인증)" style="display:none;">🛡</button>
+      <button class="hdr-btn pwa-install-btn" id="btnPwaInstallHdr" title="앱으로 설치 (PWA)">📲 <span id="lblPwaInstallHdr">앱 설치</span></button>
       <button class="hdr-btn icon-only" id="btnHeaderLock" title="화면 즉시 잠금">🔒</button>
       <button class="hdr-btn icon-only" id="btnOpenInfo" title="제작자 연락처 & 이용약관">ⓘ</button>
+      <button class="hdr-btn icon-only mobile-only" id="btnMobileMoreHdr" title="메뉴">⋯</button>
     </div>
   </header>
 
@@ -864,6 +1123,11 @@
   <div class="main">
     <!-- Left Timeline Sidebar -->
     <aside class="sidebar" id="sidebar">
+      <div class="sheet-grab-bar">
+        <span class="sheet-grab-pill"></span>
+        <span class="sheet-grab-title" id="mobSheetSujiTitle">🕒 2026-27 확정 스지 타임라인</span>
+        <button type="button" class="icon-btn" id="btnCloseSidebarMobile" title="지도 보기">✕</button>
+      </div>
       <div class="tabs">
         <button class="tab-btn active" data-tab="day1">
           <span class="t-main" id="tabDay1">1일차 하행</span>
@@ -923,6 +1187,14 @@
           <button class="hud-ruler-btn" id="btnRulerTool">📏 <span id="lblRulerBtn">눈길 거리·표고 자</span></button>
           <button class="hud-pin-btn" id="btnAddPin">📍 <span id="lblAddPin">지도에 내 핀 추가</span></button>
         </div>
+      </div>
+
+      <!-- Mobile Legend Toggle Pill & Quick FAB Stack -->
+      <button type="button" class="mobile-legend-toggle" id="btnMobileLegend">🎨 <span id="lblMobileLegend">범례</span></button>
+      <div class="mobile-fab-stack" id="mobileFabStack">
+        <button type="button" class="m-fab gps" id="fabMyLoc" title="내 위치 (GPS)">🧭</button>
+        <button type="button" class="m-fab sun" id="fabSunSpot" title="태양 광선 스팟">☀️</button>
+        <button type="button" class="m-fab pin" id="fabAddPin" title="내 핀 추가">📍</button>
       </div>
 
       <!-- Map Legend -->
@@ -1113,6 +1385,102 @@
       <span id="lblFollow">열차 추적 (1:50k 유지)</span>
     </label>
   </footer>
+
+  <!-- Mobile Sheet Dimmed Backdrop -->
+  <div class="mobile-sheet-backdrop" id="mobileSheetBackdrop"></div>
+
+  <!-- Mobile Bottom Navigation Bar (App Shell) -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Navigation">
+    <button type="button" class="mbn-btn active" data-mbn="map" id="mbnMap">
+      <span class="ico">🗺</span><span id="lblMbnMap">지도</span>
+    </button>
+    <button type="button" class="mbn-btn" data-mbn="suji" id="mbnSuji">
+      <span class="ico">🕒</span><span id="lblMbnSuji">스지</span>
+    </button>
+    <button type="button" class="mbn-btn" data-mbn="panel" id="mbnPanel">
+      <span class="ico">📷</span><span id="lblMbnPanel">작례·메모</span>
+      <span class="mbn-badge" id="mbnPanelBadge">0</span>
+    </button>
+    <button type="button" class="mbn-btn" data-mbn="more" id="mbnMore">
+      <span class="ico">⋯</span><span id="lblMbnMore">더보기</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Mobile More / Tools Drawer (⋯) -->
+<div class="mobile-drawer" id="mobileMoreDrawer" role="dialog" aria-modal="true">
+  <div class="mobile-drawer-sheet">
+    <div class="md-head">
+      <h3 id="mdHeadTitle">⋯ 메뉴 · 현장체크 · 앱 설치</h3>
+      <button type="button" class="icon-btn" id="btnCloseMobileDrawer">✕</button>
+    </div>
+    <div class="md-body">
+      <div>
+        <div class="md-sec-title" id="mdSecPwa">📲 웹앱(PWA) & 포켓 도구</div>
+        <div class="md-grid-2">
+          <button type="button" class="md-action accent" id="mdBtnInstallPwa">📲 홈 화면 앱 설치</button>
+          <button type="button" class="md-action blue" id="mdBtnPocket">🖨 포켓 스지 · ICS</button>
+        </div>
+        <div id="mdPwaHint" style="font-size:10.5px;color:#94a3b8;margin-top:5px;line-height:1.4;"></div>
+      </div>
+
+      <div>
+        <div class="md-sec-title" id="mdSecOps">🚂 실시간 운용조회</div>
+        <div class="md-grid-2">
+          <a class="md-action" href="https://kamo.apreed.com/index.html" target="_blank" rel="noopener noreferrer">貨物(kamo) ↗</a>
+          <a class="md-action" href="https://4gousya.net/loco/9103.php" target="_blank" rel="noopener noreferrer">4号車(9103) ↗</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="md-sec-title" id="mdSecTools">🛠 지도 촬영 도구</div>
+        <div class="md-grid-2">
+          <button type="button" class="md-action" id="mdBtnFov">🎯 렌즈 화각 (FOV)</button>
+          <button type="button" class="md-action" id="mdBtnRuler">📏 눈길 거리·표고 자</button>
+          <button type="button" class="md-action" id="mdBtnScale50">🗺 1:50,000 맞춤</button>
+          <button type="button" class="md-action" id="mdBtnScale30">🔍 1:30,000 확대</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="md-sec-title" id="mdSecField">❄️ 현장체크 (운행 · 적설 · 도로카메라)</div>
+        <div class="md-list">
+          <a class="md-list-link" href="https://www3.jrhokkaido.co.jp/webunkou/" target="_blank" rel="noopener noreferrer">
+            <div>🚂 <span id="mdFcJr">JR 홋카이도 운행정보</span><small id="mdFcJrSub">소야본선 운휴·지연 실시간 확인</small></div><span>↗</span>
+          </a>
+          <a class="md-list-link" href="https://www.jma.go.jp/bosai/map.html#contents=amedas&elem=snow&ll=44.5,142.1&z=7" target="_blank" rel="noopener noreferrer">
+            <div>❄️ <span id="mdFcSnow">기상청 아메다스 적설량</span><small id="mdFcSnowSub">아사히카와·왓사무·호로노베·왓카나이</small></div><span>↗</span>
+          </a>
+          <a class="md-list-link" href="https://www.road-info-prvs.mlit.go.jp/roadinfo/content.php?mode=pc&amp;lang=jp&amp;area=00&amp;page=30&amp;table=0&amp;zoom=9&amp;ido=43.65549969791791&amp;keido=142.5790643692017" target="_blank" rel="noopener noreferrer">
+            <div>📷 <span id="mdFcCam">홋카이도 도로 시간대별 카메라</span><small id="mdFcCamSub">국토교통성 정지화면 스냅샷·노면 확인</small></div><span>↗</span>
+          </a>
+          <a class="md-list-link" href="https://northern-road.ceri.go.jp/navi/" target="_blank" rel="noopener noreferrer">
+            <div>🌬 <span id="mdFcNavi">기타노미치 나비 (눈보라·통제)</span><small id="mdFcNaviSub">화이트아웃·국도 통행금지 속보</small></div><span>↗</span>
+          </a>
+          <a class="md-list-link" href="https://www.jrhokkaido.co.jp/network/station/station.html" target="_blank" rel="noopener noreferrer">
+            <div>🕒 <span id="mdFcTt">JR 홋카이도 역별 시각표</span><small id="mdFcTtSub">보통·특급 열차 환승 확인</small></div><span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="md-sec-title" id="mdSecApp">⚙️ 언어 · 보안 · 정보</div>
+        <div style="margin-bottom:7px;">
+          <select class="sel" id="mobileLangSelect" aria-label="Mobile Language">
+            <option value="ko">🇰🇷 한국어</option>
+            <option value="en">🇺🇸 English</option>
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="zh-CN">🇨🇳 简体中文</option>
+            <option value="zh-TW">🇹🇼 繁體中文</option>
+          </select>
+        </div>
+        <div class="md-grid-2">
+          <button type="button" class="md-action" id="mdBtnInfo">📜 제작자 · 이용약관</button>
+          <button type="button" class="md-action danger" id="mdBtnLock">🔒 화면 즉시 잠금</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- Calendar & Solar Modal -->
@@ -1338,7 +1706,7 @@ const CREATOR_CONFIG = {
   handle: "@le2eseojun",
   email: "seojunlee@chungbuk.ac.kr",
   github: "https://github.com/le2eseojun/soya_russell_spotting_map_v1",
-  version: "v3.0 (Supabase Cloud DB · Cloud Photos · Server Admin Center)"
+  version: "v3.1 (Mobile App UI · Installable PWA · Supabase Cloud DB)"
 };
 
 /* =====================================================================
@@ -1375,7 +1743,7 @@ function _safeMail(raw) {
 const I18N = {
   ko: {
     title: "宗谷ラッセル 2026-27 確定スジ & 1:50,000 地形図ビューア",
-    sub: "v3.0 · Supabase 실시간 DB · 실제 철길 곡선 · 서버 인증 관리자",
+    sub: "v3.1 · 모바일 앱 UI · PWA 오프라인 설치 · Supabase 실시간 DB",
     opsLabel: "운용조회",
     galleryBtn: "작례·메모",
     tabDay1: "1일차 하행",
@@ -1478,7 +1846,7 @@ const I18N = {
   },
   en: {
     title: "Soya Russell 2026-27 Confirmed Diagram & 1:50,000 Topo Viewer",
-    sub: "v3.0 · Supabase Cloud DB · Real Curved Track · Server Admin Auth",
+    sub: "v3.1 · Mobile App UI · Installable PWA · Supabase Cloud DB",
     opsLabel: "Ops Lookup",
     galleryBtn: "Samples & Notes",
     tabDay1: "Day 1 Down",
@@ -1581,7 +1949,7 @@ const I18N = {
   },
   ja: {
     title: "宗谷ラッセル 2026-27 確定スジ & 1:50,000 地形図ビューア",
-    sub: "v3.0 · SupabaseリアルタイムDB · 実線路カーブ · サーバー認証管理",
+    sub: "v3.1 · モバイルアプリUI · PWAオフライン対応 · Supabase連携",
     opsLabel: "運用照会",
     galleryBtn: "作例・メモ",
     tabDay1: "1日目 下り",
@@ -1684,7 +2052,7 @@ const I18N = {
   },
   "zh-CN": {
     title: "宗谷除雪列车 2026-27 确定时刻 & 1:50,000 地形图浏览器",
-    sub: "v3.0 · Supabase 实时云端DB · 真实铁路曲线 · 服务器管理员认证",
+    sub: "v3.1 · 移动端App界面 · PWA离线安装 · Supabase云端DB",
     opsLabel: "运用查询",
     galleryBtn: "样片·笔记",
     tabDay1: "第1天 下行",
@@ -1787,7 +2155,7 @@ const I18N = {
   },
   "zh-TW": {
     title: "宗谷除雪列車 2026-27 確定時刻 & 1:50,000 地形圖檢視器",
-    sub: "v3.0 · Supabase 即時雲端DB · 真實鐵路曲線 · 伺服器管理員認證",
+    sub: "v3.1 · 行動端App介面 · PWA離線安裝 · Supabase雲端DB",
     opsLabel: "運用查詢",
     galleryBtn: "作例·筆記",
     tabDay1: "第1天 下行",
@@ -2886,7 +3254,11 @@ window.__openStationPanel = function(stnId, passMin) {
   const stop = passMin === undefined ? stops[0] : (stops.find(r => getStopRefMinute(r) === Number(passMin)) || stops[0]);
   if (!stop) return;
   selectStation(stnId, stop, false);
-  document.getElementById("rightPanel").classList.remove("hidden");
+  if (window.innerWidth <= 960 && typeof setMobileView === "function") {
+    setMobileView("panel");
+  } else {
+    document.getElementById("rightPanel").classList.remove("hidden");
+  }
 };
 
 function updateStationSelectionUi() {
@@ -2902,14 +3274,19 @@ function selectStation(stnId, stopObj, moveMap) {
   state.selectedStationId = stnId;
   if (stnId && Object.prototype.hasOwnProperty.call(STATIONS, stnId)) state.memoFormStation = stnId;
   const s = STATIONS[stnId];
+  const isMob = window.innerWidth <= 960;
   if (moveMap && s) {
     applyScale(state.targetScale, L.latLng(s.lat, s.lng));
-    document.getElementById("sidebar").classList.remove("mobile-open");
+    if (isMob && typeof setMobileView === "function") setMobileView("map");
+    else document.getElementById("sidebar").classList.remove("mobile-open");
   }
-  document.getElementById("rightPanel").classList.remove("hidden");
+  if (!isMob) {
+    document.getElementById("rightPanel").classList.remove("hidden");
+  }
   // Update highlights in-place so open Leaflet station popups are NOT destroyed!
   updateStationSelectionUi();
   renderRightPanel();
+  if (typeof updateMobilePanelBadge === "function") updateMobilePanelBadge();
   if (typeof updateLiveDTimer === "function") updateLiveDTimer();
 }
 
@@ -3485,6 +3862,7 @@ document.getElementById("btnAddPin").addEventListener("click", () => {
   if (typeof cancelStep4Picking === "function") cancelStep4Picking();
   state.pickingPin = !state.pickingPin;
   updatePinButtonUi();
+  if (typeof collapseHudOnMobile === "function") collapseHudOnMobile();
 });
 
 document.getElementById("btnMobileSidebar").addEventListener("click", () => {
@@ -3495,8 +3873,12 @@ document.getElementById("btnTogglePanel").addEventListener("click", () => {
   setTimeout(() => map.invalidateSize(), 220);
 });
 document.getElementById("btnClosePanel").addEventListener("click", () => {
-  document.getElementById("rightPanel").classList.add("hidden");
-  setTimeout(() => map.invalidateSize(), 220);
+  if (window.innerWidth <= 960 && typeof setMobileView === "function") {
+    setMobileView("map");
+  } else {
+    document.getElementById("rightPanel").classList.add("hidden");
+    setTimeout(() => map.invalidateSize(), 220);
+  }
 });
 
 document.getElementById("ptabSamples").addEventListener("click", () => {
@@ -3634,7 +4016,7 @@ document.getElementById("pinForm").addEventListener("submit", async e => {
 // C5: Unified JSON Export / Import (Memos + Pins + Settings + Optional Hashes)
 document.getElementById("btnExportJson").addEventListener("click", () => {
   const payload = {
-    version: "3.0",
+    version: "3.1",
     exportedAt: new Date().toISOString(),
     settings: {
       lang: state.lang,
@@ -3708,6 +4090,7 @@ document.getElementById("inpImportJson").addEventListener("change", e => {
       if (typeof applyStep4I18n === "function") applyStep4I18n();
       if (typeof applyV206I18n === "function") applyV206I18n();
       if (typeof applyV3I18n === "function") applyV3I18n();
+      if (typeof applyV31I18n === "function") applyV31I18n();
       renderRouteAndTimeline();
       renderRightPanel();
       renderCustomPins();
@@ -4048,6 +4431,8 @@ function initUnlockedApp() {
   applyStep4I18n();
   applyV206I18n();
   applyV3I18n();
+  if (typeof applyV31I18n === "function") applyV31I18n();
+  if (typeof updateMobilePanelBadge === "function") updateMobilePanelBadge();
   restoreSbAdminSession();
   syncFromSupabase();
 }
@@ -4741,6 +5126,7 @@ document.getElementById("btnSunSpot").addEventListener("click", () => {
   if (typeof cancelStep4Picking === "function") cancelStep4Picking();
   sunSpotState.picking = !sunSpotState.picking;
   updateSunSpotBtnUi();
+  if (typeof collapseHudOnMobile === "function") collapseHudOnMobile();
 });
 document.getElementById("btnSunClear").addEventListener("click", () => {
   sunSpotState.active = false;
@@ -5242,6 +5628,7 @@ document.getElementById("btnFovTool").addEventListener("click", () => {
   if (rulerState.pickStep > 0) { rulerState.pickStep = 0; updateRulerBtnUi(); }
   fovState.pickStep = fovState.pickStep > 0 ? 0 : 1;
   updateFovBtnUi();
+  if (typeof collapseHudOnMobile === "function") collapseHudOnMobile();
 });
 document.getElementById("btnFovClear").addEventListener("click", () => {
   fovState.active = false;
@@ -5409,6 +5796,7 @@ document.getElementById("btnRulerTool").addEventListener("click", () => {
   }
   updateRulerBtnUi();
   renderRulerOverlay();
+  if (typeof collapseHudOnMobile === "function") collapseHudOnMobile();
 });
 document.getElementById("btnRulerReset").addEventListener("click", () => {
   rulerState.a = null; rulerState.b = null; rulerState.pickStep = 1;
@@ -5623,7 +6011,7 @@ function downloadIcsCalendar() {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Soya Russell Spotting Map v3.0//EN",
+    "PRODID:-//Soya Russell Spotting Map v3.1//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH"
   ];
@@ -5802,7 +6190,7 @@ function downloadPocketPng() {
   // Footer
   ctx.fillStyle = "#64748b";
   ctx.font = "20px sans-serif";
-  ctx.fillText("Soya Russell Spotting Map v3.0 · Offline Pocket Reference · 運転期日 12/10~3/14", 40, 1892);
+  ctx.fillText("Soya Russell Spotting Map v3.1 · Offline Pocket Reference · 運転期日 12/10~3/14", 40, 1892);
 
   const a = document.createElement("a");
   a.href = c.toDataURL("image/png");
@@ -6741,6 +7129,406 @@ function applyV3I18n() {
 document.getElementById("langSelect").addEventListener("change", applyV3I18n);
 document.getElementById("gateLangSelect").addEventListener("change", applyV3I18n);
 applyV3I18n();
+
+
+/* =====================================================================
+ *  v3.1 MODULE: MOBILE APP SHEET CONTROLLER + IN-APP BANNER + PWA ENGINE
+ * ===================================================================== */
+const V31_I18N = {
+  ko: {
+    mbnMap: "지도", mbnSuji: "스지", mbnPanel: "작례·메모", mbnMore: "더보기",
+    sujiSheetTitle: "🕒 2026-27 확정 스지 타임라인",
+    legendBtn: "범례",
+    mdTitle: "⋯ 메뉴 · 현장체크 · 앱 설치",
+    mdSecPwa: "📲 웹앱(PWA) & 포켓 도구",
+    mdInstallBtn: "📲 홈 화면 앱 설치",
+    mdInstalled: "✅ 앱(PWA) 모드 실행 중",
+    mdPocketBtn: "🖨 포켓 스지 · ICS",
+    mdSecOps: "🚂 실시간 운용조회",
+    mdSecTools: "🛠 지도 촬영 도구",
+    mdSecField: "❄️ 현장체크 (운행 · 적설 · 도로카메라)",
+    mdSecApp: "⚙️ 언어 · 보안 · 정보",
+    mdInfoBtn: "📜 제작자 · 이용약관",
+    mdLockBtn: "🔒 화면 즉시 잠금",
+    pwaHdrBtn: "앱 설치",
+    pwaIosHint: "iOS/iPadOS Safari: 하단 공유(↑) 버튼 → [홈 화면에 추가]를 누르면 전체화면 앱으로 설치됩니다.",
+    pwaAndroidHint: "Android Chrome: 우측 상단 ⋮ 메뉴 → [앱 설치] 또는 위 설치 버튼을 눌러 홈 화면에 추가하세요.",
+    pwaReadyHint: "설치 준비 완료! 위 [홈 화면 앱 설치] 버튼을 누르면 바로 설치됩니다.",
+    inappMsg: "📱 인앱 브라우저입니다. 외부 브라우저(Chrome/Safari)로 열면 전체화면 앱으로 설치됩니다.",
+    inappOpenBtn: "외부로 열기",
+    inappCopied: "✅ 주소가 복사되었습니다! Chrome 또는 Safari 주소창에 붙여넣어 열어주세요."
+  },
+  en: {
+    mbnMap: "Map", mbnSuji: "Diagram", mbnPanel: "Samples", mbnMore: "More",
+    sujiSheetTitle: "🕒 2026-27 Confirmed Diagram",
+    legendBtn: "Legend",
+    mdTitle: "⋯ Menu · Field Check · Install App",
+    mdSecPwa: "📲 Web App (PWA) & Pocket Tools",
+    mdInstallBtn: "📲 Install as App",
+    mdInstalled: "✅ Running in App Mode",
+    mdPocketBtn: "🖨 Pocket Card · ICS",
+    mdSecOps: "🚂 Live Ops Lookup",
+    mdSecTools: "🛠 Map Photo Tools",
+    mdSecField: "❄️ Field Check (Status · Snow · Cams)",
+    mdSecApp: "⚙️ Language · Security · Info",
+    mdInfoBtn: "📜 Creator & Terms",
+    mdLockBtn: "🔒 Lock Screen Now",
+    pwaHdrBtn: "Install App",
+    pwaIosHint: "iOS/iPadOS Safari: Tap Share (↑) → [Add to Home Screen] to install as a fullscreen app.",
+    pwaAndroidHint: "Android Chrome: Tap ⋮ menu → [Install app] or use the button above.",
+    pwaReadyHint: "Ready to install! Tap [Install as App] above.",
+    inappMsg: "📱 Opened in an in-app browser. Open in Chrome/Safari to install as a fullscreen app.",
+    inappOpenBtn: "Open External",
+    inappCopied: "✅ URL copied! Paste it into Chrome or Safari to open."
+  },
+  ja: {
+    mbnMap: "地図", mbnSuji: "スジ", mbnPanel: "作例・メモ", mbnMore: "メニュー",
+    sujiSheetTitle: "🕒 2026-27 確定スジ一覧",
+    legendBtn: "凡例",
+    mdTitle: "⋯ メニュー・現地確認・アプリ化",
+    mdSecPwa: "📲 Webアプリ(PWA)・携帯スジ",
+    mdInstallBtn: "📲 ホーム画面にアプリ追加",
+    mdInstalled: "✅ アプリ(PWA)モードで起動中",
+    mdPocketBtn: "🖨 ポケットスジ・ICS",
+    mdSecOps: "🚂 リアルタイム運用照会",
+    mdSecTools: "🛠 地図撮影ツール",
+    mdSecField: "❄️ 現地確認（運行・積雪・道路カメラ）",
+    mdSecApp: "⚙️ 言語・セキュリティ・規約",
+    mdInfoBtn: "📜 制作者・利用規約",
+    mdLockBtn: "🔒 今すぐロック",
+    pwaHdrBtn: "アプリ追加",
+    pwaIosHint: "iPhone/iPad Safari: 共有(↑)ボタン →「ホーム画面に追加」で全画面アプリとして使えます。",
+    pwaAndroidHint: "Android Chrome: 右上 ⋮ メニュー →「アプリをインストール」から追加できます。",
+    pwaReadyHint: "インストール準備完了！上のボタンからすぐ追加できます。",
+    inappMsg: "📱 アプリ内ブラウザで開いています。Chrome/Safariで開くとホーム画面にインストールできます。",
+    inappOpenBtn: "外部で開く",
+    inappCopied: "✅ URLをコピーしました。ChromeまたはSafariで開いてください。"
+  },
+  "zh-CN": {
+    mbnMap: "地图", mbnSuji: "时刻", mbnPanel: "样片·笔记", mbnMore: "更多",
+    sujiSheetTitle: "🕒 2026-27 确定时刻表",
+    legendBtn: "图例",
+    mdTitle: "⋯ 菜单 · 现场查询 · 安装应用",
+    mdSecPwa: "📲 网页应用(PWA)与口袋工具",
+    mdInstallBtn: "📲 安装到主屏幕",
+    mdInstalled: "✅ 已在应用(PWA)模式运行",
+    mdPocketBtn: "🖨 口袋时刻卡 · ICS",
+    mdSecOps: "🚂 实时运用查询",
+    mdSecTools: "🛠 地图摄影工具",
+    mdSecField: "❄️ 现场查询（运行·积雪·道路相机）",
+    mdSecApp: "⚙️ 语言 · 安全 · 条款",
+    mdInfoBtn: "📜 制作者与条款",
+    mdLockBtn: "🔒 立即锁定",
+    pwaHdrBtn: "安装应用",
+    pwaIosHint: "iOS/iPadOS Safari：点击底部分享(↑) →「添加到主屏幕」即可全屏使用。",
+    pwaAndroidHint: "Android Chrome：点击右上角 ⋮ →「安装应用」或点击上方按钮。",
+    pwaReadyHint: "已准备就绪！点击上方「安装到主屏幕」即可安装。",
+    inappMsg: "📱 当前为内置浏览器，请用 Chrome/Safari 打开以获得全屏应用与安装体验。",
+    inappOpenBtn: "外部打开",
+    inappCopied: "✅ 网址已复制，请粘贴至 Chrome 或 Safari 打开。"
+  },
+  "zh-TW": {
+    mbnMap: "地圖", mbnSuji: "時刻", mbnPanel: "作例·筆記", mbnMore: "更多",
+    sujiSheetTitle: "🕒 2026-27 確定時刻表",
+    legendBtn: "圖例",
+    mdTitle: "⋯ 選單 · 現場查詢 · 安裝應用",
+    mdSecPwa: "📲 網頁應用(PWA)與口袋工具",
+    mdInstallBtn: "📲 安裝至主畫面",
+    mdInstalled: "✅ 已於應用(PWA)模式執行",
+    mdPocketBtn: "🖨 口袋時刻卡 · ICS",
+    mdSecOps: "🚂 即時運用查詢",
+    mdSecTools: "🛠 地圖攝影工具",
+    mdSecField: "❄️ 現場查詢（運行·積雪·道路相機）",
+    mdSecApp: "⚙️ 語言 · 安全 · 條款",
+    mdInfoBtn: "📜 製作者與條款",
+    mdLockBtn: "🔒 立即鎖定",
+    pwaHdrBtn: "安裝應用",
+    pwaIosHint: "iOS/iPadOS Safari：點擊底部分享(↑) →「加入主畫面」即可全螢幕使用。",
+    pwaAndroidHint: "Android Chrome：點擊右上角 ⋮ →「安裝應用程式」或點擊上方按鈕。",
+    pwaReadyHint: "已準備就緒！點擊上方「安裝至主畫面」即可安裝。",
+    inappMsg: "📱 目前為內建瀏覽器，請以 Chrome/Safari 開啟以獲得全螢幕與安裝體驗。",
+    inappOpenBtn: "外部開啟",
+    inappCopied: "✅ 網址已複製，請貼上至 Chrome 或 Safari 開啟。"
+  }
+};
+const v31 = k => (V31_I18N[state.lang] && V31_I18N[state.lang][k]) || V31_I18N.ko[k] || k;
+
+let mobileActiveView = "map"; // "map" | "suji" | "panel" | "more"
+let deferredInstallPrompt = null;
+
+function isStandalonePwa() {
+  return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+}
+
+function collapseHudOnMobile() {
+  if (window.innerWidth > 960) return;
+  const hud = document.getElementById("scaleHud");
+  if (hud && !hud.classList.contains("collapsed")) {
+    hud.classList.add("collapsed");
+    document.getElementById("btnHudToggle").textContent = "▸";
+  }
+}
+
+function updateMobilePanelBadge() {
+  const badge = document.getElementById("mbnPanelBadge");
+  if (!badge) return;
+  const stnId = state.selectedStationId;
+  if (stnId && STATIONS[stnId]) {
+    const cnt = SAMPLES.filter(x => x.stations.includes(stnId)).length +
+      state.memos.filter(m => m.stationId === stnId).length;
+    badge.textContent = String(cnt);
+    badge.classList.toggle("show", cnt > 0);
+  } else {
+    badge.classList.remove("show");
+  }
+}
+
+function setMobileView(view) {
+  mobileActiveView = view;
+  const sb = document.getElementById("sidebar");
+  const rp = document.getElementById("rightPanel");
+  const md = document.getElementById("mobileMoreDrawer");
+  const bd = document.getElementById("mobileSheetBackdrop");
+
+  sb.classList.toggle("mobile-open", view === "suji");
+  if (view === "panel") {
+    rp.classList.remove("hidden");
+    rp.classList.add("mobile-open");
+  } else {
+    rp.classList.remove("mobile-open");
+    if (window.innerWidth <= 960) rp.classList.add("hidden");
+  }
+  md.classList.toggle("open", view === "more");
+  bd.classList.toggle("show", view === "suji" || view === "panel");
+
+  document.querySelectorAll(".mbn-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.mbn === view);
+  });
+
+  if (view === "map") {
+    setTimeout(() => map.invalidateSize(), 240);
+  }
+}
+
+// Bottom Navigation Bar Clicks
+document.querySelectorAll(".mbn-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const v = btn.dataset.mbn;
+    if (v !== "map" && mobileActiveView === v) {
+      setMobileView("map");
+    } else {
+      setMobileView(v);
+    }
+  });
+});
+
+document.getElementById("mobileSheetBackdrop").addEventListener("click", () => setMobileView("map"));
+document.getElementById("btnCloseSidebarMobile").addEventListener("click", () => setMobileView("map"));
+document.getElementById("btnMobileMoreHdr").addEventListener("click", () => {
+  setMobileView(mobileActiveView === "more" ? "map" : "more");
+});
+document.getElementById("btnCloseMobileDrawer").addEventListener("click", () => setMobileView("map"));
+document.getElementById("mobileMoreDrawer").addEventListener("click", e => {
+  if (e.target === e.currentTarget) setMobileView("map");
+});
+
+// Mobile Legend Toggle
+document.getElementById("btnMobileLegend").addEventListener("click", () => {
+  const leg = document.getElementById("mapLegend");
+  const on = leg.classList.toggle("mobile-show");
+  document.getElementById("btnMobileLegend").classList.toggle("active", on);
+});
+
+// Mobile Quick FABs wired to existing GPS / Sun / Pin engines
+document.getElementById("fabMyLoc").addEventListener("click", () => {
+  document.getElementById("btnMyLoc").click();
+});
+document.getElementById("fabSunSpot").addEventListener("click", () => {
+  document.getElementById("btnSunSpot").click();
+  document.getElementById("fabSunSpot").classList.toggle("active", !!sunSpotState.picking);
+});
+document.getElementById("fabAddPin").addEventListener("click", () => {
+  document.getElementById("btnAddPin").click();
+  document.getElementById("fabAddPin").classList.toggle("active", !!state.pickingPin);
+});
+
+// Keep FAB active states synced when map click completes picking
+map.on("click", () => {
+  setTimeout(() => {
+    const fSun = document.getElementById("fabSunSpot");
+    const fPin = document.getElementById("fabAddPin");
+    if (fSun) fSun.classList.toggle("active", !!sunSpotState.picking);
+    if (fPin) fPin.classList.toggle("active", !!state.pickingPin);
+  }, 40);
+});
+
+// Wire Mobile More Drawer Actions
+document.getElementById("mdBtnPocket").addEventListener("click", () => {
+  setMobileView("map");
+  openPocketModal();
+});
+document.getElementById("mdBtnFov").addEventListener("click", () => {
+  setMobileView("map");
+  document.getElementById("btnFovTool").click();
+});
+document.getElementById("mdBtnRuler").addEventListener("click", () => {
+  setMobileView("map");
+  document.getElementById("btnRulerTool").click();
+});
+document.getElementById("mdBtnScale50").addEventListener("click", () => {
+  setMobileView("map");
+  applyScale(50000);
+});
+document.getElementById("mdBtnScale30").addEventListener("click", () => {
+  setMobileView("map");
+  applyScale(30000);
+});
+document.getElementById("mdBtnInfo").addEventListener("click", () => {
+  setMobileView("map");
+  document.getElementById("infoModal").classList.add("open");
+});
+document.getElementById("mdBtnLock").addEventListener("click", () => {
+  setMobileView("map");
+  lockAccessGate();
+});
+document.getElementById("mobileLangSelect").addEventListener("change", e => {
+  const sel = document.getElementById("langSelect");
+  sel.value = e.target.value;
+  sel.dispatchEvent(new Event("change"));
+});
+
+// Reset mobile sheets cleanly if rotating tablet/desktop across 960px breakpoint
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 960) {
+    document.getElementById("mobileSheetBackdrop").classList.remove("show");
+    document.getElementById("mobileMoreDrawer").classList.remove("open");
+    document.getElementById("sidebar").classList.remove("mobile-open");
+    document.getElementById("rightPanel").classList.remove("mobile-open");
+  }
+});
+
+// In-App Browser Detection (Instagram, KakaoTalk, LINE, Naver, FB)
+(function initInAppBanner() {
+  const ua = navigator.userAgent || "";
+  const isInApp = /Instagram|KAKAOTALK|FBAN|FBAV|Line\/|NAVER/i.test(ua);
+  if (!isInApp || isStandalonePwa()) return;
+  const banner = document.getElementById("inappBanner");
+  if (banner) banner.classList.add("show");
+
+  document.getElementById("btnCloseInapp").addEventListener("click", () => {
+    banner.classList.remove("show");
+    setTimeout(() => map.invalidateSize(), 120);
+  });
+  document.getElementById("btnOpenExtBrowser").addEventListener("click", async () => {
+    const href = window.location.href;
+    if (/Android/i.test(ua) && /^https:\/\//.test(href)) {
+      window.location.href = `intent://${href.replace(/^https?:\/\//, "")}#Intent;scheme=https;package=com.android.chrome;end`;
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(href);
+      alert(v31("inappCopied"));
+    } catch {
+      prompt("URL", href);
+    }
+  });
+})();
+
+// PWA Install Prompt & Service Worker Registration
+function updatePwaInstallUi() {
+  const hdrBtn = document.getElementById("btnPwaInstallHdr");
+  const mdBtn = document.getElementById("mdBtnInstallPwa");
+  const hint = document.getElementById("mdPwaHint");
+  const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent || "") ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  if (isStandalonePwa()) {
+    if (hdrBtn) hdrBtn.classList.remove("show");
+    if (mdBtn) { mdBtn.textContent = v31("mdInstalled"); mdBtn.disabled = true; }
+    if (hint) hint.textContent = "";
+    return;
+  }
+  if (mdBtn) { mdBtn.textContent = v31("mdInstallBtn"); mdBtn.disabled = false; }
+  if (deferredInstallPrompt) {
+    if (hdrBtn) hdrBtn.classList.add("show");
+    if (hint) hint.textContent = v31("pwaReadyHint");
+  } else {
+    if (hdrBtn) hdrBtn.classList.remove("show");
+    if (hint) hint.textContent = isIos ? v31("pwaIosHint") : v31("pwaAndroidHint");
+  }
+}
+
+async function triggerPwaInstall() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    try { await deferredInstallPrompt.userChoice; } catch {}
+    deferredInstallPrompt = null;
+    updatePwaInstallUi();
+    return;
+  }
+  const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent || "") ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  alert(isIos ? v31("pwaIosHint") : v31("pwaAndroidHint"));
+}
+
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  updatePwaInstallUi();
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  updatePwaInstallUi();
+});
+
+document.getElementById("btnPwaInstallHdr").addEventListener("click", triggerPwaInstall);
+document.getElementById("mdBtnInstallPwa").addEventListener("click", triggerPwaInstall);
+
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
+function applyV31I18n() {
+  document.getElementById("lblMbnMap").textContent = v31("mbnMap");
+  document.getElementById("lblMbnSuji").textContent = v31("mbnSuji");
+  document.getElementById("lblMbnPanel").textContent = v31("mbnPanel");
+  document.getElementById("lblMbnMore").textContent = v31("mbnMore");
+  document.getElementById("mobSheetSujiTitle").textContent = v31("sujiSheetTitle");
+  document.getElementById("lblMobileLegend").textContent = v31("legendBtn");
+  document.getElementById("mdHeadTitle").textContent = v31("mdTitle");
+  document.getElementById("mdSecPwa").textContent = v31("mdSecPwa");
+  document.getElementById("mdBtnPocket").textContent = v31("mdPocketBtn");
+  document.getElementById("mdSecOps").textContent = v31("mdSecOps");
+  document.getElementById("mdSecTools").textContent = v31("mdSecTools");
+  document.getElementById("mdSecField").textContent = v31("mdSecField");
+  document.getElementById("mdSecApp").textContent = v31("mdSecApp");
+  document.getElementById("mdBtnInfo").textContent = v31("mdInfoBtn");
+  document.getElementById("mdBtnLock").textContent = v31("mdLockBtn");
+  document.getElementById("lblPwaInstallHdr").textContent = v31("pwaHdrBtn");
+  document.getElementById("inappBannerText").textContent = v31("inappMsg");
+  document.getElementById("btnOpenExtBrowser").textContent = v31("inappOpenBtn");
+  document.getElementById("mobileLangSelect").value = state.lang;
+  // Sync drawer field-check labels with Step 4 i18n
+  document.getElementById("mdFcJr").textContent = s4("fcJrTitle");
+  document.getElementById("mdFcJrSub").textContent = s4("fcJrSub");
+  document.getElementById("mdFcSnow").textContent = s4("fcSnowTitle");
+  document.getElementById("mdFcSnowSub").textContent = s4("fcSnowSub");
+  document.getElementById("mdFcCam").textContent = s4("fcCamTitle");
+  document.getElementById("mdFcCamSub").textContent = s4("fcCamSub");
+  document.getElementById("mdFcNavi").textContent = s4("fcNaviTitle");
+  document.getElementById("mdFcNaviSub").textContent = s4("fcNaviSub");
+  document.getElementById("mdFcTt").textContent = s4("fcTtTitle");
+  document.getElementById("mdFcTtSub").textContent = s4("fcTtSub");
+  document.getElementById("mdBtnFov").textContent = "🎯 " + s4("fovBtn");
+  document.getElementById("mdBtnRuler").textContent = "📏 " + s4("rulerBtn");
+  updatePwaInstallUi();
+}
+
+document.getElementById("langSelect").addEventListener("change", applyV31I18n);
+document.getElementById("gateLangSelect").addEventListener("change", applyV31I18n);
+applyV31I18n();
 
 // Bootstrap Gate (S3: Zero map/data render until authenticated)
 applyGateI18n();
