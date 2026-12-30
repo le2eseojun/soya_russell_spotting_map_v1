@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
-<meta name="referrer" content="no-referrer" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-oD7/m0LfdgsyBwJNVd1mSQkPdKkEzK+5Ppr5My/tqWc=' 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH'; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://cyberjapandata.gsi.go.jp https://cyberjapandata2.gsi.go.jp https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://cyberjapandata2.gsi.go.jp; font-src 'self' data: https://unpkg.com; object-src 'none'; base-uri 'none'; form-action 'self';" />
-<title>宗谷ラッセル 2026-27 確定スジ & 1:50,000 地形図ビューア v2.04</title>
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://unpkg.com 'sha256-meK5yMRypAahLWj9tuTefTAeQ2Zjx7UVnLZ6Tdlk5T4=' 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH'; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://cyberjapandata.gsi.go.jp https://cyberjapandata2.gsi.go.jp https://*.basemaps.cartocdn.com https://unpkg.com https://fojbjqnbloytxbthgzlz.supabase.co; connect-src 'self' https://cyberjapandata2.gsi.go.jp https://fojbjqnbloytxbthgzlz.supabase.co; font-src 'self' data: https://unpkg.com; object-src 'none'; base-uri 'none'; form-action 'self';" />
+<title>宗谷ラッセル 2026-27 確定スジ & 1:50,000 地形図ビューア v3.0</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
       crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -572,15 +572,29 @@
   .sun-verdict .tip { font-size: 10.5px; color: #cbd5e1; margin-top: 2px; }
   .sun-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-wrap: wrap; }
   .sun-lbl-tag {
-    background: rgba(10, 15, 28, 0.92); color: #fde68a; font-weight: 800; font-size: 10px;
-    padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(245, 158, 11, 0.65);
+    background: #090d16; color: #fde68a; font-weight: 900; font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 2px 6px; border-radius: 5px; border: 1.5px solid #f59e0b;
     white-space: nowrap; transform: translate(-50%, -50%); pointer-events: none;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.65);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.9);
+    letter-spacing: 0.2px;
   }
-  .sun-lbl-tag.sunrise { color: #fdba74; border-color: rgba(251, 146, 60, 0.7); }
-  .sun-lbl-tag.sunset { color: #fca5a5; border-color: rgba(248, 113, 113, 0.7); }
-  .sun-lbl-tag.cardinal { background: rgba(10, 15, 28, 0.85); color: #94a3b8; border-color: #475569; font-size: 9.5px; padding: 0 4px; }
-  .sun-lbl-tag.hour { background: rgba(10, 15, 28, 0.8); color: #e2e8f0; border-color: #64748b; font-size: 9px; padding: 0 3px; }
+  .sun-lbl-tag.sunrise { background: #090d16; color: #fed7aa; border-color: #fb923c; }
+  .sun-lbl-tag.sunset { background: #090d16; color: #fecaca; border-color: #f87171; }
+  .sun-lbl-tag.cardinal { background: #090d16; color: #f8fafc; border: 1.5px solid #64748b; font-size: 10.5px; padding: 1px 5px; }
+  .sun-lbl-tag.hour { background: #090d16; color: #ffffff; border: 1.5px solid #94a3b8; font-size: 10.5px; font-weight: 800; padding: 2px 6px; }
+  .hud-loc-btn {
+    width: 100%; padding: 5px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    background: rgba(37, 99, 235, 0.22); border: 1px solid #60a5fa; color: #dbeafe;
+  }
+  .hud-loc-btn:hover { background: rgba(37, 99, 235, 0.38); color: #fff; }
+  .hud-loc-btn.locating { background: #2563eb; color: #fff; animation: pulse 1.2s infinite; }
+  .gps-dot {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: #2563eb; border: 3px solid #ffffff;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.35), 0 2px 8px rgba(0,0,0,0.65);
+    transform: translate(-50%, -50%);
+  }
   @media (max-width: 960px) {
     .sun-card { bottom: 10px; right: 8px; width: 245px; }
   }
@@ -687,6 +701,39 @@
   .pocket-tbl th { color: #7dd3fc; font-weight: 800; }
   .ics-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0; font-size: 11.5px; }
   .ics-opt { display: flex; align-items: center; gap: 5px; background: #131d31; padding: 6px 8px; border-radius: 6px; border: 1px solid #263449; cursor: pointer; }
+
+  /* v3.0 Supabase Cloud Sync Strip & Admin Center */
+  .cloud-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 6px 9px; border-radius: 7px; margin-bottom: 8px;
+    background: rgba(14, 165, 233, 0.12); border: 1px solid rgba(56, 189, 248, 0.45);
+    font-size: 11px; color: #bae6fd;
+  }
+  .cloud-bar.offline { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.5); color: #fde68a; }
+  .cloud-bar.ok { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.45); color: #a7f3d0; }
+  .adm-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 10px; }
+  .adm-tab {
+    padding: 6px 5px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    background: #1e293b; border: 1px solid #334155; color: #94a3b8;
+  }
+  .adm-tab.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .adm-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+  .adm-stat-card {
+    background: #131d31; border: 1px solid #263449; border-radius: 7px; padding: 7px 8px; text-align: center;
+  }
+  .adm-stat-card .n { display: block; font-family: ui-monospace, monospace; font-size: 16px; font-weight: 900; color: #38bdf8; }
+  .adm-stat-card .k { font-size: 10px; color: #94a3b8; }
+  .adm-item-row {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    background: #131d31; border: 1px solid #263449; border-radius: 7px;
+    padding: 7px 9px; margin-bottom: 6px; font-size: 11px;
+  }
+  .adm-item-meta { min-width: 0; flex: 1; }
+  .adm-item-meta strong { color: #f8fafc; display: block; font-size: 11.5px; }
+  .adm-item-meta small { color: #94a3b8; font-size: 10px; display: block; margin-top: 2px; }
+  .adm-badge-btn {
+    border-color: #10b981 !important; background: rgba(16, 185, 129, 0.2) !important; color: #a7f3d0 !important;
+  }
 </style>
 </head>
 <body>
@@ -726,7 +773,7 @@
       <div class="gate-terms-row">
         <label class="gate-terms-label">
           <input type="checkbox" id="gateAgreeTerms" />
-          <span id="gateTermsText">이용약관(제1~6조)에 동의합니다.</span>
+          <span id="gateTermsText">이용약관(제1~8조)에 동의합니다.</span>
         </label>
         <button type="button" class="gate-terms-btn" id="btnGateViewTerms">📜 전문 보기</button>
       </div>
@@ -754,7 +801,7 @@
       <div class="ops-widget" title="실시간 기관차 운용조회">
         <span class="ops-hex">運</span>
         <span class="ops-label" id="opsLabel">운용조회</span>
-        <a class="ops-btn" href="https://kamo.apreed.com/uj-e_hata81.html" target="_blank" rel="noopener noreferrer">貨物(kamo) ↗</a>
+        <a class="ops-btn" href="https://kamo.apreed.com/index.html" target="_blank" rel="noopener noreferrer">貨物(kamo) ↗</a>
         <a class="ops-btn" href="https://4gousya.net/loco/9103.php" target="_blank" rel="noopener noreferrer">4号車(9103) ↗</a>
       </div>
 
@@ -768,13 +815,13 @@
           <a class="field-dd-item" href="https://www.jma.go.jp/bosai/map.html#contents=amedas&elem=snow&ll=44.5,142.1&z=7" target="_blank" rel="noopener noreferrer">
             <div>❄️ <span id="fcSnowTitle">기상청 아메다스 적설량</span><small id="fcSnowSub">아사히카와·왓사무·호로노베·왓카나이</small></div><span>↗</span>
           </a>
-          <a class="field-dd-item" href="https://www.hkd.mlit.go.jp/ky/kn/dou_iji/ud49g7000000237y.html" target="_blank" rel="noopener noreferrer">
-            <div>📹 <span id="fcCamTitle">국도 40·106호 도로 라이브캠</span><small id="fcCamSub">홋카이도 개발국 실시간 노면·시야</small></div><span>↗</span>
+          <a class="field-dd-item" href="https://www.road-info-prvs.mlit.go.jp/roadinfo/content.php?mode=pc&amp;lang=jp&amp;area=00&amp;page=30&amp;table=0&amp;zoom=9&amp;ido=43.65549969791791&amp;keido=142.5790643692017" target="_blank" rel="noopener noreferrer">
+            <div>📷 <span id="fcCamTitle">홋카이도 도로 시간대별 카메라</span><small id="fcCamSub">국토교통성 정지화면 스냅샷·노면 확인</small></div><span>↗</span>
           </a>
-          <a class="field-dd-item" href="https://northern-road.jp/navi/" target="_blank" rel="noopener noreferrer">
+          <a class="field-dd-item" href="https://northern-road.ceri.go.jp/navi/" target="_blank" rel="noopener noreferrer">
             <div>🌬 <span id="fcNaviTitle">기타노미치 나비 (눈보라·통제)</span><small id="fcNaviSub">화이트아웃·국도 통행금지 속보</small></div><span>↗</span>
           </a>
-          <a class="field-dd-item" href="https://www.jrhokkaido.co.jp/network/timetable/" target="_blank" rel="noopener noreferrer">
+          <a class="field-dd-item" href="https://www.jrhokkaido.co.jp/network/station/station.html" target="_blank" rel="noopener noreferrer">
             <div>🕒 <span id="fcTtTitle">JR 홋카이도 역별 시각표</span><small id="fcTtSub">보통·특급 열차 환승 확인</small></div><span>↗</span>
           </a>
         </div>
@@ -807,7 +854,7 @@
       </button>
 
       <!-- Creator Contact & Terms Icon right next to Gallery/Memo -->
-      <button class="hdr-btn icon-only" id="btnOpenPw" title="보안·비밀번호 설정">🔐</button>
+      <button class="hdr-btn icon-only adm-badge-btn" id="btnOpenPw" title="관리자 센터 (Supabase 인증)" style="display:none;">🛡</button>
       <button class="hdr-btn icon-only" id="btnHeaderLock" title="화면 즉시 잠금">🔒</button>
       <button class="hdr-btn icon-only" id="btnOpenInfo" title="제작자 연락처 & 이용약관">ⓘ</button>
     </div>
@@ -870,6 +917,7 @@
             <span id="lblAutoLock">축척 고정 (Auto-Lock)</span>
             <input type="checkbox" id="chkAutoLock" />
           </label>
+          <button class="hud-loc-btn" id="btnMyLoc">🧭 <span id="lblMyLoc">내 위치 보기 (GPS)</span></button>
           <button class="hud-sun-btn" id="btnSunSpot">☀️ <span id="lblSunSpot">태양 광선 스팟 찍기</span></button>
           <button class="hud-fov-btn" id="btnFovTool">🎯 <span id="lblFovBtn">렌즈 화각 (FOV)</span></button>
           <button class="hud-ruler-btn" id="btnRulerTool">📏 <span id="lblRulerBtn">눈길 거리·표고 자</span></button>
@@ -984,10 +1032,19 @@
       <div class="panel-body" id="panelSamples"></div>
 
       <div class="panel-body" id="panelMemos" style="display:none;">
+        <!-- v3.0 Cloud Sync Bar -->
+        <div class="cloud-bar" id="cloudStatusBar">
+          <span id="cloudStatusText">☁️ Supabase 클라우드 연결 준비...</span>
+          <button type="button" class="mini-btn" id="btnCloudRefresh">🔄 새로고침</button>
+        </div>
+
         <!-- Admin Status Bar -->
         <div class="admin-bar">
           <span class="admin-status" id="adminStatusText">🔒 일반 모드 (작성자/관리자 삭제 보호)</span>
-          <button class="mini-btn" id="btnAdminAuth">관리자 로그인</button>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="mini-btn adm-badge-btn" id="btnOpenAdminCenter" style="display:none;">🛡 관리</button>
+            <button type="button" class="mini-btn" id="btnAdminAuth">관리자 로그인</button>
+          </div>
         </div>
 
         <!-- Memo Form -->
@@ -1117,55 +1174,115 @@
 </div>
 
 
-<!-- Security & Password Settings Modal (Access + Admin Hash) -->
-<div class="modal-backdrop" id="pwModal">
-  <div class="modal" style="max-width:500px;">
+<!-- v3.0 Supabase Server-Authenticated Admin Login Modal -->
+<div class="modal-backdrop" id="adminLoginModal" style="z-index:2500;">
+  <div class="modal" style="max-width:400px;">
     <div class="modal-head">
-      <h3 id="pwModalTitle">🔐 보안 · 비밀번호 설정</h3>
+      <h3 id="admLoginTitle">🛡 관리자 서버 로그인 (Supabase Auth)</h3>
+      <button class="icon-btn" data-close="adminLoginModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:11.5px;color:#94a3b8;margin-bottom:10px;" id="admLoginDesc">
+        Supabase에 등록된 관리자 이메일과 비밀번호로 로그인합니다. 인증된 관리자만 타인의 메모·핀·사진 삭제 및 관리자 센터에 접근할 수 있습니다.
+      </p>
+      <form id="adminLoginForm" style="display:flex;flex-direction:column;gap:8px;">
+        <input class="inp" id="admEmail" type="email" autocomplete="username" required placeholder="Admin Email (예: admin@example.com)" />
+        <input class="inp" id="admPassword" type="password" autocomplete="current-password" required placeholder="Admin Password *" />
+        <button class="submit-btn" type="submit" id="btnAdmLoginSubmit">🔓 관리자 인증 로그인</button>
+        <div class="pw-msg" id="admLoginMsg"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- v3.0 Dedicated Admin Center Modal (Moderation + Cloud Migration + Access Gate Settings) -->
+<div class="modal-backdrop" id="pwModal">
+  <div class="modal" style="max-width:580px;">
+    <div class="modal-head">
+      <h3 id="pwModalTitle">🛡 관리자 센터 (Supabase Server Auth)</h3>
       <button class="icon-btn" data-close="pwModal">✕</button>
     </div>
     <div class="modal-body">
-      <div class="pw-section">
-        <h4 id="pwLocalTitle">1. 현재 기기(브라우저) 비밀번호 즉시 변경</h4>
-        <p style="font-size:11px;color:#94a3b8;" id="pwLocalDesc">현재 브라우저의 localStorage에 새 Salt+SHA-256 해시를 저장합니다.</p>
-        <form id="pwChangeForm" style="display:flex;flex-direction:column;gap:6px;">
-          <select class="sel" id="pwLocalTarget">
-            <option value="access" id="optTargetAccess1">🔒 사이트 접속 비밀번호 (ACCESS_CONFIG)</option>
-            <option value="admin" id="optTargetAdmin1">🛡 관리자 마스터키 (ADMIN_CONFIG)</option>
-          </select>
-          <input class="inp" id="pwCur" type="password" required placeholder="현재 비밀번호 / 마스터키 *" />
-          <div class="form-row">
-            <input class="inp" id="pwNew" type="password" required placeholder="새 비밀번호 *" />
-            <input class="inp" id="pwNew2" type="password" required placeholder="새 비밀번호 확인 *" />
+      <div class="admin-bar" style="margin-bottom:10px;">
+        <span style="color:#34d399;font-weight:700;" id="admCenterAccount">🔓 관리자 인증됨</span>
+        <div style="display:flex;gap:5px;">
+          <button class="mini-btn" type="button" id="btnAdmCenterRefresh">🔄 DB 새로고침</button>
+          <button class="mini-btn danger" type="button" id="btnAdmCenterLogout">로그아웃</button>
+        </div>
+      </div>
+
+      <div class="adm-tabs">
+        <button type="button" class="adm-tab active" data-adm-tab="mod" id="admTabMod">📋 게시물 관리</button>
+        <button type="button" class="adm-tab" data-adm-tab="sync" id="admTabSync">☁️ DB · 이관</button>
+        <button type="button" class="adm-tab" data-adm-tab="gate" id="admTabGate">🔐 입장 잠금</button>
+      </div>
+
+      <!-- Tab 1: Moderation -->
+      <div id="admPaneMod">
+        <div class="adm-stat-grid">
+          <div class="adm-stat-card"><span class="n" id="admStatMemos">0</span><span class="k" id="admLblStatMemos">클라우드 메모</span></div>
+          <div class="adm-stat-card"><span class="n" id="admStatPins">0</span><span class="k" id="admLblStatPins">클라우드 핀</span></div>
+          <div class="adm-stat-card"><span class="n" id="admStatPhotos">0</span><span class="k" id="admLblStatPhotos">클라우드 사진</span></div>
+        </div>
+        <input class="inp" id="admSearchInput" type="search" placeholder="작성자 · 제목 · 역 검색..." style="margin-bottom:8px;" />
+        <div id="admModList" style="max-height:290px;overflow-y:auto;"></div>
+      </div>
+
+      <!-- Tab 2: Cloud Sync & Local Migration -->
+      <div id="admPaneSync" style="display:none;">
+        <div class="pw-section">
+          <h4 id="admSyncTitle">☁️ Supabase 실시간 연동 상태</h4>
+          <div style="font-family:monospace;font-size:11px;color:#cbd5e1;line-height:1.6;" id="admSyncInfo"></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+            <button class="submit-btn" type="button" id="btnMigrateLocalToCloud" style="flex:1;">⬆ 기존 로컬(v2.07) 메모·핀을 클라우드로 일괄 업로드</button>
           </div>
+          <div class="pw-msg" id="admMigrateMsg"></div>
+        </div>
+        <div class="pw-section" style="margin-bottom:0;">
+          <h4 id="admBackupTitle">📦 클라우드 스냅샷 백업</h4>
+          <p style="font-size:11px;color:#94a3b8;" id="admBackupDesc">현재 Supabase DB의 모든 메모와 커스텀 핀을 JSON 파일로 내려받습니다.</p>
+          <button class="mini-btn" type="button" id="btnAdmExportCloud">⬇ 전체 클라우드 JSON 내려받기</button>
+        </div>
+      </div>
+
+      <!-- Tab 3: Site Access Gate Password Settings -->
+      <div id="admPaneGate" style="display:none;">
+        <div class="pw-section">
+          <h4 id="pwLocalTitle">1. 현재 브라우저 입장 비밀번호 변경</h4>
+          <p style="font-size:11px;color:#94a3b8;" id="pwLocalDesc">현재 브라우저의 localStorage에 새 Salt+SHA-256 해시를 저장합니다.</p>
+          <form id="pwChangeForm" style="display:flex;flex-direction:column;gap:6px;">
+            <input type="hidden" id="pwLocalTarget" value="access" />
+            <input class="inp" id="pwCur" type="password" required placeholder="현재 사이트 입장 비밀번호 *" />
+            <div class="form-row">
+              <input class="inp" id="pwNew" type="password" required placeholder="새 입장 비밀번호 *" />
+              <input class="inp" id="pwNew2" type="password" required placeholder="새 입장 비밀번호 확인 *" />
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="submit-btn" type="submit" style="flex:1;" id="btnPwSaveLocal">💾 해시 변경 저장</button>
+              <button class="mini-btn" type="button" id="btnPwResetDefault">↺ 기본값 복원</button>
+            </div>
+            <div class="pw-msg" id="pwLocalMsg"></div>
+          </form>
+        </div>
+
+        <div class="pw-section">
+          <h4 id="pwDeployTitle">2. 전체 배포본 입장 비밀번호 해시 생성 (GitHub Pages용)</h4>
+          <p style="font-size:11px;color:#94a3b8;" id="pwDeployDesc">새 입장 비밀번호 해시를 생성해 코드 상단 <code>ACCESS_CONFIG.defaultPassHash</code>를 교체하세요. (관리자 계정은 Supabase Auth에서 관리됩니다.)</p>
+          <input type="hidden" id="pwGenTarget" value="access" />
           <div style="display:flex;gap:6px;">
-            <button class="submit-btn" type="submit" style="flex:1;" id="btnPwSaveLocal">💾 해시 변경 저장</button>
-            <button class="mini-btn" type="button" id="btnPwResetDefault">↺ 기본값 복원</button>
+            <input class="inp" id="pwGenInput" type="password" placeholder="새 배포용 입장 비밀번호 입력" />
+            <button class="mini-btn" type="button" id="btnGenHash" style="white-space:nowrap;">⚙ 해시 생성</button>
           </div>
-          <div class="pw-msg" id="pwLocalMsg"></div>
-        </form>
-      </div>
-
-      <div class="pw-section">
-        <h4 id="pwDeployTitle">2. 전체 배포본 영구 변경 (GitHub Pages용 해시 생성)</h4>
-        <p style="font-size:11px;color:#94a3b8;" id="pwDeployDesc">대상을 고르고 해시를 생성한 뒤 코드 상단 <code>ACCESS_CONFIG</code> 또는 <code>ADMIN_CONFIG</code>에 붙여넣고 커밋하세요.</p>
-        <select class="sel" id="pwGenTarget">
-          <option value="access" id="optTargetAccess2">🔒 접속 비밀번호 해시 (ACCESS_CONFIG.defaultPassHash)</option>
-          <option value="admin" id="optTargetAdmin2">🛡 관리자 키 해시 (ADMIN_CONFIG.defaultAdminHash)</option>
-        </select>
-        <div style="display:flex;gap:6px;">
-          <input class="inp" id="pwGenInput" type="password" placeholder="새 배포용 비밀번호 입력" />
-          <button class="mini-btn" type="button" id="btnGenHash" style="white-space:nowrap;">⚙ 해시 생성</button>
+          <div class="hash-box" id="pwGenOut" style="display:none;"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <span class="pw-msg" id="pwGenMsg"></span>
+            <button class="mini-btn" type="button" id="btnCopyHash" style="display:none;">📋 해시 복사</button>
+          </div>
         </div>
-        <div class="hash-box" id="pwGenOut" style="display:none;"></div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-          <span class="pw-msg" id="pwGenMsg"></span>
-          <button class="mini-btn" type="button" id="btnCopyHash" style="display:none;">📋 해시 복사</button>
-        </div>
-      </div>
 
-      <div style="display:flex;justify-content:flex-end;">
-        <button class="mini-btn danger" type="button" id="btnLockNow">🔒 지금 화면 잠그기</button>
+        <div style="display:flex;justify-content:flex-end;">
+          <button class="mini-btn danger" type="button" id="btnLockNow">🔒 지금 화면 잠그기</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1221,22 +1338,36 @@ const CREATOR_CONFIG = {
   handle: "@le2eseojun",
   email: "seojunlee@chungbuk.ac.kr",
   github: "https://github.com/le2eseojun/soya_russell_spotting_map_v1",
-  xUrl: "https://x.com/",
-  version: "v2.04 (FOV · Ruler · D-Timer · Pocket/ICS · Field Check)"
+  version: "v3.0 (Supabase Cloud DB · Cloud Photos · Server Admin Center)"
 };
 
 /* =====================================================================
- *  ACCESS_CONFIG & ADMIN_CONFIG — Salt + SHA-256 해시 (평문 키 미포함)
+ *  ACCESS_CONFIG — 사이트 접속 잠금 Salt + SHA-256 해시 (관리자는 Supabase Auth)
  *  전체 배포본 변경 시 🔐 모달에서 해시를 생성해 아래 값을 교체하세요.
  * ===================================================================== */
 const ACCESS_CONFIG = {
   salt: "soya_v4_access_salt_2027::",
   defaultPassHash: "e14488e7b64865a0662dfd44fe148daed0fb5c8504a8a580aea797bd635c33c1"
 };
-const ADMIN_CONFIG = {
-  salt: "soya_v4_admin_salt_2027::",
-  defaultAdminHash: "7456284ce109344e3a44be173a6f1055f34612104458738d35a48319b21f21da"
+
+/* =====================================================================
+ *  SUPABASE_CONFIG — Cloud DB (memos, pins), Storage (soya-photos) & Auth
+ *  (Public Publishable Key only — Server RLS enforces all write/delete rules)
+ * ===================================================================== */
+const SUPABASE_CONFIG = {
+  url: "https://fojbjqnbloytxbthgzlz.supabase.co",
+  key: "sb_publishable_fnxukXhL1OhilxvCVOYcmg_NHUpmoVC",
+  bucket: "soya-photos"
 };
+
+function _esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+function _safeHref(raw) {
+  if (typeof raw !== "string") return "#";
+  try { const u = new URL(raw.trim()); return (u.protocol === "http:" || u.protocol === "https:") ? u.href : "#"; } catch { return "#"; }
+}
+function _safeMail(raw) {
+  return (typeof raw === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw.trim())) ? "mailto:" + encodeURIComponent(raw.trim()) : "#";
+}
 
 /* =====================================================================
  *  5-LANGUAGE I18N DICTIONARY (KO / EN / JA / ZH-CN / ZH-TW)
@@ -1244,7 +1375,7 @@ const ADMIN_CONFIG = {
 const I18N = {
   ko: {
     title: "宗谷ラッセル 2026-27 確定スジ & 1:50,000 地形図ビューア",
-    sub: "v2.04 · FOV화각 · 눈길자 · D-Timer · 포켓스지/ICS · 현장체크",
+    sub: "v3.0 · Supabase 실시간 DB · 실제 철길 곡선 · 서버 인증 관리자",
     opsLabel: "운용조회",
     galleryBtn: "작례·메모",
     tabDay1: "1일차 하행",
@@ -1272,7 +1403,7 @@ const I18N = {
     adminLogin: "관리자 로그인", adminLogout: "관리자 로그아웃",
     memoFormTitle: "➕ 새 메모·작례 추가 (SHA-256 삭제 잠금)",
     saveMemo: "💾 잠금 저장하기",
-    memoSecNote: "※ 비밀번호는 SHA-256 해시로 로컬 브라우저에 저장되며, 작성자 비밀번호 또는 관리자 마스터키 없이는 삭제할 수 없습니다. 다중 사용자 서버 동기화 권한 관리는 추후 Firebase/Supabase DB 연동이 필요합니다.",
+    memoSecNote: "※ 메모·사진·핀은 Supabase 클라우드에 실시간 저장되며, 삭제 비밀번호는 서버(RLS/RPC)에서 검증됩니다. 관리자 삭제는 Supabase 서버 인증 계정만 가능합니다.",
     deleteBtn: "🗑 삭제",
     delPrompt: "삭제하려면 작성자 비밀번호 또는 관리자 마스터키를 입력하세요:",
     delWrong: "비밀번호가 일치하지 않습니다. 삭제가 차단되었습니다.",
@@ -1289,6 +1420,8 @@ const I18N = {
     errImageLoad: "이미지를 처리하지 못했습니다. 다른 파일을 선택해 주세요.",
     errQuota: "브라우저 저장 공간이 부족합니다. 사진 크기를 줄이거나 항목을 삭제해 주세요.",
     errInvalidJson: "올바르지 않거나 너무 큰 JSON 백업 파일입니다.",
+    errPinRange: "홋카이도 영역(위도 40°~46°, 경도 139°~146°) 안의 좌표만 핀으로 저장할 수 있습니다.",
+    sunPopupBtn: "광선",
     adminDisabled: "관리자 로그인이 비활성화되어 있습니다.",
     gateSecurityNote: "※ 정적 HTML 비밀번호 잠금은 편의용이며 서버 인증이 아닙니다.",
     noMemos: "등록된 메모가 없습니다. 위 폼에서 첫 메모를 남겨보세요.",
@@ -1301,15 +1434,14 @@ const I18N = {
     sunrise: "일출", sunset: "일몰", civilTwi: "시민박명 종료",
     termsHtml: `
       <div class="terms-meta">
-        <span><strong>정식 이용약관 (제1조~제6조)</strong></span>
-        <span>시행일: 2026-12-30 · ${CREATOR_CONFIG.version}</span>
+        <span><strong>정식 이용약관 (제1조~제8조)</strong></span>
+        <span>개정일: 2026-12-31 · ${_esc(CREATOR_CONFIG.version)}</span>
       </div>
       <div style="background:#1e293b;padding:10px;border-radius:8px;border:1px solid #334155;margin-bottom:12px;">
         <div style="font-weight:800;color:#38bdf8;margin-bottom:4px;">제작자 연락처 (Creator Contact)</div>
-        <div><strong>제작자:</strong> ${CREATOR_CONFIG.name} (${CREATOR_CONFIG.handle})</div>
-        <div><strong>이메일:</strong> <a href="mailto:${CREATOR_CONFIG.email}">${CREATOR_CONFIG.email}</a></div>
-        <div><strong>GitHub:</strong> <a href="${CREATOR_CONFIG.github}" target="_blank" rel="noopener noreferrer">${CREATOR_CONFIG.github}</a></div>
-        <div><strong>X (Twitter):</strong> <a href="${CREATOR_CONFIG.xUrl}" target="_blank" rel="noopener noreferrer">${CREATOR_CONFIG.xUrl}</a></div>
+        <div><strong>제작자:</strong> ${_esc(CREATOR_CONFIG.name)} (${_esc(CREATOR_CONFIG.handle)})</div>
+        <div><strong>이메일:</strong> <a href="${_esc(_safeMail(CREATOR_CONFIG.email))}">${_esc(CREATOR_CONFIG.email)}</a></div>
+        <div><strong>GitHub:</strong> <a href="${_esc(_safeHref(CREATOR_CONFIG.github))}" target="_blank" rel="noopener noreferrer">${_esc(CREATOR_CONFIG.github)}</a></div>
       </div>
       <div class="terms-article">
         <h5>제1조 (목적 및 서비스의 성격)</h5>
@@ -1324,21 +1456,29 @@ const I18N = {
         <p>이용자는 현지 촬영 시 일본 철도영업법·도로교통법 및 지자체 안전 수칙을 엄격히 준수해야 합니다. 선로 부지 무단 침입, 제설 차량 통행을 방해하는 노상 주차, 인도가 좁은 과선교·건널목에서의 위험 행위는 금지됩니다. 본 뷰어 정보를 활용한 모든 현장 이동·촬영 활동의 안전과 법적 책임은 전적으로 이용자 본인에게 있습니다.</p>
       </div>
       <div class="terms-article">
-        <h5>제4조 (사용자 생성 데이터 및 프라이버시)</h5>
-        <p>이용자가 등록한 메모, 첨부 사진, 커스텀 지도 핀 및 환경설정은 외부 서버로 전송되지 않고 이용자 기기의 브라우저 로컬 저장소(localStorage)에만 저장됩니다. 작성자 비밀번호 및 관리자 마스터키 기반 삭제 잠금은 브라우저 내 클라이언트 측 보호 기능이며, 기기 초기화·캐시 삭제 시 데이터가 소실될 수 있으므로 JSON 백업 기능 사용을 권장합니다.</p>
+        <h5>제4조 (사용자 데이터 및 위치정보 프라이버시)</h5>
+        <p>이용자가 등록한 메모, 첨부 사진 및 커스텀 지도 핀은 기기 간 동기화 및 공동 열람을 위해 Supabase 클라우드 DB·스토리지(동북아 리전)에 저장되며, 삭제 비밀번호는 솔트+SHA-256 해시로 서버에서 검증됩니다. 반면 '내 위치(GPS)' 기능은 버튼을 눌렀을 때만 브라우저 내에서 좌표를 계산하며 어떠한 외부 서버에도 위치정보를 저장·전송하지 않습니다.</p>
       </div>
       <div class="terms-article">
-        <h5>제5조 (외부 링크 및 지도·콘텐츠 저작권)</h5>
-        <p>지도 타일은 일본 국토지리원(GSI) 및 OpenStreetMap의 공개 타일을 사용하며 각 제공처의 이용 조건을 따릅니다. 추천 작례 블로그, 영상, 기관차 운용조회 사이트 등 모든 외부 링크의 저작권과 관리 책임은 각 원저작자 및 사이트 운영자에게 있으며, 본 뷰어는 단순 하이퍼링크 연결만 제공합니다.</p>
+        <h5>제5조 (금지 행위 및 게시물 관리 기준)</h5>
+        <p>이용자는 본 뷰어(향후 DB 공유 기능 포함)에 선로 무단 침입을 조장하거나 위법 행위가 담긴 사진·정보, 제3자의 얼굴·차량 번호판 등 개인정보, 저작권을 침해하는 타인의 작품, 악성 링크 또는 허위 운행 정보를 등록해서는 안 됩니다. 관리자는 약관 위반 게시물을 사전 통보 없이 삭제할 수 있습니다.</p>
       </div>
       <div class="terms-article">
-        <h5>제6조 (검색 차단 및 접속 잠금의 보안 한계)</h5>
-        <p>본 뷰어는 검색엔진 색인 차단 태그(noindex)와 Salt+SHA-256 해시 기반 접속 비밀번호 잠금을 제공합니다. 다만 정적 HTML 배포 환경의 구조적 특성상 이는 검색 노출 및 비인가 열람을 억제하는 편의 보안 수단이며, 고도의 기밀 정보나 개인 민감 정보를 본 도구에 저장해서는 안 됩니다.</p>
+        <h5>제6조 (외부 링크·지도 저작권 및 재배포 제한)</h5>
+        <p>지도 타일은 일본 국토지리원(GSI) 및 CARTO(© OpenStreetMap contributors)의 공개 타일 및 OpenStreetMap 선로 형상 데이터(ODbL)를 사용하며 각 제공처의 약관을 따릅니다. 추천 작례 블로그, 영상, 기관차 운용조회 및 도로 카메라 사이트의 저작권은 각 원저작자·운영자에게 있습니다. 본 뷰어의 소스코드·UI·정리 데이터를 제작자 허락 없이 상업적 목적으로 재배포하거나 유료 서비스에 전용하는 행위를 금지합니다.</p>
+      </div>
+      <div class="terms-article">
+        <h5>제7조 (검색 차단 및 접속 잠금의 보안 범위)</h5>
+        <p>본 뷰어는 검색엔진 색인 차단 태그(noindex)와 Salt+SHA-256 해시 기반 접속 잠금을 제공합니다. 다만 정적 HTML 배포 환경의 특성상 이는 검색 노출 및 비인가 열람을 억제하는 편의 보안 수단이며, 고도의 기밀 정보나 민감한 개인정보를 저장해서는 안 됩니다.</p>
+      </div>
+      <div class="terms-article">
+        <h5>제8조 (서비스 변경·중단 및 손해배상 면책)</h5>
+        <p>제작자는 운영상·기술상 필요에 따라 사전 예고 없이 본 뷰어의 기능을 변경하거나 제공을 중단할 수 있습니다. 제작자는 본 뷰어의 이용 또는 이용 불가, 데이터 소실, 외부 사이트 장애로 인해 발생한 직·간접적 손해에 대하여 법령상 허용되는 범위 내에서 책임을 지지 않습니다.</p>
       </div>`
   },
   en: {
     title: "Soya Russell 2026-27 Confirmed Diagram & 1:50,000 Topo Viewer",
-    sub: "v2.04 · Lens FOV · Snow Ruler · D-Timer · Pocket/ICS · Field Check",
+    sub: "v3.0 · Supabase Cloud DB · Real Curved Track · Server Admin Auth",
     opsLabel: "Ops Lookup",
     galleryBtn: "Samples & Notes",
     tabDay1: "Day 1 Down",
@@ -1366,7 +1506,7 @@ const I18N = {
     adminLogin: "Admin Login", adminLogout: "Admin Logout",
     memoFormTitle: "➕ Add Note / Sample (SHA-256 Delete Lock)",
     saveMemo: "💾 Save with Lock",
-    memoSecNote: "※ Passwords are stored locally as SHA-256 hashes. Items cannot be deleted without the author password or Admin Master Key. Server-side multi-user enforcement requires a backend DB (Firebase/Supabase).",
+    memoSecNote: "※ Notes, photos, and pins sync live to Supabase Cloud. Deletion passwords are verified server-side via Postgres RPC, and admin moderation requires Supabase Auth.",
     deleteBtn: "🗑 Delete",
     delPrompt: "Enter author password or Admin Master Key to delete:",
     delWrong: "Incorrect password. Deletion blocked.",
@@ -1383,6 +1523,8 @@ const I18N = {
     errImageLoad: "Could not process the image. Please choose another file.",
     errQuota: "Browser storage is full. Use a smaller photo or delete some items.",
     errInvalidJson: "Invalid or too large JSON backup file.",
+    errPinRange: "Custom pins must be placed within Hokkaido bounds (Lat 40°–46°, Lng 139°–146°).",
+    sunPopupBtn: "Sun",
     adminDisabled: "Admin login is disabled.",
     gateSecurityNote: "※ This static HTML password gate is a local convenience lock, not server authentication.",
     noMemos: "No notes saved yet. Add your first note above.",
@@ -1395,14 +1537,14 @@ const I18N = {
     sunrise: "Sunrise", sunset: "Sunset", civilTwi: "Civil Twilight End",
     termsHtml: `
       <div class="terms-meta">
-        <span><strong>Formal Terms of Use (Articles 1–6)</strong></span>
-        <span>Effective: 2026-12-30 · ${CREATOR_CONFIG.version}</span>
+        <span><strong>Formal Terms of Use (Articles 1–8)</strong></span>
+        <span>Updated: 2026-12-31 · ${_esc(CREATOR_CONFIG.version)}</span>
       </div>
       <div style="background:#1e293b;padding:10px;border-radius:8px;border:1px solid #334155;margin-bottom:12px;">
         <div style="font-weight:800;color:#38bdf8;margin-bottom:4px;">Creator Contact</div>
-        <div><strong>Creator:</strong> ${CREATOR_CONFIG.name} (${CREATOR_CONFIG.handle})</div>
-        <div><strong>Email:</strong> <a href="mailto:${CREATOR_CONFIG.email}">${CREATOR_CONFIG.email}</a></div>
-        <div><strong>GitHub:</strong> <a href="${CREATOR_CONFIG.github}" target="_blank" rel="noopener noreferrer">${CREATOR_CONFIG.github}</a></div>
+        <div><strong>Creator:</strong> ${_esc(CREATOR_CONFIG.name)} (${_esc(CREATOR_CONFIG.handle)})</div>
+        <div><strong>Email:</strong> <a href="${_esc(_safeMail(CREATOR_CONFIG.email))}">${_esc(CREATOR_CONFIG.email)}</a></div>
+        <div><strong>GitHub:</strong> <a href="${_esc(_safeHref(CREATOR_CONFIG.github))}" target="_blank" rel="noopener noreferrer">${_esc(CREATOR_CONFIG.github)}</a></div>
       </div>
       <div class="terms-article">
         <h5>Article 1 (Purpose & Nature)</h5>
@@ -1410,28 +1552,36 @@ const I18N = {
       </div>
       <div class="terms-article">
         <h5>Article 2 (Disclaimer on Schedules & Solar Data)</h5>
-        <p>The 2026-27 operating schedules and dates are compiled for hobbyist reference only. Actual runs may be canceled, delayed, or operated with wings folded without notice depending on snowfall and weather. NOAA solar elevation/azimuth calculations assume a flat horizon and do not account for terrain or tree obstruction.</p>
+        <p>The 2026-27 operating schedules and dates are compiled for hobbyist reference only. Actual runs may be canceled, delayed, or operated with wings folded without notice depending on snowfall and weather. NOAA solar calculations assume a flat horizon and exclude terrain or tree obstruction.</p>
       </div>
       <div class="terms-article">
         <h5>Article 3 (Field Safety & Legal Compliance)</h5>
         <p>Users must comply with Japanese railway and traffic laws at all times. Trespassing on railway property, blocking snowplow road traffic with illegal parking, or unsafe behavior on narrow overpasses/crossings is strictly prohibited. All field safety and legal responsibility rests solely with the user.</p>
       </div>
       <div class="terms-article">
-        <h5>Article 4 (User Data & Privacy)</h5>
-        <p>User notes, uploaded photos, custom map pins, and preferences are stored exclusively in your browser's localStorage and are never transmitted to an external server. SHA-256 deletion locks operate client-side; use JSON Export regularly to back up your data.</p>
+        <h5>Article 4 (User Data & GPS Privacy)</h5>
+        <p>User notes, uploaded photos, and custom pins are stored in Supabase Cloud DB & Storage for multi-device sync, with salted SHA-256 server-side deletion verification and Supabase Auth for administrators. The optional "My Location (GPS)" feature runs strictly on-device when clicked and never transmits your coordinates externally.</p>
       </div>
       <div class="terms-article">
-        <h5>Article 5 (External Links & Map Copyright)</h5>
-        <p>Map tiles are provided by GSI Japan and OpenStreetMap under their respective licenses. Copyright and responsibility for all curated sample blogs, videos, and locomotive tracking sites remain with their respective owners.</p>
+        <h5>Article 5 (Prohibited Content & Moderation)</h5>
+        <p>Users must not store or post content depicting or encouraging railway trespassing, third-party personal data (faces, license plates), copyright-infringing media, malicious URLs, or false operational alerts. Administrators reserve the right to remove violating entries without prior notice.</p>
       </div>
       <div class="terms-article">
-        <h5>Article 6 (Limits of Static Access Lock)</h5>
-        <p>This Viewer includes search-blocking directives (noindex) and a salted SHA-256 password gate. Due to the nature of static HTML hosting, this provides casual access deterrence rather than server-grade security; do not store sensitive personal secrets here.</p>
+        <h5>Article 6 (External Links, Map Tiles & Anti-Commercial Use)</h5>
+        <p>Map tiles are provided by GSI Japan, CARTO (© OpenStreetMap contributors), and OpenStreetMap railway geometry (ODbL) under their respective terms. Copyright for all curated blogs, videos, locomotive trackers, and road camera feeds belongs to their respective owners. Commercial redistribution or resale of this Viewer without permission is prohibited.</p>
+      </div>
+      <div class="terms-article">
+        <h5>Article 7 (Limits of Static Access Lock)</h5>
+        <p>This Viewer includes search-blocking directives (noindex) and a salted SHA-256 password gate. Due to static HTML hosting constraints, this provides casual access deterrence rather than server-grade authentication; do not store sensitive personal secrets here.</p>
+      </div>
+      <div class="terms-article">
+        <h5>Article 8 (Service Changes & Limitation of Liability)</h5>
+        <p>The creator may modify or discontinue features at any time without prior notice and bears no liability for direct or indirect damages arising from use of this Viewer, local data loss, or third-party service outages.</p>
       </div>`
   },
   ja: {
     title: "宗谷ラッセル 2026-27 確定スジ & 1:50,000 地形図ビューア",
-    sub: "v2.04 · レンズ画角 · 雪道定規 · D-Timer · ポケスジ/ICS · 現地確認",
+    sub: "v3.0 · SupabaseリアルタイムDB · 実線路カーブ · サーバー認証管理",
     opsLabel: "運用照会",
     galleryBtn: "作例・メモ",
     tabDay1: "1日目 下り",
@@ -1459,7 +1609,7 @@ const I18N = {
     adminLogin: "管理者ログイン", adminLogout: "ログアウト",
     memoFormTitle: "➕ 新規メモ・作例追加 (SHA-256削除ロック)",
     saveMemo: "💾 ロック保存",
-    memoSecNote: "※ パスワードはSHA-256ハッシュでブラウザ内に保存され、作成者パスワードまたは管理者キーなしでは削除できません。複数ユーザー間のサーバー保護にはFirebase/Supabase連携が必要です。",
+    memoSecNote: "※ メモ・写真・ピンはSupabaseクラウドへリアルタイム保存され、削除パスワードはサーバー側(RPC/RLS)で厳密に検証されます。",
     deleteBtn: "🗑 削除",
     delPrompt: "削除するには作成者パスワードまたは管理者キーを入力してください:",
     delWrong: "パスワードが一致しません。削除を中止しました。",
@@ -1476,6 +1626,8 @@ const I18N = {
     errImageLoad: "画像を処理できませんでした。別のファイルを選択してください。",
     errQuota: "ブラウザの保存容量が不足しています。写真を小さくするか項目を削除してください。",
     errInvalidJson: "正しくない、または大きすぎるJSONバックアップファイルです。",
+    errPinRange: "マイピンは北海道エリア（緯度40°〜46°・経度139°〜146°）内のみ保存できます。",
+    sunPopupBtn: "光線",
     adminDisabled: "管理者ログインは無効です。",
     gateSecurityNote: "※ 静的HTMLのパスワードロックは利便性のためのもので、サーバー認証ではありません。",
     noMemos: "保存されたメモはありません。",
@@ -1488,14 +1640,14 @@ const I18N = {
     sunrise: "日の出", sunset: "日の入り", civilTwi: "市民薄明終了",
     termsHtml: `
       <div class="terms-meta">
-        <span><strong>利用規約（第1条〜第6条）</strong></span>
-        <span>施行日: 2026-12-30 · ${CREATOR_CONFIG.version}</span>
+        <span><strong>利用規約（第1条〜第8条）</strong></span>
+        <span>改定日: 2026-12-31 · ${_esc(CREATOR_CONFIG.version)}</span>
       </div>
       <div style="background:#1e293b;padding:10px;border-radius:8px;border:1px solid #334155;margin-bottom:12px;">
         <div style="font-weight:800;color:#38bdf8;margin-bottom:4px;">制作者連絡先</div>
-        <div><strong>制作者:</strong> ${CREATOR_CONFIG.name} (${CREATOR_CONFIG.handle})</div>
-        <div><strong>メール:</strong> <a href="mailto:${CREATOR_CONFIG.email}">${CREATOR_CONFIG.email}</a></div>
-        <div><strong>GitHub:</strong> <a href="${CREATOR_CONFIG.github}" target="_blank" rel="noopener noreferrer">${CREATOR_CONFIG.github}</a></div>
+        <div><strong>制作者:</strong> ${_esc(CREATOR_CONFIG.name)} (${_esc(CREATOR_CONFIG.handle)})</div>
+        <div><strong>メール:</strong> <a href="${_esc(_safeMail(CREATOR_CONFIG.email))}">${_esc(CREATOR_CONFIG.email)}</a></div>
+        <div><strong>GitHub:</strong> <a href="${_esc(_safeHref(CREATOR_CONFIG.github))}" target="_blank" rel="noopener noreferrer">${_esc(CREATOR_CONFIG.github)}</a></div>
       </div>
       <div class="terms-article">
         <h5>第1条（目的および位置づけ）</h5>
@@ -1503,28 +1655,36 @@ const I18N = {
       </div>
       <div class="terms-article">
         <h5>第2条（時刻表・運転・光線データの免責）</h5>
-        <p>掲載する2026-27シーズン時刻表・運転期日は参考情報であり、積雪不足・悪天候・車両運用変更により予告なく運休または回送（フランジャー・ウイング閉）となる場合があります。NOAA太陽高度・方位角計算は平坦地平線基準であり、山岳や樹木による遮蔽は考慮されません。</p>
+        <p>掲載する2026-27シーズン時刻表・運転期日は参考情報であり、積雪不足・悪天候・車両運用変更により予告なく運休または回送（フランジャー・ウイング閉）となる場合があります。NOAA太陽計算は平坦地平線基準であり、山岳や樹木による遮蔽は考慮されません。</p>
       </div>
       <div class="terms-article">
         <h5>第3条（現地安全および法令遵守）</h5>
-        <p>利用者は鉄道営業法・道路交通法および地域マナーを厳守してください。鉄道用地内への立ち入り、除雪車の通行を妨げる路上駐車、歩道の狭い跨線橋・踏切での危険行為は厳禁です。現地での行動に関する安全・法的責任はすべて利用者本人に帰属します。</p>
+        <p>利用者は鉄道営業法・道路交通法および地域マナーを厳守してください。鉄道用地内への立ち入り、除雪車の通行を妨げる路上駐車、歩道の狭い跨線橋・踏切での危険行為は厳禁です。現地行動の安全・法的責任はすべて利用者本人に帰属します。</p>
       </div>
       <div class="terms-article">
-        <h5>第4条（ユーザーデータおよびプライバシー）</h5>
-        <p>メモ・写真・マイピンおよび設定は外部サーバーへ送信されず、端末のブラウザ内（localStorage）にのみ保存されます。SHA-256削除ロックはクライアント側保護であり、ブラウザ初期化等で消失する可能性があるためJSONバックアップを推奨します。</p>
+        <h5>第4条（ユーザーデータおよびGPS位置情報）</h5>
+        <p>メモ・写真・マイピンは端末間同期のためSupabaseクラウドDBおよびストレージに保存され、削除パスワードはサーバー側でSHA-256検証されます。一方「現在地（GPS）」機能はボタン押下時のみブラウザ内で計算し、位置情報を外部へ送信・保存することはありません。</p>
       </div>
       <div class="terms-article">
-        <h5>第5条（外部リンクおよび地図著作権）</h5>
-        <p>地図タイルは国土地理院（GSI）およびOpenStreetMapを利用しています。おすすめ作例・動画・運用照会サイト等の著作権は各運営者に帰属し、本ビューアは外部リンクのみを提供します。</p>
+        <h5>第5条（禁止事項および投稿管理）</h5>
+        <p>鉄道用地への無断立ち入りを助長する画像・情報、第三者の個人情報（顔・ナンバープレート等）、著作権を侵害する作品、悪質なURLや虚偽運行情報の登録を禁止します。管理者は規約違反の投稿を予告なく削除できます。</p>
       </div>
       <div class="terms-article">
-        <h5>第6条（検索遮断・アクセスロックのセキュリティ限界）</h5>
+        <h5>第6条（外部リンク・地図著作権・商用利用禁止）</h5>
+        <p>地図タイルは国土地理院（GSI）・CARTO（© OpenStreetMap contributors）およびOpenStreetMap線路データ（ODbL）を利用しています。各種作例・運用照会・道路カメラサイトの著作権は各運営者に帰属します。制作者の許可なく本ビューアを商用利用・無断再配布することを禁じます。</p>
+      </div>
+      <div class="terms-article">
+        <h5>第7条（検索遮断・アクセスロックの限界）</h5>
         <p>本ビューアはnoindex設定およびSalt+SHA-256パスワードロックを備えていますが、静的HTML配布の特性上、簡易的な閲覧制限手段に留まります。機密性の高い個人情報は保存しないでください。</p>
+      </div>
+      <div class="terms-article">
+        <h5>第8条（サービス変更・中断および免責）</h5>
+        <p>制作者は予告なく機能の変更・提供停止を行うことができ、本ビューアの利用・データ消失・外部サイト障害により生じた一切の損害について責任を負いません。</p>
       </div>`
   },
   "zh-CN": {
     title: "宗谷除雪列车 2026-27 确定时刻 & 1:50,000 地形图浏览器",
-    sub: "v2.04 · 镜头视角 · 雪地测距 · D-Timer · 口袋时刻/ICS · 现场查询",
+    sub: "v3.0 · Supabase 实时云端DB · 真实铁路曲线 · 服务器管理员认证",
     opsLabel: "运用查询",
     galleryBtn: "样片·笔记",
     tabDay1: "第1天 下行",
@@ -1552,7 +1712,7 @@ const I18N = {
     adminLogin: "管理员登录", adminLogout: "退出管理",
     memoFormTitle: "➕ 新增笔记/样片 (SHA-256 防误删锁)",
     saveMemo: "💾 加密锁定保存",
-    memoSecNote: "※ 密码以SHA-256哈希保存在本地浏览器，无作者密码或管理员密钥无法删除。多用户云端权限控制需后续接入Firebase/Supabase。",
+    memoSecNote: "※ 笔记、图片与标记实时同步至 Supabase 云端，删除密码由服务器端(RLS/RPC)验证，管理员权限由 Supabase Auth 保护。",
     deleteBtn: "🗑 删除",
     delPrompt: "请输入作者密码或管理员密钥以删除：",
     delWrong: "密码错误，已阻止删除。",
@@ -1569,6 +1729,8 @@ const I18N = {
     errImageLoad: "无法处理图片，请选择其他文件。",
     errQuota: "浏览器存储空间不足，请减小图片或删除部分项目。",
     errInvalidJson: "JSON 备份文件无效或过大。",
+    errPinRange: "自定义标记仅限北海道范围内（纬度 40°~46°，经度 139°~146°）。",
+    sunPopupBtn: "光线",
     adminDisabled: "管理员登录已禁用。",
     gateSecurityNote: "※ 静态 HTML 密码锁仅为方便功能，并非服务器身份验证。",
     noMemos: "暂无保存的笔记。",
@@ -1581,14 +1743,14 @@ const I18N = {
     sunrise: "日出", sunset: "日落", civilTwi: "民用暮光结束",
     termsHtml: `
       <div class="terms-meta">
-        <span><strong>正式使用条款（第1条至第6条）</strong></span>
-        <span>生效日期: 2026-12-30 · ${CREATOR_CONFIG.version}</span>
+        <span><strong>正式使用条款（第1条至第8条）</strong></span>
+        <span>修订日期: 2026-12-31 · ${_esc(CREATOR_CONFIG.version)}</span>
       </div>
       <div style="background:#1e293b;padding:10px;border-radius:8px;border:1px solid #334155;margin-bottom:12px;">
         <div style="font-weight:800;color:#38bdf8;margin-bottom:4px;">制作者联系方式</div>
-        <div><strong>制作者:</strong> ${CREATOR_CONFIG.name} (${CREATOR_CONFIG.handle})</div>
-        <div><strong>邮箱:</strong> <a href="mailto:${CREATOR_CONFIG.email}">${CREATOR_CONFIG.email}</a></div>
-        <div><strong>GitHub:</strong> <a href="${CREATOR_CONFIG.github}" target="_blank" rel="noopener noreferrer">${CREATOR_CONFIG.github}</a></div>
+        <div><strong>制作者:</strong> ${_esc(CREATOR_CONFIG.name)} (${_esc(CREATOR_CONFIG.handle)})</div>
+        <div><strong>邮箱:</strong> <a href="${_esc(_safeMail(CREATOR_CONFIG.email))}">${_esc(CREATOR_CONFIG.email)}</a></div>
+        <div><strong>GitHub:</strong> <a href="${_esc(_safeHref(CREATOR_CONFIG.github))}" target="_blank" rel="noopener noreferrer">${_esc(CREATOR_CONFIG.github)}</a></div>
       </div>
       <div class="terms-article">
         <h5>第1条（目的与性质）</h5>
@@ -1603,21 +1765,29 @@ const I18N = {
         <p>用户须严格遵守日本铁路及交通法规，严禁擅闯铁路限界、违停妨碍道路除雪车作业或在狭窄天桥/道口冒险拍摄。所有现场出行与拍摄安全责任由用户自行承担。</p>
       </div>
       <div class="terms-article">
-        <h5>第4条（用户数据与隐私）</h5>
-        <p>用户添加的笔记、图片、地图标记及设置仅保存于本地浏览器 localStorage，不上传至任何外部服务器。SHA-256 防误删锁属于客户端保护，建议定期使用 JSON 备份。</p>
+        <h5>第4条（用户数据与GPS位置隐私）</h5>
+        <p>用户提交的笔记、图片与自定义标记将保存在 Supabase 云端数据库与存储桶中以实现多端同步，删除密码由服务器端进行 SHA-256 校验；而“我的位置(GPS)”仅在点击后于浏览器本地计算，绝不向外部传输定位数据。</p>
       </div>
       <div class="terms-article">
-        <h5>第5条（外部链接与地图版权）</h5>
-        <p>地图瓦片来自日本国土地理院（GSI）及 OpenStreetMap。推荐样片、视频与运用查询网站版权归原运营方所有，本工具仅提供跳转链接。</p>
+        <h5>第5条（禁止内容与管理规则）</h5>
+        <p>禁止发布涉及闯入铁路限界、泄露他人隐私（人脸/车牌）、侵犯版权、恶意网址或虚假运行信息的内容。管理员有权不经提前通知删除违规条目。</p>
       </div>
       <div class="terms-article">
-        <h5>第6条（静态访问锁的安全边界）</h5>
+        <h5>第6条（外部链接、地图版权及禁止商用）</h5>
+        <p>地图瓦片来自日本国土地理院（GSI）、CARTO（© OpenStreetMap contributors）及 OpenStreetMap 线路数据（ODbL）。推荐样片、运用查询及道路相机网站版权归原运营方所有。未经许可禁止将本工具用于商业用途或擅自再分发。</p>
+      </div>
+      <div class="terms-article">
+        <h5>第7条（静态访问锁的安全边界）</h5>
         <p>本工具提供 noindex 搜索屏蔽与 Salt+SHA-256 密码锁，但基于静态 HTML 部署的特性，仅用于防止随意浏览与收录，请勿在此存储高度敏感的个人机密。</p>
+      </div>
+      <div class="terms-article">
+        <h5>第8条（服务变更、中断与责任限制）</h5>
+        <p>制作者可随时修改或中止服务，不对因使用本工具、本地数据丢失或第三方网站故障导致的任何直接或间接损失承担责任。</p>
       </div>`
   },
   "zh-TW": {
     title: "宗谷除雪列車 2026-27 確定時刻 & 1:50,000 地形圖檢視器",
-    sub: "v2.04 · 鏡頭視角 · 雪地測距 · D-Timer · 口袋時刻/ICS · 現場查詢",
+    sub: "v3.0 · Supabase 即時雲端DB · 真實鐵路曲線 · 伺服器管理員認證",
     opsLabel: "運用查詢",
     galleryBtn: "作例·筆記",
     tabDay1: "第1天 下行",
@@ -1645,7 +1815,7 @@ const I18N = {
     adminLogin: "管理員登入", adminLogout: "登出管理",
     memoFormTitle: "➕ 新增筆記/作例 (SHA-256 防誤刪鎖)",
     saveMemo: "💾 加密鎖定儲存",
-    memoSecNote: "※ 密碼以SHA-256雜湊存於本機瀏覽器，無作者密碼或管理員金鑰無法刪除。多用戶伺服器權限管理需後續串接Firebase/Supabase。",
+    memoSecNote: "※ 筆記、照片與圖釘即時同步至 Supabase 雲端，刪除密碼由伺服器端(RLS/RPC)驗證，管理員權限由 Supabase Auth 保護。",
     deleteBtn: "🗑 刪除",
     delPrompt: "請輸入作者密碼或管理員金鑰以刪除：",
     delWrong: "密碼錯誤，已阻止刪除。",
@@ -1662,6 +1832,8 @@ const I18N = {
     errImageLoad: "無法處理圖片，請選擇其他檔案。",
     errQuota: "瀏覽器儲存空間不足，請縮小圖片或刪除部分項目。",
     errInvalidJson: "JSON 備份檔案無效或過大。",
+    errPinRange: "自訂圖釘僅限北海道範圍內（緯度 40°~46°，經度 139°~146°）。",
+    sunPopupBtn: "光線",
     adminDisabled: "管理員登入已停用。",
     gateSecurityNote: "※ 靜態 HTML 密碼鎖僅為便利功能，並非伺服器身份驗證。",
     noMemos: "尚無儲存的筆記。",
@@ -1674,14 +1846,14 @@ const I18N = {
     sunrise: "日出", sunset: "日落", civilTwi: "民用暮光結束",
     termsHtml: `
       <div class="terms-meta">
-        <span><strong>正式使用條款（第1條至第6條）</strong></span>
-        <span>生效日期: 2026-12-30 · ${CREATOR_CONFIG.version}</span>
+        <span><strong>正式使用條款（第1條至第8條）</strong></span>
+        <span>修訂日期: 2026-12-31 · ${_esc(CREATOR_CONFIG.version)}</span>
       </div>
       <div style="background:#1e293b;padding:10px;border-radius:8px;border:1px solid #334155;margin-bottom:12px;">
         <div style="font-weight:800;color:#38bdf8;margin-bottom:4px;">製作者聯絡方式</div>
-        <div><strong>製作者:</strong> ${CREATOR_CONFIG.name} (${CREATOR_CONFIG.handle})</div>
-        <div><strong>信箱:</strong> <a href="mailto:${CREATOR_CONFIG.email}">${CREATOR_CONFIG.email}</a></div>
-        <div><strong>GitHub:</strong> <a href="${CREATOR_CONFIG.github}" target="_blank" rel="noopener noreferrer">${CREATOR_CONFIG.github}</a></div>
+        <div><strong>製作者:</strong> ${_esc(CREATOR_CONFIG.name)} (${_esc(CREATOR_CONFIG.handle)})</div>
+        <div><strong>信箱:</strong> <a href="${_esc(_safeMail(CREATOR_CONFIG.email))}">${_esc(CREATOR_CONFIG.email)}</a></div>
+        <div><strong>GitHub:</strong> <a href="${_esc(_safeHref(CREATOR_CONFIG.github))}" target="_blank" rel="noopener noreferrer">${_esc(CREATOR_CONFIG.github)}</a></div>
       </div>
       <div class="terms-article">
         <h5>第1條（目的與性質）</h5>
@@ -1696,16 +1868,24 @@ const I18N = {
         <p>使用者須嚴格遵守日本鐵道與交通法規，嚴禁擅入鐵道淨空、違停阻礙除雪車輛通行，或於狹窄跨線橋／平交道進行危險行為。現場行程之安全與法律責任概由使用者自負。</p>
       </div>
       <div class="terms-article">
-        <h5>第4條（使用者資料與隱私）</h5>
-        <p>使用者新增之筆記、照片、地圖圖釘與偏好設定僅儲存於本機瀏覽器 localStorage，不傳送至任何外部伺服器。SHA-256 防誤刪鎖屬用戶端保護機制，建議定期使用 JSON 備份。</p>
+        <h5>第4條（使用者資料與GPS定位隱私）</h5>
+        <p>使用者提交的筆記、照片與自訂圖釘將儲存於 Supabase 雲端資料庫與儲存空間以供跨裝置同步，刪除密碼由伺服器端進行 SHA-256 驗證；「我的位置(GPS)」則僅於點擊時在瀏覽器本地運算，絕不向外傳送定位資料。</p>
       </div>
       <div class="terms-article">
-        <h5>第5條（外部連結與地圖版權）</h5>
-        <p>地圖圖磚來自日本國土地理院（GSI）與 OpenStreetMap。推薦作例、影片及運用查詢網站之版權歸各原經營者所有，本工具僅提供超連結。</p>
+        <h5>第5條（禁止內容與管理規範）</h5>
+        <p>禁止張貼鼓吹闖入鐵道淨空、含第三方隱私（臉部／車牌）、侵害著作權、惡意連結或虛假運行資訊之內容。管理員得不經事先通知移除違規項目。</p>
       </div>
       <div class="terms-article">
-        <h5>第6條（靜態存取鎖之安全限制）</h5>
+        <h5>第6條（外部連結、地圖版權與禁止商用）</h5>
+        <p>地圖圖磚來自日本國土地理院（GSI）、CARTO（© OpenStreetMap contributors）及 OpenStreetMap 路線資料（ODbL）。作例、運用查詢與道路相機網站之版權歸原經營者所有。未經許可禁止將本工具用於商業用途或未授權再散布。</p>
+      </div>
+      <div class="terms-article">
+        <h5>第7條（靜態存取鎖之安全限制）</h5>
         <p>本工具提供 noindex 搜尋封鎖與 Salt+SHA-256 密碼鎖，惟受限於靜態 HTML 部署架構，僅供一般防窺與防收錄用途，請勿於此儲存高度機密之個人資料。</p>
+      </div>
+      <div class="terms-article">
+        <h5>第8條（服務變更、中斷與免責）</h5>
+        <p>製作者得隨時變更或終止本工具功能，對於因使用本工具、本機資料遺失或第三方網站異常所生之任何直接或間接損害不負賠償責任。</p>
       </div>`
   }
 };
@@ -1714,40 +1894,146 @@ const I18N = {
  *  STATION MASTER DATA (29+ Real Coordinates along Soya Main Line)
  * ===================================================================== */
 const STATIONS = {
-  asahikawa: { jp: "旭川", ko: "아사히카와", en: "Asahikawa", zh: "旭川", lat: 43.7627, lng: 142.3586 },
-  shinasahikawa: { jp: "新旭川", ko: "신아사히카와", en: "Shin-Asahikawa", zh: "新旭川", lat: 43.7819, lng: 142.3932 },
-  kitaasahikawa: { jp: "北旭川", ko: "북아사히카와", en: "Kita-Asahikawa", zh: "北旭川", lat: 43.7972, lng: 142.4114 },
-  nagayama: { jp: "永山", ko: "나가야마", en: "Nagayama", zh: "永山", lat: 43.8068, lng: 142.4357 },
-  kitanagayama: { jp: "北永山", ko: "기타나가야마", en: "Kita-Nagayama", zh: "北永山", lat: 43.8229, lng: 142.4557, spot: true },
-  pippu: { jp: "比布", ko: "핍푸", en: "Pippu", zh: "比布", lat: 43.8766, lng: 142.4787 },
-  ranru: { jp: "蘭留", ko: "란루", en: "Ranru", zh: "兰留", lat: 43.9284, lng: 142.4638 },
-  shiokari: { jp: "塩狩", ko: "시오카리", en: "Shiokari", zh: "盐狩", lat: 43.9721, lng: 142.4191 },
-  wassamu: { jp: "和寒", ko: "왓사무", en: "Wassamu", zh: "和寒", lat: 44.0279, lng: 142.4150 },
-  kenbuchi: { jp: "剣淵", ko: "겐부치", en: "Kenbuchi", zh: "剑渊", lat: 44.0954, lng: 142.3652 },
-  shibetsu: { jp: "士別", ko: "시베쓰", en: "Shibetsu", zh: "士别", lat: 44.1731, lng: 142.3924 },
-  tayoro: { jp: "多寄", ko: "다요로", en: "Tayoro", zh: "多寄", lat: 44.2414, lng: 142.4178 },
-  furen: { jp: "風連", ko: "후렌", en: "Furen", zh: "风连", lat: 44.2896, lng: 142.4375 },
-  nayoro: { jp: "名寄", ko: "나요로", en: "Nayoro", zh: "名寄", lat: 44.3519, lng: 142.4648 },
-  chiebun: { jp: "智恵文", ko: "지에분", en: "Chiebun", zh: "智惠文", lat: 44.4426, lng: 142.4573 },
-  bifuka: { jp: "美深", ko: "비후카", en: "Bifuka", zh: "美深", lat: 44.4812, lng: 142.3532 },
-  onnenai: { jp: "恩根内", ko: "온네나이", en: "Onnenai", zh: "恩根内", lat: 44.5767, lng: 142.3137 },
-  toyoshimizu: { jp: "豊清水(信号場)", ko: "도요시미즈 신호장", en: "Toyoshimizu Sig.", zh: "丰清水信号场", lat: 44.6512, lng: 142.2662 },
-  sakkuru: { jp: "咲来", ko: "삿쿠루", en: "Sakkuru", zh: "咲来", lat: 44.6962, lng: 142.2699 },
-  otoineppu: { jp: "音威子府", ko: "오토이넷푸", en: "Otoineppu", zh: "音威子府", lat: 44.7311, lng: 142.2602 },
-  osashima: { jp: "筬島", ko: "오사시마", en: "Osashima", zh: "筬岛", lat: 44.7695, lng: 142.2039 },
-  saku: { jp: "佐久", ko: "사쿠", en: "Saku", zh: "佐久", lat: 44.7568, lng: 142.0630 },
-  teshionakagawa: { jp: "天塩中川", ko: "데시오나카가와", en: "Teshio-Nakagawa", zh: "天盐中川", lat: 44.8190, lng: 142.0750 },
-  toikanbetsu: { jp: "問寒別", ko: "도이칸베쓰", en: "Toikanbetsu", zh: "问寒别", lat: 44.9183, lng: 142.0124 },
-  nukanan: { jp: "糠南", ko: "누카난", en: "Nukanan", zh: "糠南", lat: 44.9403, lng: 142.0125, spot: true },
-  onoppunai: { jp: "雄信内(信号場)", ko: "오놋푸나이 신호장", en: "Onoppunai Sig.", zh: "雄信内信号场", lat: 44.9597, lng: 141.9442 },
-  horonobe: { jp: "幌延", ko: "호로노베", en: "Horonobe", zh: "幌延", lat: 45.0131, lng: 141.8463 },
-  shimonuma: { jp: "下沼", ko: "시모누마", en: "Shimonuma", zh: "下沼", lat: 45.0566, lng: 141.7878 },
-  toyotomi: { jp: "豊富", ko: "도요토미", en: "Toyotomi", zh: "丰富", lat: 45.1052, lng: 141.7752 },
-  kabutonuma: { jp: "兜沼", ko: "가부토누마", en: "Kabutonuma", zh: "兜沼", lat: 45.2219, lng: 141.6939 },
-  yuchi: { jp: "勇知", ko: "유치", en: "Yuchi", zh: "勇知", lat: 45.2725, lng: 141.6632 },
-  bakkai: { jp: "抜海(旧駅)", ko: "구 밧카이", en: "Bakkai (Closed)", zh: "拔海(废站)", lat: 45.3168, lng: 141.6407 },
-  minamiwakkanai: { jp: "南稚内", ko: "미나미왓카나이", en: "Minami-Wakkanai", zh: "南稚内", lat: 45.4017, lng: 141.6820 }
+  asahikawa: { jp: "旭川", ko: "아사히카와", en: "Asahikawa", zh: "旭川", lat: 43.76268, lng: 142.35842 },
+  shinasahikawa: { jp: "新旭川", ko: "신아사히카와", en: "Shin-Asahikawa", zh: "新旭川", lat: 43.77986, lng: 142.38471 },
+  kitaasahikawa: { jp: "北旭川", ko: "북아사히카와", en: "Kita-Asahikawa", zh: "北旭川", lat: 43.79921, lng: 142.40880 },
+  nagayama: { jp: "永山", ko: "나가야마", en: "Nagayama", zh: "永山", lat: 43.81420, lng: 142.43441 },
+  kitanagayama: { jp: "北永山", ko: "기타나가야마", en: "Kita-Nagayama", zh: "北永山", lat: 43.82670, lng: 142.45444, spot: true },
+  pippu: { jp: "比布", ko: "핍푸", en: "Pippu", zh: "比布", lat: 43.87488, lng: 142.47143 },
+  ranru: { jp: "蘭留", ko: "란루", en: "Ranru", zh: "兰留", lat: 43.92512, lng: 142.47342 },
+  shiokari: { jp: "塩狩", ko: "시오카리", en: "Shiokari", zh: "盐狩", lat: 43.96809, lng: 142.45487 },
+  wassamu: { jp: "和寒", ko: "왓사무", en: "Wassamu", zh: "和寒", lat: 44.02660, lng: 142.41577 },
+  kenbuchi: { jp: "剣淵", ko: "겐부치", en: "Kenbuchi", zh: "剑渊", lat: 44.09611, lng: 142.36450 },
+  shibetsu: { jp: "士別", ko: "시베쓰", en: "Shibetsu", zh: "士别", lat: 44.17196, lng: 142.38786 },
+  tayoro: { jp: "多寄", ko: "다요로", en: "Tayoro", zh: "多寄", lat: 44.24052, lng: 142.39638 },
+  furen: { jp: "風連", ko: "후렌", en: "Furen", zh: "风连", lat: 44.29218, lng: 142.42144 },
+  nayoro: { jp: "名寄", ko: "나요로", en: "Nayoro", zh: "名寄", lat: 44.34903, lng: 142.46547 },
+  chiebun: { jp: "智恵文", ko: "지에분", en: "Chiebun", zh: "智惠文", lat: 44.45543, lng: 142.41482 },
+  bifuka: { jp: "美深", ko: "비후카", en: "Bifuka", zh: "美深", lat: 44.48324, lng: 142.35043 },
+  onnenai: { jp: "恩根内", ko: "온네나이", en: "Onnenai", zh: "恩根内", lat: 44.59867, lng: 142.30943 },
+  toyoshimizu: { jp: "豊清水(信号場)", ko: "도요시미즈 신호장", en: "Toyoshimizu Sig.", zh: "丰清水信号场", lat: 44.63969, lng: 142.27005 },
+  sakkuru: { jp: "咲来", ko: "삿쿠루", en: "Sakkuru", zh: "咲来", lat: 44.69238, lng: 142.26739 },
+  otoineppu: { jp: "音威子府", ko: "오토이넷푸", en: "Otoineppu", zh: "音威子府", lat: 44.72938, lng: 142.25967 },
+  osashima: { jp: "筬島", ko: "오사시마", en: "Osashima", zh: "筬岛", lat: 44.73889, lng: 142.19784 },
+  saku: { jp: "佐久", ko: "사쿠", en: "Saku", zh: "佐久", lat: 44.74407, lng: 142.04861 },
+  teshionakagawa: { jp: "天塩中川", ko: "데시오나카가와", en: "Teshio-Nakagawa", zh: "天盐中川", lat: 44.81192, lng: 142.07532 },
+  toikanbetsu: { jp: "問寒別", ko: "도이칸베쓰", en: "Toikanbetsu", zh: "问寒别", lat: 44.91238, lng: 142.02542 },
+  nukanan: { jp: "糠南", ko: "누카난", en: "Nukanan", zh: "糠南", lat: 44.92081, lng: 142.00082, spot: true },
+  onoppunai: { jp: "雄信内(信号場)", ko: "오놋푸나이 신호장", en: "Onoppunai Sig.", zh: "雄信内信号场", lat: 44.91154, lng: 141.93604 },
+  horonobe: { jp: "幌延", ko: "호로노베", en: "Horonobe", zh: "幌延", lat: 45.01445, lng: 141.84592 },
+  shimonuma: { jp: "下沼", ko: "시모누마", en: "Shimonuma", zh: "下沼", lat: 45.03719, lng: 141.75825 },
+  toyotomi: { jp: "豊富", ko: "도요토미", en: "Toyotomi", zh: "丰富", lat: 45.10437, lng: 141.77242 },
+  kabutonuma: { jp: "兜沼", ko: "가부토누마", en: "Kabutonuma", zh: "兜沼", lat: 45.22030, lng: 141.69742 },
+  yuchi: { jp: "勇知", ko: "유치", en: "Yuchi", zh: "勇知", lat: 45.25925, lng: 141.68509 },
+  bakkai: { jp: "抜海(旧駅)", ko: "구 밧카이", en: "Bakkai (Closed)", zh: "拔海(废站)", lat: 45.31668, lng: 141.64457 },
+  minamiwakkanai: { jp: "南稚内", ko: "미나미왓카나이", en: "Minami-Wakkanai", zh: "南稚内", lat: 45.39803, lng: 141.68301 }
 };
+
+
+/* =====================================================================
+ *  REAL SOYA MAIN LINE CURVED TRACK GEOMETRY (OSM ODbL, 2m Precision)
+ *  1,505 vertices · 256.53 km (Asahikawa -> Minami-Wakkanai)
+ * ===================================================================== */
+const SOYA_STN_IDX = {"asahikawa":0,"shinasahikawa":17,"kitaasahikawa":29,"nagayama":37,"kitanagayama":43,"pippu":56,"ranru":67,"shiokari":117,"wassamu":151,"kenbuchi":168,"shibetsu":172,"tayoro":194,"furen":206,"nayoro":228,"chiebun":317,"bifuka":375,"onnenai":447,"toyoshimizu":472,"sakkuru":534,"otoineppu":564,"osashima":624,"saku":806,"teshionakagawa":849,"toikanbetsu":955,"nukanan":969,"onoppunai":1023,"horonobe":1156,"shimonuma":1183,"toyotomi":1232,"kabutonuma":1259,"yuchi":1314,"bakkai":1380,"minamiwakkanai":1504};
+const SOYA_TRACK_DELTA = [4376268,14235842,-244,844,-70,243,-14,65,-7,63,0,34,0,28,6,48,11,50,16,47,40,75,21,30,52,46,902,502,119,77,119,67,282,139,485,271,354,194,35,28,74,70,74,76,41,49,297,467,247,396,78,104,131,158,137,181,221,319,246,367,91,135,159,253,63,129,147,361,52,105,194,306,71,119,722,1153,217,351,223,354,58,86,483,779,137,214,132,219,449,713,42,56,50,53,74,56,74,38,41,13,174,37,731,137,96,6,99,15,2676,508,115,29,197,38,211,40,131,19,3406,660,50,0,37,-5,61,-14,47,-18,480,-209,254,-127,75,-34,272,-113,186,-83,62,-32,353,-147,1070,-470,56,-40,24,-24,445,-545,42,-45,47,-33,52,-19,54,-5,37,6,36,10,37,19,33,24,41,42,42,64,154,282,41,51,27,21,32,17,143,39,100,15,33,-1,33,-7,32,-16,34,-32,122,-151,32,-34,37,-28,35,-13,87,-5,41,-12,34,-23,30,-27,16,-30,19,-44,10,-63,3,-72,-4,-53,3,-42,13,-57,30,-68,30,-40,157,-144,31,-25,27,-17,62,-26,46,-2,190,30,326,57,240,33,370,44,71,-2,61,-7,649,-151,112,-39,36,-21,221,-157,106,-53,1028,-458,293,-139,41,-24,37,-26,38,-33,120,-124,695,-745,73,-81,26,-37,18,-33,15,-37,18,-61,42,-273,86,-605,13,-52,13,-36,16,-35,31,-47,51,-59,93,-93,49,-42,666,-440,39,-29,158,-105,421,-269,940,-621,133,-82,1253,-817,2501,-1645,75,-65,63,-68,53,-70,965,-1447,40,-46,32,-28,35,-25,41,-17,39,-11,55,-3,69,14,236,73,229,69,807,254,4464,1376,2085,637,577,179,55,8,44,1,55,-4,43,-9,665,-204,89,-12,37,2,94,21,56,22,24,14,78,54,187,196,216,232,120,123,151,142,46,32,90,43,49,13,47,6,2666,-1,1467,-6,1654,-3,243,4,731,-4,232,8,60,14,62,27,92,66,53,53,105,115,573,667,173,191,1188,1368,163,182,41,56,603,689,338,395,123,150,26,41,23,41,72,152,185,434,107,240,735,1702,33,58,47,68,46,53,58,51,40,28,54,30,110,34,107,3,2431,-8,48,5,295,-1,522,0,61,10,77,31,60,39,46,36,597,615,68,65,225,197,66,45,57,18,70,3,61,-16,48,-24,1858,-1182,43,-21,64,-18,100,-2,67,17,67,34,52,40,63,65,30,39,33,46,77,128,122,217,89,119,43,87,16,47,52,127,43,73,35,51,73,63,69,39,62,14,269,37,103,6,124,-3,100,-13,55,-20,93,-46,104,-88,49,-50,172,-129,185,-172,29,-34,140,-196,55,-71,453,-526,80,-123,20,-49,10,-35,23,-136,3,-125,-13,-460,3,-118,12,-87,19,-69,25,-64,21,-41,70,-107,46,-60,30,-34,42,-35,27,-18,44,-21,50,-12,128,-13,27,-7,207,-85,93,-12,202,8,54,-15,74,-33,137,-89,22,-19,28,-28,42,-57,568,-1106,244,-467,60,-102,86,-133,245,-363,80,-99,48,-51,53,-46,59,-43,67,-44,452,-247,205,-117,173,-92,91,-41,47,-30,52,-51,46,-53,79,-109,18,-20,123,-122,23,-30,30,-59,85,-208,30,-83,18,-68,9,-54,5,-51,-1,-76,-5,-86,-11,-68,-17,-84,-19,-57,-29,-67,-94,-192,-44,-113,-9,-33,-10,-43,-12,-86,-15,-156,-36,-204,-8,-58,-9,-106,-4,-206,-3,-40,-4,-38,-29,-155,-3,-78,2,-56,38,-220,7,-132,-6,-60,-18,-91,-65,-294,-5,-65,2,-119,8,-49,22,-83,18,-50,89,-172,190,-344,39,-79,75,-127,42,-53,41,-61,546,-619,116,-125,94,-82,46,-34,112,-66,921,-441,1198,-578,114,-52,85,-30,69,-31,155,-75,447,-232,1075,-517,108,-48,29,-9,54,-1,84,21,323,140,105,51,266,141,105,49,54,19,58,14,57,1,54,-8,57,-18,163,-80,54,-19,57,-12,49,-27,51,-48,111,-175,42,-53,43,-45,52,-39,26,-14,58,-20,50,-10,51,-3,288,23,974,125,113,10,57,0,55,-4,59,-11,437,-138,53,-15,82,-15,63,-3,78,2,170,18,168,12,117,-3,58,-6,54,-9,57,-15,37,-16,66,-41,45,-38,47,-49,79,-108,107,-182,43,-55,43,-45,51,-36,50,-25,166,-67,107,-55,771,-453,263,-145,210,-130,85,-67,66,-61,591,-618,87,-68,61,-33,71,-20,310,-51,1061,-162,98,-18,83,-23,56,-24,27,-14,106,-71,116,-115,42,-61,266,-453,531,-884,93,-150,354,-595,84,-137,54,-78,58,-74,73,-66,328,-266,45,-37,35,-37,56,-39,50,-43,291,-295,46,-51,64,-100,85,-145,134,-223,41,-82,23,-57,21,-81,11,-64,16,-181,16,-129,12,-56,23,-59,31,-55,17,-21,57,-47,19,-14,40,-19,54,-10,67,4,71,14,86,27,42,24,23,18,28,30,109,156,24,28,32,28,58,31,41,11,107,11,52,18,159,41,327,41,37,-4,40,-14,27,-14,37,-28,54,-59,37,-48,80,-121,61,-76,57,-53,47,-33,45,-25,83,-33,45,-9,56,-3,217,7,167,17,97,23,181,54,120,47,109,52,84,48,780,534,40,19,27,8,58,7,66,-4,444,-79,36,-11,56,-3,46,6,63,26,231,119,872,475,71,37,120,50,82,17,88,2,77,21,166,19,112,-1,48,-5,135,-35,148,-54,313,-127,270,-102,71,-22,51,-10,40,1,31,6,146,48,73,17,26,0,84,-15,58,-32,27,-20,47,-47,51,-67,25,-42,156,-291,141,-255,129,-262,42,-78,237,-419,75,-124,29,-57,15,-44,20,-91,6,-65,-1,-54,-11,-86,-16,-69,-26,-65,-39,-76,-23,-36,-67,-77,-40,-28,-56,-30,-171,-55,-169,-49,-58,-29,-45,-34,-21,-22,-29,-40,-22,-43,-24,-64,-10,-40,-7,-53,1,-101,9,-52,34,-116,104,-281,74,-209,10,-46,8,-51,-2,-185,7,-178,-4,-52,-4,-29,-11,-42,-65,-206,-9,-41,-5,-67,3,-46,24,-94,48,-143,27,-69,30,-60,196,-290,44,-48,126,-114,59,-73,51,-90,37,-86,24,-102,19,-118,77,-744,16,-77,25,-68,31,-60,38,-63,18,-23,364,-409,404,-451,39,-48,43,-65,32,-64,16,-41,21,-80,17,-113,5,-73,-2,-86,-9,-104,-11,-62,-17,-69,-25,-66,-18,-33,-38,-55,-42,-54,-24,-22,-95,-67,-108,-133,-27,-29,-158,-110,-62,-34,-82,-33,-106,-36,-328,-92,-155,-62,-504,-289,-19,-18,-39,-50,-29,-56,-20,-61,-9,-43,-7,-58,0,-40,5,-73,18,-77,39,-98,32,-47,24,-28,166,-122,47,-29,59,-23,80,-21,67,-33,50,-41,46,-52,19,-29,34,-76,17,-54,38,-144,16,-45,19,-40,26,-38,79,-81,43,-55,50,-87,17,-42,35,-93,23,-96,11,-104,10,-194,8,-84,27,-104,34,-102,25,-89,10,-59,4,-88,-20,-352,-6,-166,2,-76,8,-104,8,-49,15,-43,32,-61,32,-40,29,-25,36,-20,44,-9,31,-3,51,3,220,46,85,12,49,4,118,1,81,-14,78,-22,78,-34,59,-40,244,-215,48,-52,29,-38,33,-56,60,-116,31,-75,12,-64,18,-152,21,-83,19,-40,29,-81,20,-100,7,-119,-3,-83,-55,-358,-9,-36,-16,-48,-51,-126,-31,-96,-21,-51,-44,-91,-43,-58,-56,-55,-37,-25,-63,-30,-94,-18,-41,-15,-235,-168,-66,-26,-56,-9,-81,-1,-90,8,-23,6,-59,20,-106,52,-65,17,-354,1,-71,-6,-45,-8,-42,-18,-54,-34,-44,-37,-62,-67,-38,-53,-34,-61,-21,-50,-8,-30,-5,-40,-7,-89,2,-95,4,-45,14,-98,51,-228,17,-118,5,-86,-4,-162,-36,-373,-7,-127,3,-103,132,-971,7,-73,1,-58,-6,-102,-6,-49,-45,-273,-12,-152,4,-402,16,-852,9,-93,15,-72,24,-75,45,-104,42,-128,7,-39,3,-65,-4,-170,5,-66,12,-73,13,-51,29,-76,195,-457,30,-64,30,-50,31,-45,28,-33,31,-26,38,-27,64,-26,54,-9,36,1,108,15,53,14,86,28,102,46,103,64,51,42,85,80,120,143,174,241,57,49,26,18,43,20,60,17,374,48,85,19,36,15,67,42,181,180,128,85,102,76,58,51,43,53,40,62,87,153,357,661,37,48,57,54,74,51,64,31,65,18,55,4,560,34,146,16,251,7,89,-10,57,-13,420,-72,49,-3,168,28,196,49,131,13,168,-18,214,-12,143,21,1059,132,71,19,434,155,157,56,39,10,303,110,620,214,123,39,121,49,65,21,88,16,76,-7,102,-28,687,-162,48,3,309,63,85,11,72,-9,80,-26,87,-51,36,-31,55,-56,99,-86,96,-72,61,-36,96,-27,658,16,58,-8,70,-22,94,-45,29,-23,99,-60,60,-51,50,-51,89,-113,94,-152,52,-78,31,-31,60,-34,28,-21,33,-30,53,-58,121,-158,84,-113,22,-35,43,-81,112,-238,66,-121,44,-93,38,-65,50,-71,62,-63,52,-42,84,-48,48,-20,332,-195,82,-31,96,-18,61,-19,388,-154,160,-53,105,-41,50,-23,57,-34,46,-34,70,-66,48,-58,75,-116,484,-779,40,-76,31,-78,27,-96,29,-130,63,-382,5,-43,0,-80,-8,-92,-14,-86,-35,-173,-12,-85,-2,-60,4,-82,5,-35,12,-52,21,-56,27,-45,48,-50,69,-43,50,-21,62,-2,32,8,37,16,42,31,346,333,58,49,60,36,186,85,72,47,224,168,46,25,58,16,48,4,64,-8,74,-30,43,-32,62,-64,37,-58,92,-149,100,-171,268,-461,22,-30,69,-123,144,-271,95,-195,31,-75,19,-69,17,-101,19,-295,9,-96,99,-422,37,-173,11,-76,3,-73,-1,-30,-8,-66,-9,-52,-20,-73,-49,-107,-44,-87,-65,-114,-127,-259,-29,-60,-25,-80,-12,-72,0,-94,6,-47,36,-173,6,-64,2,-67,-6,-78,-24,-99,-67,-179,-73,-160,-120,-188,-29,-59,-65,-154,-49,-98,-128,-226,-25,-54,-18,-47,-14,-51,-43,-197,-263,-670,-6,-39,-19,-78,-5,-36,-5,-44,-3,-104,9,-73,24,-116,39,-108,54,-109,208,-319,90,-146,42,-100,15,-46,27,-115,10,-77,6,-120,-4,-69,-19,-126,-32,-118,-80,-209,-11,-44,-17,-110,-2,-69,15,-398,6,-195,10,-59,3,-56,32,-738,8,-76,24,-98,39,-109,20,-41,38,-59,25,-31,56,-56,65,-54,46,-24,247,-86,59,-40,63,-50,33,-30,27,-38,24,-42,40,-89,61,-162,48,-87,27,-42,28,-31,50,-40,40,-23,60,-21,35,-6,45,2,69,15,119,53,45,14,60,5,34,-2,64,-14,49,-22,611,-305,126,-64,74,-43,29,-27,46,-58,32,-53,91,-176,37,-64,30,-39,72,-79,473,-460,199,-180,143,-140,112,-128,70,-68,105,-100,62,-52,82,-57,207,-83,480,-186,75,-42,103,-66,181,-143,386,-288,41,-28,37,-19,72,-21,50,2,74,20,39,18,60,47,37,37,34,45,95,162,41,56,32,36,26,21,32,19,30,12,51,9,52,-3,65,-28,45,-35,20,-21,39,-54,21,-40,114,-261,24,-77,67,-332,14,-47,22,-51,21,-36,42,-51,34,-30,56,-28,49,-11,52,2,52,13,32,17,56,40,156,211,140,173,146,195,66,81,22,21,42,27,26,12,59,13,21,-1,30,-4,29,-11,12,-1,28,-14,47,-36,38,-42,37,-59,17,-44,126,-385,65,-144,54,-84,121,-172,201,-279,45,-69,53,-96,18,-46,118,-401,16,-40,29,-56,43,-62,25,-28,773,-777,88,-105,67,-103,35,-67,241,-529,16,-44,88,-196,114,-244,270,-606,29,-93,16,-65,10,-67,7,-62,5,-148,62,-2733,5,-82,16,-125,29,-126,250,-886,23,-113,136,-792,14,-95,4,-130,-23,-411,0,-58,8,-105,15,-78,25,-84,19,-48,52,-97,739,-1130,51,-64,80,-79,318,-246,764,-577,83,-50,54,-25,57,-21,1092,-358,160,-47,68,-11,152,-12,710,-34,34,-4,127,-26,505,-146,111,-23,44,-4,58,2,78,22,38,19,24,19,55,51,48,66,15,27,30,68,11,35,90,383,16,53,56,129,20,39,38,57,47,57,63,58,40,29,207,128,68,58,68,73,44,61,246,375,681,1042,36,48,28,31,33,28,31,20,31,18,49,18,35,6,41,1,50,-8,50,-18,51,-30,281,-210,163,-116,760,-562,37,-24,68,-38,416,-166,62,-35,52,-41,54,-55,232,-277,60,-55,85,-54,339,-185,43,-18,7404,-2128,47,-15,58,-29,60,-43,27,-25,48,-57,47,-71,450,-961,106,-193,121,-257,82,-209,623,-1338,15,-40,134,-508,80,-319,33,-118,20,-54,37,-69,28,-41,36,-40,39,-33,192,-144,41,-42,39,-49,29,-44,325,-548,485,-822,38,-49,61,-55,50,-30,41,-16,71,-11,40,4,243,70,28,10,48,28,53,44,31,34,88,127,53,84,99,141,23,26,77,70,39,45,16,24,24,45,19,49,16,66,18,133,11,46,16,49,19,46,20,40,39,54,44,44,42,29,48,22,324,113,49,15,57,5,62,-9,112,-45,39,-12,174,-6,88,-18,50,-19,43,-23,42,-30,56,-50,539,-496,44,-35,35,-22,57,-28,67,-20,735,-98,51,-13,36,-16,18,-13,54,-51,31,-44,68,-124,31,-41,52,-46,27,-15,32,-10,52,-7,61,5,308,58,52,21,51,32,48,45,34,42,79,110,39,47,36,32,24,16,24,14,33,12,43,9,50,2,179,-36,30,-12,31,-18,53,-48,31,-42,21,-39,60,-134,36,-54,34,-34,31,-23,163,-74,61,-47,47,-53,33,-53,30,-62,19,-53,20,-84,7,-56,19,-528,-3,-80,-31,-175,-9,-96,11,-357,3,-35,12,-65,29,-94,27,-58,48,-73,37,-40,28,-25,33,-22,1301,-785,61,-28,91,-20,389,-15,250,-3,49,7,38,12,42,20,39,28,38,35,29,34,1486,2071,62,69,50,36,47,23,72,15,65,-4,72,-23,88,-42,33,-10,36,-4,38,5,40,13,117,65,44,15,75,-2,51,-17,28,-16,44,-37,41,-54,23,-43,83,-181,52,-75,39,-40,41,-30,54,-28,52,-14,63,-3,40,6,51,17,57,33,204,161,62,26,44,6,42,-5,25,-7,50,-24,43,-36,87,-97,36,-26,41,-21,39,-9,38,-2,112,25,39,22,31,25,32,40,27,42,19,46,19,57,29,199,9,40,19,62,21,51,197,364,63,109,28,41,23,27,22,19,21,16,46,26,74,11,45,-6,102,-35,20,-4,41,1,50,12,25,13,45,31,36,37,36,53,31,72,113,374,33,90,17,32,38,54,45,41,25,18,52,22,32,8,90,12,46,15,42,23,39,33,15,18,26,36,26,47,20,54,14,58,36,213,23,71,27,53,34,46,19,20,68,47,236,100,60,17,60,6,91,-6,48,-15,80,-37,119,-68,27,-11,59,-13,72,3,53,15,143,80,67,22,54,3,29,-2,48,-11,31,-12,33,-19,61,-50,38,-44,42,-68,63,-133,239,-538];
+
+const TRACK_PTS = (() => {
+  const pts = [];
+  let lat = 0, lng = 0;
+  for (let i = 0; i < SOYA_TRACK_DELTA.length; i += 2) {
+    lat += SOYA_TRACK_DELTA[i];
+    lng += SOYA_TRACK_DELTA[i + 1];
+    pts.push([lat / 100000, lng / 100000]);
+  }
+  return pts;
+})();
+
+const TRACK_CUM_M = (() => {
+  const cum = [0];
+  const R = 6371000;
+  const D = Math.PI / 180;
+  for (let i = 0; i < TRACK_PTS.length - 1; i++) {
+    const [la1, ln1] = TRACK_PTS[i], [la2, ln2] = TRACK_PTS[i + 1];
+    const dp = (la2 - la1) * D, dl = (ln2 - ln1) * D;
+    const a = Math.sin(dp / 2) ** 2 + Math.cos(la1 * D) * Math.cos(la2 * D) * Math.sin(dl / 2) ** 2;
+    cum.push(cum[i] + 2 * R * Math.asin(Math.sqrt(Math.min(1, a))));
+  }
+  return cum;
+})();
+
+function getTrackSlice(fromId, toId) {
+  const i1 = SOYA_STN_IDX[fromId];
+  const i2 = SOYA_STN_IDX[toId];
+  if (i1 === undefined || i2 === undefined) {
+    const sa = STATIONS[fromId], sb = STATIONS[toId];
+    return sa && sb ? [[sa.lat, sa.lng], [sb.lat, sb.lng]] : [];
+  }
+  if (i1 === i2) return [TRACK_PTS[i1]];
+  if (i1 < i2) return TRACK_PTS.slice(i1, i2 + 1);
+  return TRACK_PTS.slice(i2, i1 + 1).reverse();
+}
+
+function interpolateOnTrack(fromId, toId, ratio) {
+  const r = Math.max(0, Math.min(1, ratio));
+  const i1 = SOYA_STN_IDX[fromId];
+  const i2 = SOYA_STN_IDX[toId];
+  if (i1 === undefined || i2 === undefined || i1 === i2) {
+    const sa = STATIONS[fromId], sb = STATIONS[toId];
+    return [sa.lat + (sb.lat - sa.lat) * r, sa.lng + (sb.lng - sa.lng) * r];
+  }
+  const d1 = TRACK_CUM_M[i1], d2 = TRACK_CUM_M[i2];
+  const targetD = d1 + (d2 - d1) * r;
+  const loIdx = Math.min(i1, i2), hiIdx = Math.max(i1, i2);
+  // Binary search in TRACK_CUM_M[loIdx..hiIdx] (monotonically increasing)
+  let lo = loIdx, hi = hiIdx;
+  while (lo + 1 < hi) {
+    const mid = (lo + hi) >> 1;
+    if (TRACK_CUM_M[mid] <= targetD) lo = mid; else hi = mid;
+  }
+  const segLen = TRACK_CUM_M[lo + 1] - TRACK_CUM_M[lo];
+  const frac = segLen > 0.01 ? Math.max(0, Math.min(1, (targetD - TRACK_CUM_M[lo]) / segLen)) : 0;
+  const pA = TRACK_PTS[lo], pB = TRACK_PTS[lo + 1];
+  return [pA[0] + (pB[0] - pA[0]) * frac, pA[1] + (pB[1] - pA[1]) * frac];
+}
+
+function splitTrackPolylineByCount(pts, parts) {
+  if (pts.length < 2 || parts <= 1) return [pts];
+  const D = Math.PI / 180;
+  const cum = [0];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const dy = (pts[i+1][0] - pts[i][0]) * 111320;
+    const dx = (pts[i+1][1] - pts[i][1]) * 111320 * Math.cos(pts[i][0] * D);
+    cum.push(cum[i] + Math.hypot(dx, dy));
+  }
+  const total = cum[cum.length - 1];
+  if (total < 1) return [pts];
+  const out = [];
+  let cursor = 0;
+  let prevPt = pts[0];
+  for (let p = 1; p <= parts; p++) {
+    const target = (total * p) / parts;
+    const sub = [prevPt];
+    while (cursor < pts.length - 1 && cum[cursor + 1] < target) {
+      cursor++;
+      sub.push(pts[cursor]);
+    }
+    if (p === parts) {
+      sub.push(pts[pts.length - 1]);
+      prevPt = pts[pts.length - 1];
+    } else if (cursor < pts.length - 1) {
+      const seg = cum[cursor + 1] - cum[cursor];
+      const f = seg > 0.01 ? (target - cum[cursor]) / seg : 0;
+      const cut = [
+        pts[cursor][0] + (pts[cursor + 1][0] - pts[cursor][0]) * f,
+        pts[cursor][1] + (pts[cursor + 1][1] - pts[cursor][1]) * f
+      ];
+      sub.push(cut);
+      prevPt = cut;
+    }
+    out.push(sub);
+  }
+  return out;
+}
 
 /* =====================================================================
  *  2026-27 CONFIRMED 3-DAY DIAGRAM (確定スジ)
@@ -1954,22 +2240,25 @@ function solarPosition(dateStr, lat, lng, localMinutes) {
   const latR = lat * DEG;
   const cosZ = Math.min(1, Math.max(-1, Math.sin(latR) * Math.sin(decl) + Math.cos(latR) * Math.cos(decl) * Math.cos(ha)));
   const zenith = Math.acos(cosZ);
-  let elev = 90 - zenith * RAD;
-  // Atmospheric refraction approximation near horizon
-  if (elev > -1 && elev < 15) {
-    elev += (1.02 / Math.tan((elev + 10.3 / (elev + 5.11)) * DEG)) / 60;
+  const elevGeom = 90 - zenith * RAD;
+  // Continuous Saemundsson refraction approximation (smooth taper below -0.833° to avoid cliff)
+  let refr = 0;
+  if (elevGeom > -2.0 && elevGeom < 85) {
+    const rawRefr = (1.02 / Math.tan((Math.max(-1.0, elevGeom) + 10.3 / (Math.max(-1.0, elevGeom) + 5.11)) * DEG)) / 60;
+    const taper = elevGeom < -0.5 ? Math.max(0, (elevGeom + 2.0) / 1.5) : 1;
+    refr = Math.max(0, rawRefr) * taper;
   }
+  const elev = elevGeom + refr;
   let az = Math.acos(Math.min(1, Math.max(-1, (Math.sin(latR) * cosZ - Math.sin(decl)) / (Math.cos(latR) * Math.sin(zenith) || 1e-9)))) * RAD;
   az = ha > 0 ? (az + 180) % 360 : (540 - az) % 360;
-  return { elev, az };
+  return { elev, elevGeom, az };
 }
 
 function calcSunTimes(dateStr, lat, lng) {
-  // NOAA standard crossings: sunrise/sunset at -0.833°, civil twilight at -6°.
-  // Search the full half-day so high-latitude summer dates are never clipped by
-  // hard-coded bounds. Return null when no crossing exists (polar day/night).
+  // NOAA standard crossings evaluated on TRUE geometric elevation (no double refraction!):
+  // sunrise/sunset at -0.833° (-0.566° refraction + -0.267° solar semi-diameter), civil twilight at -6.0°.
   const findCross = (startM, endM, thresh, rising) => {
-    const f = m => solarPosition(dateStr, lat, lng, m).elev - thresh;
+    const f = m => solarPosition(dateStr, lat, lng, m).elevGeom - thresh;
     let lo = startM, hi = endM, flo = f(lo), fhi = f(hi);
     const startSign = rising ? -1 : 1;
     if (!Number.isFinite(flo) || !Number.isFinite(fhi)) return null;
@@ -1987,7 +2276,6 @@ function calcSunTimes(dateStr, lat, lng) {
     civilEnd: findCross(720, 1440, -6.0, false)
   };
 }
-function fmtSun(m) { return (m === null || !Number.isFinite(m)) ? t("noSun") : fmtMin(m); }
 
 function classifyLight(dateStr, lat, lng, minOfDay, isDeadhead) {
   if (isDeadhead) return { type: "deadhead", color: "#64748b", elev: solarPosition(dateStr, lat, lng, minOfDay).elev, az: solarPosition(dateStr, lat, lng, minOfDay).az };
@@ -2188,13 +2476,17 @@ function safeUrl(raw) {
     return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
   } catch { return null; }
 }
-function safeMailto(raw) {
-  if (typeof raw !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw.trim())) return "#";
-  return "mailto:" + encodeURIComponent(raw.trim());
-}
 function safeImageUrl(raw) {
-  return typeof raw === "string" && raw.length <= 1500000 &&
-    /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(raw) ? raw : null;
+  if (typeof raw !== "string") return null;
+  const val = raw.trim();
+  if (!val) return null;
+  const cloudPrefix = `${SUPABASE_CONFIG.url}/storage/v1/object/public/${SUPABASE_CONFIG.bucket}/`;
+  if (val.startsWith(cloudPrefix) && val.length <= 2048) {
+    try { const u = new URL(val); if (u.origin === new URL(SUPABASE_CONFIG.url).origin) return u.href; } catch {}
+    return null;
+  }
+  return val.length <= 1500000 &&
+    /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(val) ? val : null;
 }
 function safeDateTimeStr(raw) {
   const value = clampStr(raw, 40).trim();
@@ -2273,12 +2565,10 @@ async function verifyItemPass(password, target) {
   return (await sha256Hex(password)) === target.passHash; // legacy records only
 }
 function adminKeyConfigured() {
-  const hash = getActiveAdminHash();
-  return typeof hash === "string" && /^[a-f0-9]{64}$/i.test(hash);
+  return !!(SUPABASE_CONFIG && SUPABASE_CONFIG.url && SUPABASE_CONFIG.key);
 }
-async function verifyAdminKey(key) {
-  if (!adminKeyConfigured()) return false;
-  return (await hashAdminKey(key)).toLowerCase() === getActiveAdminHash().toLowerCase();
+async function verifyAdminKey() {
+  return false; // v3.0 uses Supabase Auth JWT instead of local master key
 }
 function persistState() {
   const oldMemos = safeStorageGet(STORAGE_KEYS.memos);
@@ -2293,13 +2583,26 @@ function persistState() {
   return false;
 }
 
+function getNowJst() {
+  const now = new Date();
+  const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+  return new Date(utcMs + 9 * 3600000);
+}
+function getTodayJstStr(jstDate) {
+  const d = jstDate || getNowJst();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+const initJstNow = getNowJst();
+const initTodayStr = getTodayJstStr(initJstNow);
+const initNowMin = initJstNow.getHours() * 60 + initJstNow.getMinutes();
+
 const savedLang = safeStorageGet(STORAGE_KEYS.lang);
-const savedDate = safeStorageGet(STORAGE_KEYS.date);
 const state = {
   lang: savedLang && Object.prototype.hasOwnProperty.call(I18N, savedLang) ? savedLang : "ko",
-  date: isValidDateStr(savedDate) ? savedDate : "2027-02-05",
-  calYear: 2027,
-  calMonth: 2,
+  date: initTodayStr,
+  calYear: initJstNow.getFullYear(),
+  calMonth: initJstNow.getMonth() + 1,
   mainTab: "day1",
   nightSub: "nightNorth",
   selectedStationId: null,
@@ -2312,7 +2615,7 @@ const state = {
   adminLoggedIn: false,
   playing: false,
   speed: 10,
-  simMin: 850,
+  simMin: initNowMin,
   simTimer: null,
   memos: loadJsonList(STORAGE_KEYS.memos, sanitizeMemo),
   pins: loadJsonList(STORAGE_KEYS.pins, sanitizePin)
@@ -2326,7 +2629,7 @@ function activeRoute() { return ROUTES[activeRouteKey()]; }
  *  LEAFLET MAP & EXACT 1:50,000 / 1:30,000 SCALE ENGINE
  * ===================================================================== */
 const map = L.map("map", {
-  center: [43.9284, 142.4638],
+  center: [43.76268, 142.35842],
   zoom: 12.1,
   zoomSnap: 0.05,
   zoomDelta: 0.5,
@@ -2338,7 +2641,8 @@ const baseLayers = {
   "国土地理院 標準地図 (GSI Std)": defaultGsiLayer,
   "国土地理院 淡色地図 (GSI Pale)": L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", { maxNativeZoom: 18, maxZoom: 19, attribution: "国土地理院 (GSI)" }),
   "国土地理院 航空写真 (GSI Photo)": L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg", { maxNativeZoom: 18, maxZoom: 19, attribution: "国土地理院 (GSI)" }),
-  "OpenStreetMap": L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxNativeZoom: 19, maxZoom: 19, attribution: "© OpenStreetMap" })
+  "国土地理院 色別標高図 (GSI Relief)": L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/relief/{z}/{x}/{y}.png", { maxNativeZoom: 15, maxZoom: 19, attribution: "国土地理院 (GSI)" }),
+  "CARTO Voyager (Street)": L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxNativeZoom: 19, maxZoom: 19, attribution: "© OpenStreetMap contributors © CARTO" })
 };
 L.control.layers(baseLayers, null, { position: "topleft" }).addTo(map);
 L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
@@ -2351,7 +2655,7 @@ const trainIcon = L.divIcon({
   html: `<div style="background:#dc2626;color:#fff;font-weight:900;font-size:10px;padding:3px 6px;border-radius:6px;border:2px solid #fef08a;box-shadow:0 0 12px rgba(220,38,38,0.85);white-space:nowrap;transform:translate(-50%,-50%);">🚂 DE15</div>`,
   iconSize: [0, 0]
 });
-const trainMarker = L.marker([43.7627, 142.3586], { icon: trainIcon, zIndexOffset: 2000 }).addTo(map);
+const trainMarker = L.marker([43.76268, 142.35842], { icon: trainIcon, zIndexOffset: 2000 }).addTo(map);
 
 function zoomForScale(scale, lat) {
   const rad = lat * DEG;
@@ -2430,12 +2734,27 @@ function renderRouteAndTimeline() {
   for (let i = 0; i < route.length - 1; i++) {
     const a = route[i], b = route[i + 1];
     const sa = STATIONS[a.id], sb = STATIONS[b.id];
-    const midMin = (toMin(a.dep || a.arr) + toMin(b.arr || b.dep)) / 2;
+    const m1 = toMin(a.dep || a.arr), m2 = toMin(b.arr || b.dep);
     const isDH = !!(a.deadhead && b.deadhead);
-    const light = classifyLight(state.date, (sa.lat + sb.lat) / 2, (sa.lng + sb.lng) / 2, midMin, isDH);
-    L.polyline([[sa.lat, sa.lng], [sb.lat, sb.lng]], {
-      color: light.color, weight: isDH ? 3.5 : 5, opacity: 0.92, dashArray: isDH ? "8 6" : null
-    }).addTo(routeLayerGroup);
+    const trackPts = getTrackSlice(a.id, b.id);
+    const lStart = classifyLight(state.date, sa.lat, sa.lng, m1, isDH);
+    const lEnd = classifyLight(state.date, sb.lat, sb.lng, m2, isDH);
+    if (!isDH && lStart.type !== lEnd.type && trackPts.length >= 2) {
+      // Split curved segment into 4 sub-polylines so twilight transitions appear smoothly on the actual curve
+      const chunks = splitTrackPolylineByCount(trackPts, 4);
+      chunks.forEach((subPts, ci) => {
+        const frac = (ci + 0.5) / chunks.length;
+        const midPt = subPts[Math.floor(subPts.length / 2)];
+        const lSub = classifyLight(state.date, midPt[0], midPt[1], m1 + (m2 - m1) * frac, false);
+        L.polyline(subPts, { color: lSub.color, weight: 5, opacity: 0.92 }).addTo(routeLayerGroup);
+      });
+    } else {
+      const midPt = interpolateOnTrack(a.id, b.id, 0.5);
+      const light = classifyLight(state.date, midPt[0], midPt[1], (m1 + m2) / 2, isDH);
+      L.polyline(trackPts, {
+        color: light.color, weight: isDH ? 3.5 : 5, opacity: 0.92, dashArray: isDH ? "8 6" : null
+      }).addTo(routeLayerGroup);
+    }
   }
 
   const tlEl = document.getElementById("timelineList");
@@ -2454,6 +2773,7 @@ function renderRouteAndTimeline() {
 
     const item = document.createElement("div");
     item.className = "tl-item" + (state.selectedStationId === stop.id ? " active" : "");
+    item.dataset.stationId = stop.id;
     item.innerHTML = `
       <div class="tl-line"></div>
       <div class="tl-dot" style="background:${light.color}"></div>
@@ -2509,14 +2829,14 @@ function renderRouteAndTimeline() {
             <a href="${escapeAttr(gView)}" target="_blank" rel="noopener noreferrer" style="background:#1e293b;border:1px solid #38bdf8;color:#e0f2fe;padding:4px 8px;border-radius:5px;font-size:11px;font-weight:700;">📍 Maps</a>
             <a href="${escapeAttr(gNav)}" target="_blank" rel="noopener noreferrer" style="background:#065f46;border:1px solid #10b981;color:#ecfdf5;padding:4px 8px;border-radius:5px;font-size:11px;font-weight:700;">🧭 Nav</a>
             <button type="button" data-action="station-panel" data-station="${escapeAttr(best.id)}" data-minute="${bestM}" style="background:#2563eb;color:#fff;padding:4px 8px;border-radius:5px;font-size:11px;font-weight:700;">📷 ${sampleCount}</button>
-            <button type="button" data-action="station-sun" data-station="${escapeAttr(best.id)}" data-minute="${bestM}" style="background:#b45309;color:#fef3c7;padding:4px 8px;border-radius:5px;font-size:11px;font-weight:700;">☀️ 광선</button>
+            <button type="button" data-action="station-sun" data-station="${escapeAttr(best.id)}" data-minute="${bestM}" style="background:#b45309;color:#fef3c7;padding:4px 8px;border-radius:5px;font-size:11px;font-weight:700;">☀️ ${escapeHtml(t("sunPopupBtn"))}</button>
           </div>
         </div>`;
       circle.bindPopup(popupHtml);
       circle.on("click", () => selectStation(stop.id, best, false));
 
       const labelHtml = `
-        <div class="stn-letterbox ${state.selectedStationId === stop.id ? "highlight" : ""}">
+        <div class="stn-letterbox ${state.selectedStationId === stop.id ? "highlight" : ""}" data-station-id="${escapeAttr(stop.id)}">
           <a class="stn-lb-name" href="${escapeAttr(gView)}" target="_blank" rel="noopener noreferrer" title="Open in Google Maps">📍${escapeHtml(station.jp)}</a>
           <span class="stn-lb-time">${escapeHtml(bestTimeStr)}</span>
           ${bestDwell > 0 ? `<span class="stn-lb-dwell">${bestDwell}${escapeHtml(t("dwellShort"))}</span>` : ""}
@@ -2569,6 +2889,15 @@ window.__openStationPanel = function(stnId, passMin) {
   document.getElementById("rightPanel").classList.remove("hidden");
 };
 
+function updateStationSelectionUi() {
+  document.querySelectorAll("#timelineList .tl-item").forEach(el => {
+    el.classList.toggle("active", el.dataset.stationId === state.selectedStationId);
+  });
+  document.querySelectorAll(".stn-letterbox").forEach(el => {
+    el.classList.toggle("highlight", el.dataset.stationId === state.selectedStationId);
+  });
+}
+
 function selectStation(stnId, stopObj, moveMap) {
   state.selectedStationId = stnId;
   if (stnId && Object.prototype.hasOwnProperty.call(STATIONS, stnId)) state.memoFormStation = stnId;
@@ -2578,8 +2907,10 @@ function selectStation(stnId, stopObj, moveMap) {
     document.getElementById("sidebar").classList.remove("mobile-open");
   }
   document.getElementById("rightPanel").classList.remove("hidden");
-  renderRouteAndTimeline();
+  // Update highlights in-place so open Leaflet station popups are NOT destroyed!
+  updateStationSelectionUi();
   renderRightPanel();
+  if (typeof updateLiveDTimer === "function") updateLiveDTimer();
 }
 
 /* =====================================================================
@@ -2610,7 +2941,7 @@ function updateTrainPosition() {
       const nxtArr = toMin(nxt.arr || nxt.dep);
       if (m > depM && m < nxtArr) {
         const ratio = (m - depM) / Math.max(1, nxtArr - depM);
-        pos = [sCur.lat + (sNxt.lat - sCur.lat) * ratio, sCur.lng + (sNxt.lng - sCur.lng) * ratio];
+        pos = interpolateOnTrack(cur.id, nxt.id, ratio);
         trainNo = cur.train;
         statusTxt = `${sCur.jp} → ${sNxt.jp}`;
         break;
@@ -2685,15 +3016,25 @@ function renderRightPanel() {
 
   if (stnId) {
     const clrBtn = document.createElement("button");
+    clrBtn.type = "button";
     clrBtn.className = "mini-btn";
     clrBtn.style.marginBottom = "9px";
     clrBtn.textContent = `← ${t("showAllSamples")} (${SAMPLES.length})`;
-    clrBtn.onclick = () => { state.selectedStationId = null; state.memoFormStation = "general"; renderRouteAndTimeline(); renderRightPanel(); };
+    clrBtn.addEventListener("click", () => {
+      state.selectedStationId = null;
+      state.memoFormStation = "general";
+      updateStationSelectionUi();
+      renderRightPanel();
+      if (typeof updateLiveDTimer === "function") updateLiveDTimer();
+    });
     sampleBox.appendChild(clrBtn);
   }
 
   if (list.length === 0) {
-    sampleBox.innerHTML += `<p style="color:#94a3b8;font-size:12px;padding:12px 4px;">${t("noSamples")}</p>`;
+    const emptyP = document.createElement("p");
+    emptyP.style.cssText = "color:#94a3b8;font-size:12px;padding:12px 4px;";
+    emptyP.textContent = t("noSamples");
+    sampleBox.appendChild(emptyP);
   } else {
     list.forEach(item => {
       const card = document.createElement("a");
@@ -2749,6 +3090,7 @@ function renderMemos() {
   admText.textContent = state.adminLoggedIn ? t("adminOn") : t("adminOff");
   admText.className = "admin-status" + (state.adminLoggedIn ? " on" : "");
   admBtn.textContent = state.adminLoggedIn ? t("adminLogout") : t("adminLogin");
+  if (typeof syncAdminUi === "function") syncAdminUi();
   populateMemoStationSelect();
 
   const listEl = document.getElementById("memoList");
@@ -2784,6 +3126,7 @@ function renderMemos() {
   });
 
   if (typeof renderStorageGauge === "function") renderStorageGauge();
+  if (typeof sbState !== "undefined" && sbState.online) setCloudStatus("ok");
   listEl.querySelectorAll("[data-del-memo]").forEach(btn => {
     btn.addEventListener("click", () => deleteProtectedItem("memo", btn.dataset.delMemo));
   });
@@ -2800,10 +3143,7 @@ function sanitizeHttpUrl(raw) {
   } catch (e) {}
   return null;
 }
-function sanitizeImageDataUrl(raw) {
-  if (!raw || typeof raw !== "string") return null;
-  return /^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(raw) ? raw : null;
-}
+
 
 async function deleteProtectedItem(kind, id) {
   const arr = kind === "memo" ? state.memos : state.pins;
@@ -2811,11 +3151,35 @@ async function deleteProtectedItem(kind, id) {
   if (idx === -1) return;
   const target = arr[idx];
 
+  // If record lives in Supabase Cloud (UUID), enforce deletion on the server!
+  if (isUuid(id) && typeof sbDeleteRecord === "function") {
+    try {
+      if (state.adminLoggedIn) {
+        if (!confirm(v3("confirmAdminDel").replace("{t}", target.title || id))) return;
+        const ok = await sbAdminDelete(kind, target);
+        if (!ok) { alert(v3("errServerDel")); return; }
+      } else {
+        const pw = prompt(t("delPrompt"));
+        if (pw === null) return;
+        const ok = await sbDeleteWithPass(kind, id, pw);
+        if (!ok) { alert(t("delWrong")); return; }
+      }
+      arr.splice(idx, 1);
+      persistState();
+      if (kind === "memo") renderMemos(); else renderCustomPins();
+      if (typeof renderAdminCenter === "function") renderAdminCenter();
+      return;
+    } catch (err) {
+      alert(v3("errCloudNet") + (err && err.message ? ` (${err.message})` : ""));
+      return;
+    }
+  }
+
+  // Fallback for legacy local-only items not yet migrated
   if (!state.adminLoggedIn) {
     const pw = prompt(t("delPrompt"));
     if (pw === null) return;
-    const [itemOk, adminOk] = await Promise.all([verifyItemPass(pw, target), verifyAdminKey(pw)]);
-    if (!itemOk && !adminOk) {
+    if (!(await verifyItemPass(pw, target))) {
       alert(t("delWrong"));
       return;
     }
@@ -2827,6 +3191,41 @@ async function deleteProtectedItem(kind, id) {
     return;
   }
   if (kind === "memo") renderMemos(); else renderCustomPins();
+  if (typeof renderAdminCenter === "function") renderAdminCenter();
+}
+
+function compressImageToBlob(file) {
+  return new Promise((resolve, reject) => {
+    if (!file) return resolve(null);
+    const allowedTypes = ["image/png", "image/jpeg", "image/webp", "image/gif"];
+    const allowedExtension = /\.(png|jpe?g|webp|gif)$/i.test(file.name || "");
+    if (file.size > 10 * 1024 * 1024 || (file.type && !allowedTypes.includes(file.type)) || (!file.type && !allowedExtension)) {
+      return reject(new Error("errImageType"));
+    }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("errImageLoad"));
+    reader.onload = e => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("errImageLoad"));
+      img.onload = () => {
+        try {
+          if (!img.width || !img.height) throw new Error("errImageLoad");
+          const maxW = 1280;
+          const scale = Math.min(1, maxW / img.width);
+          const c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(img.width * scale));
+          c.height = Math.max(1, Math.round(img.height * scale));
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob(blob => {
+            if (!blob) return reject(new Error("errImageLoad"));
+            resolve(blob);
+          }, "image/jpeg", 0.80);
+        } catch { reject(new Error("errImageLoad")); }
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
 }
 
 function compressImageFile(file) {
@@ -2887,13 +3286,11 @@ function renderCustomPins() {
     marker.bindPopup(html);
   });
   if (typeof renderStorageGauge === "function") renderStorageGauge();
+  if (typeof sbState !== "undefined" && sbState.online) setCloudStatus("ok");
 }
 window.__delPin = id => deleteProtectedItem("pin", id);
 
 // Event delegation replaces inline handlers and works for Leaflet popups too.
-document.addEventListener("click", e => {
-  if (e.target.closest("[data-stop-prop]")) e.stopPropagation();
-}, true);
 document.addEventListener("click", e => {
   const button = e.target.closest("[data-action]");
   if (!button) return;
@@ -2907,6 +3304,14 @@ document.addEventListener("click", e => {
     if (!pin) return;
     if (action === "pin-sun") window.__setSunSpot(pin.lat, pin.lng, pin.title);
     else deleteProtectedItem("pin", pin.id);
+  } else if (action === "clear-my-loc") {
+    if (typeof clearMyLocation === "function") clearMyLocation();
+  } else if (action === "gps-sun") {
+    const lat = Number(button.dataset.lat), lng = Number(button.dataset.lng);
+    if (Number.isFinite(lat) && Number.isFinite(lng)) {
+      window.__setSunSpot(lat, lng, v6("myLocTitle"));
+      map.closePopup();
+    }
   }
 });
 
@@ -3109,24 +3514,24 @@ document.getElementById("ptabMemos").addEventListener("click", () => {
   document.getElementById("panelMemos").style.display = "block";
 });
 
-// Admin Login (S1: Salted SHA-256 Hash Check)
-document.getElementById("btnAdminAuth").addEventListener("click", async () => {
-  if (state.adminLoggedIn) {
-    state.adminLoggedIn = false;
-    renderMemos();
-    return;
-  }
-  const key = prompt(t("adminPrompt"));
-  if (key === null) return;
-  if (await verifyAdminKey(key)) {
-    state.adminLoggedIn = true;
-    renderMemos();
-  } else {
-    alert(t("adminWrong"));
-  }
+// Track manual station selection in memo form
+document.getElementById("memoStationSel").addEventListener("change", e => {
+  state.memoFormStation = e.target.value;
 });
 
-// Save Memo (salted SHA-256)
+// Admin Auth (v3.0: Real Supabase Auth Modal)
+document.getElementById("btnAdminAuth").addEventListener("click", async () => {
+  if (state.adminLoggedIn) {
+    await sbAdminLogout();
+    return;
+  }
+  document.getElementById("admLoginMsg").textContent = "";
+  document.getElementById("adminLoginForm").reset();
+  document.getElementById("adminLoginModal").classList.add("open");
+  setTimeout(() => document.getElementById("admEmail").focus(), 60);
+});
+
+// Save Memo -> Supabase Cloud DB + Storage (with salted SHA-256 delete lock)
 document.getElementById("memoForm").addEventListener("submit", async e => {
   e.preventDefault();
   const author = document.getElementById("memoAuthor").value.trim();
@@ -3144,53 +3549,92 @@ document.getElementById("memoForm").addEventListener("submit", async e => {
   if (!author || !pass || !title || !text) return;
   if (stationId !== "general" && !Object.prototype.hasOwnProperty.call(STATIONS, stationId)) return;
 
-  let imgData = null;
-  try { imgData = await compressImageFile(file); }
-  catch (err) { alert(t(err.message) || err.message); return; }
-  const passRecord = await makePassRecord(pass);
-  const now = new Date();
-  const createdAt = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
-  const memo = sanitizeMemo({
-    id: newId("m"), stationId, author, ...passRecord,
-    title, text, url: safeUrlValue || "", img: imgData || "", createdAt
-  });
-  if (!memo) { alert(t("errInvalidJson")); return; }
-  state.memos.push(memo);
-  if (!persistState()) { state.memos.pop(); return; }
-  e.target.reset();
-  state.memoFormStation = stationId;
-  renderMemos();
+  const submitBtn = document.getElementById("btnSaveMemo");
+  const prevBtnTxt = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = v3("savingCloud");
+
+  try {
+    let imgUrl = "";
+    if (file) {
+      const blob = await compressImageToBlob(file);
+      imgUrl = await sbUploadPhoto(blob);
+    }
+    const passRecord = await makePassRecord(pass);
+    const saved = await sbInsertMemo({
+      station_id: stationId,
+      author: clampStr(author, 60),
+      title: clampStr(title, 120),
+      text: clampStr(text, 4000),
+      url: safeUrlValue || "",
+      img_url: imgUrl,
+      pass_salt: passRecord.passSalt,
+      pass_hash: passRecord.passHash
+    });
+    state.memos.push(saved);
+    persistState();
+    e.target.reset();
+    state.memoFormStation = stationId;
+    renderMemos();
+    if (typeof renderAdminCenter === "function") renderAdminCenter();
+  } catch (err) {
+    alert(t(err.message) || (v3("errCloudSave") + (err && err.message ? ` (${err.message})` : "")));
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = prevBtnTxt;
+  }
 });
 
-// Save Custom Map Pin (salted SHA-256)
+// Save Custom Map Pin -> Supabase Cloud DB (with salted SHA-256 delete lock)
 document.getElementById("pinForm").addEventListener("submit", async e => {
   e.preventDefault();
   if (!state.pendingPinLatLng) return;
+  const lat = Number(state.pendingPinLatLng.lat);
+  const lng = Number(state.pendingPinLatLng.lng);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < 40 || lat > 46 || lng < 139 || lng > 146) {
+    alert(t("errPinRange"));
+    return;
+  }
   const author = document.getElementById("pinAuthor").value.trim();
   const pass = document.getElementById("pinPass").value;
   const title = document.getElementById("pinTitle").value.trim();
   const note = document.getElementById("pinNote").value.trim();
   if (!author || !pass || !title) return;
-  const passRecord = await makePassRecord(pass);
-  const now = new Date();
-  const createdAt = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
-  const pin = sanitizePin({
-    id: newId("p"), lat: state.pendingPinLatLng.lat, lng: state.pendingPinLatLng.lng,
-    author, ...passRecord, title, note, createdAt
-  });
-  if (!pin) return;
-  state.pins.push(pin);
-  if (!persistState()) { state.pins.pop(); return; }
-  document.getElementById("pinModal").classList.remove("open");
-  e.target.reset();
-  state.pendingPinLatLng = null;
-  renderCustomPins();
+
+  const submitBtn = document.getElementById("btnSavePin");
+  const prevBtnTxt = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = v3("savingCloud");
+
+  try {
+    const passRecord = await makePassRecord(pass);
+    const saved = await sbInsertPin({
+      lat, lng,
+      author: clampStr(author, 60),
+      title: clampStr(title, 120),
+      note: clampStr(note, 2000),
+      pass_salt: passRecord.passSalt,
+      pass_hash: passRecord.passHash
+    });
+    state.pins.push(saved);
+    persistState();
+    document.getElementById("pinModal").classList.remove("open");
+    e.target.reset();
+    state.pendingPinLatLng = null;
+    renderCustomPins();
+    if (typeof renderAdminCenter === "function") renderAdminCenter();
+  } catch (err) {
+    alert(v3("errCloudSave") + (err && err.message ? ` (${err.message})` : ""));
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = prevBtnTxt;
+  }
 });
 
 // C5: Unified JSON Export / Import (Memos + Pins + Settings + Optional Hashes)
 document.getElementById("btnExportJson").addEventListener("click", () => {
   const payload = {
-    version: "2.04",
+    version: "3.0",
     exportedAt: new Date().toISOString(),
     settings: {
       lang: state.lang,
@@ -3203,10 +3647,12 @@ document.getElementById("btnExportJson").addEventListener("click", () => {
   // Access and admin credentials are deliberately excluded from portable backups.
   // This prevents a crafted backup from taking over a different browser profile.
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const blobUrl = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
+  a.href = blobUrl;
   a.download = `soya_russell_full_backup_${state.date}.json`;
   a.click();
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
 });
 document.getElementById("inpImportJson").addEventListener("change", e => {
   const file = e.target.files[0];
@@ -3260,6 +3706,8 @@ document.getElementById("inpImportJson").addEventListener("change", e => {
       applyGateI18n();
       applyStep3I18n();
       if (typeof applyStep4I18n === "function") applyStep4I18n();
+      if (typeof applyV206I18n === "function") applyV206I18n();
+      if (typeof applyV3I18n === "function") applyV3I18n();
       renderRouteAndTimeline();
       renderRightPanel();
       renderCustomPins();
@@ -3314,11 +3762,21 @@ document.getElementById("btnCalNext").addEventListener("click", () => {
 document.getElementById("btnOpenInfo").addEventListener("click", () => document.getElementById("infoModal").classList.add("open"));
 document.getElementById("btnPanelInfo").addEventListener("click", () => document.getElementById("infoModal").classList.add("open"));
 
+function closeModalById(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove("open");
+  if (id === "pinModal") state.pendingPinLatLng = null;
+}
 document.querySelectorAll("[data-close]").forEach(btn => {
-  btn.addEventListener("click", () => document.getElementById(btn.dataset.close).classList.remove("open"));
+  btn.addEventListener("click", () => closeModalById(btn.dataset.close));
 });
 document.querySelectorAll(".modal-backdrop").forEach(bd => {
-  bd.addEventListener("click", e => { if (e.target === bd) bd.classList.remove("open"); });
+  bd.addEventListener("click", e => { if (e.target === bd) closeModalById(bd.id); });
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  const opens = Array.from(document.querySelectorAll(".modal-backdrop.open"));
+  if (opens.length) closeModalById(opens[opens.length - 1].id);
 });
 
 /* =====================================================================
@@ -3330,7 +3788,7 @@ const GATE_I18N = {
     gateSub: "이 페이지는 검색엔진 색인이 차단되어 있으며, 인증 전에는 지도와 데이터가 로드되지 않습니다.",
     gateBtn: "🔓 입장하기",
     gateErr: "비밀번호가 올바르지 않습니다.",
-    gateFoot: "※ 로그인 후 상단 🔐 버튼에서 접속 비밀번호와 관리자 마스터키를 관리할 수 있습니다.",
+    gateFoot: "※ 관리자 센터(🛡)는 Supabase 서버 관리자 로그인 후에만 표시됩니다.",
     remLabel: "세션 유지",
     remTab: "현재 탭만 유지",
     rem24h: "24시간 기억",
@@ -3347,7 +3805,7 @@ const GATE_I18N = {
     pwSaveLocal: "💾 해시 변경 저장",
     pwResetDefault: "↺ 기본값 복원",
     pwDeployTitle: "2. 전체 배포본 영구 변경 (GitHub Pages용 해시 생성)",
-    pwDeployDesc: "대상을 고르고 해시를 생성해 코드 상단 ACCESS_CONFIG 또는 ADMIN_CONFIG에 붙여넣고 커밋하세요.",
+    pwDeployDesc: "새 입장 비밀번호 해시를 생성해 코드 상단 ACCESS_CONFIG.defaultPassHash를 교체하고 커밋하세요.",
     pwGenBtn: "⚙ 해시 생성",
     pwCopyBtn: "📋 해시 복사",
     pwLockNow: "🔒 지금 화면 잠그기",
@@ -3366,7 +3824,7 @@ const GATE_I18N = {
     gateSub: "Search indexing is blocked. Map tiles and data stay unloaded until authenticated.",
     gateBtn: "🔓 Unlock",
     gateErr: "Incorrect password.",
-    gateFoot: "※ After signing in, click 🔐 in the header to manage access & admin hashes.",
+    gateFoot: "※ Admin Center (🛡) is visible only after Supabase Admin Sign-In.",
     remLabel: "Session",
     remTab: "This tab only",
     rem24h: "Remember 24h",
@@ -3383,7 +3841,7 @@ const GATE_I18N = {
     pwSaveLocal: "💾 Update Hash",
     pwResetDefault: "↺ Reset Default",
     pwDeployTitle: "2. Permanent Change for All Devices (Hash Generator)",
-    pwDeployDesc: "Generate a hash below and replace ACCESS_CONFIG or ADMIN_CONFIG in the HTML file before committing.",
+    pwDeployDesc: "Generate a hash below and replace ACCESS_CONFIG.defaultPassHash in the HTML file before committing.",
     pwGenBtn: "⚙ Generate Hash",
     pwCopyBtn: "📋 Copy Hash",
     pwLockNow: "🔒 Lock Screen Now",
@@ -3402,7 +3860,7 @@ const GATE_I18N = {
     gateSub: "検索インデックスは遮断されており、認証完了まで地図タイルとデータは読み込まれません。",
     gateBtn: "🔓 入室する",
     gateErr: "パスワードが正しくありません。",
-    gateFoot: "※ ログイン後、上部の 🔐 ボタンから接続パスワードと管理者キーを管理できます。",
+    gateFoot: "※ 管理者センター(🛡)はSupabase管理者ログイン後のみ表示されます。",
     remLabel: "セッション保持",
     remTab: "このタブのみ",
     rem24h: "24時間記憶",
@@ -3419,7 +3877,7 @@ const GATE_I18N = {
     pwSaveLocal: "💾 ハッシュ変更保存",
     pwResetDefault: "↺ 初期値に戻す",
     pwDeployTitle: "2. 全端末共通の恒久変更（配布用ハッシュ生成）",
-    pwDeployDesc: "対象を選んでハッシュを生成し、HTML冒頭の ACCESS_CONFIG または ADMIN_CONFIG を差し替えてください。",
+    pwDeployDesc: "ハッシュを生成し、HTML冒頭の ACCESS_CONFIG.defaultPassHash を差し替えてください。",
     pwGenBtn: "⚙ ハッシュ生成",
     pwCopyBtn: "📋 コピー",
     pwLockNow: "🔒 今すぐロック",
@@ -3438,7 +3896,7 @@ const GATE_I18N = {
     gateSub: "本页已屏蔽搜索引擎收录，通过密码验证前不会加载地图瓦片与数据。",
     gateBtn: "🔓 解锁进入",
     gateErr: "密码错误。",
-    gateFoot: "※ 登录后可点击顶部 🔐 按钮管理访问密码与管理员密钥哈希。",
+    gateFoot: "※ 管理员中心(🛡)仅在 Supabase 管理员登录后显示。",
     remLabel: "会话保持",
     remTab: "仅当前标签页",
     rem24h: "记住 24 小时",
@@ -3455,7 +3913,7 @@ const GATE_I18N = {
     pwSaveLocal: "💾 保存哈希修改",
     pwResetDefault: "↺ 恢复默认",
     pwDeployTitle: "2. 全局永久修改（生成部署用哈希）",
-    pwDeployDesc: "选择目标并生成哈希后，替换 HTML 顶部的 ACCESS_CONFIG 或 ADMIN_CONFIG 并提交。",
+    pwDeployDesc: "生成哈希后，替换 HTML 顶部的 ACCESS_CONFIG.defaultPassHash 并提交。",
     pwGenBtn: "⚙ 生成哈希",
     pwCopyBtn: "📋 复制哈希",
     pwLockNow: "🔒 立即锁定",
@@ -3474,7 +3932,7 @@ const GATE_I18N = {
     gateSub: "本頁已封鎖搜尋引擎索引，通過密碼驗證前不會載入地圖圖磚與資料。",
     gateBtn: "🔓 解鎖進入",
     gateErr: "密碼錯誤。",
-    gateFoot: "※ 登入後可點擊上方 🔐 按鈕管理存取密碼與管理員金鑰雜湊。",
+    gateFoot: "※ 管理員中心(🛡)僅於 Supabase 管理員登入後顯示。",
     remLabel: "工作階段維持",
     remTab: "僅限目前分頁",
     rem24h: "記住 24 小時",
@@ -3491,7 +3949,7 @@ const GATE_I18N = {
     pwSaveLocal: "💾 儲存雜湊變更",
     pwResetDefault: "↺ 恢復預設",
     pwDeployTitle: "2. 全站永久修改（產生部署用雜湊）",
-    pwDeployDesc: "選擇目標並產生雜湊後，取代 HTML 頂端的 ACCESS_CONFIG 或 ADMIN_CONFIG 並提交。",
+    pwDeployDesc: "產生雜湊後，取代 HTML 頂端的 ACCESS_CONFIG.defaultPassHash 並提交。",
     pwGenBtn: "⚙ 產生雜湊",
     pwCopyBtn: "📋 複製雜湊",
     pwLockNow: "🔒 立即鎖定",
@@ -3517,6 +3975,7 @@ const ACCESS_STORAGE = {
 };
 
 let appInitialized = false;
+let isUnlocked = false;
 let cooldownTimer = null;
 
 const gt = k => (GATE_I18N[state.lang] && GATE_I18N[state.lang][k]) || GATE_I18N.ko[k] || k;
@@ -3527,16 +3986,11 @@ function getActiveAccessHash() {
   const custom = safeStorageGet(ACCESS_STORAGE.customHash);
   return validHash64(custom) ? custom : ACCESS_CONFIG.defaultPassHash;
 }
-function getActiveAdminHash() {
-  const custom = safeStorageGet(ACCESS_STORAGE.customAdminHash);
-  return validHash64(custom) ? custom : ADMIN_CONFIG.defaultAdminHash;
-}
+function getActiveAdminHash() { return ""; }
 async function hashAccessPassword(pw) {
   return sha256Hex(ACCESS_CONFIG.salt + pw);
 }
-async function hashAdminKey(key) {
-  return sha256Hex(ADMIN_CONFIG.salt + key);
-}
+async function hashAdminKey() { return ""; }
 function newAccessToken() {
   const bytes = new Uint8Array(32);
   if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
@@ -3568,13 +4022,8 @@ function applyGateI18n() {
   document.getElementById("optRemTab").textContent = gt("remTab");
   document.getElementById("optRem24h").textContent = gt("rem24h");
   document.getElementById("optRem7d").textContent = gt("rem7d");
-  document.getElementById("pwModalTitle").textContent = gt("pwModalTitle");
   document.getElementById("pwLocalTitle").textContent = gt("pwLocalTitle");
   document.getElementById("pwLocalDesc").textContent = gt("pwLocalDesc");
-  document.getElementById("optTargetAccess1").textContent = gt("optTargetAccess1");
-  document.getElementById("optTargetAdmin1").textContent = gt("optTargetAdmin1");
-  document.getElementById("optTargetAccess2").textContent = gt("optTargetAccess2");
-  document.getElementById("optTargetAdmin2").textContent = gt("optTargetAdmin2");
   document.getElementById("btnPwSaveLocal").textContent = gt("pwSaveLocal");
   document.getElementById("btnPwResetDefault").textContent = gt("pwResetDefault");
   document.getElementById("pwDeployTitle").textContent = gt("pwDeployTitle");
@@ -3594,9 +4043,13 @@ function initUnlockedApp() {
   }
   defaultGsiLayer.addTo(map);
   applyI18n();
-  applyScale(50000, L.latLng(STATIONS.shiokari.lat, STATIONS.shiokari.lng));
+  applyScale(50000, L.latLng(STATIONS.asahikawa.lat, STATIONS.asahikawa.lng));
   updateScaleHud();
   applyStep4I18n();
+  applyV206I18n();
+  applyV3I18n();
+  restoreSbAdminSession();
+  syncFromSupabase();
 }
 
 function updateCooldownUi() {
@@ -3646,8 +4099,10 @@ function isPersistedUnlockValid() {
 
 function lockAccessGate() {
   if (state.playing) togglePlay();
-  appInitialized = false;
+  isUnlocked = false;
+  if (typeof clearSbAdminSession === "function") clearSbAdminSession();
   state.adminLoggedIn = false;
+  if (typeof syncAdminUi === "function") syncAdminUi();
   safeSessionRemove(ACCESS_STORAGE.sessionUnlocked);
   safeStorageRemove(ACCESS_STORAGE.rememberToken);
   document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
@@ -3661,7 +4116,7 @@ function lockAccessGate() {
 }
 
 function unlockAccessGate(rememberMode) {
-  safeStorageSet("soya_v203_terms_agreed", "2.03");
+  safeStorageSet("soya_v206_terms_agreed", "2.06");
   const activeHash = getActiveAccessHash();
   safeStorageRemove(ACCESS_STORAGE.failCount);
   safeStorageRemove(ACCESS_STORAGE.lockUntil);
@@ -3675,10 +4130,18 @@ function unlockAccessGate(rememberMode) {
   document.getElementById("accessGate").classList.add("unlocked");
   document.getElementById("appRoot").classList.remove("app-locked");
   document.getElementById("gateErr").textContent = "";
-  initUnlockedApp();
+  isUnlocked = true;
+  if (!appInitialized) {
+    initUnlockedApp();
+  } else {
+    applyI18n();
+    applyStep4I18n();
+    applyV206I18n();
+  }
   setTimeout(() => {
     map.invalidateSize();
     updateScaleHud();
+    if (typeof updateLiveDTimer === "function") updateLiveDTimer();
   }, 80);
 }
 
@@ -3687,7 +4150,7 @@ document.getElementById("gateLangSelect").addEventListener("change", e => {
   state.lang = e.target.value;
   safeStorageSet(STORAGE_KEYS.lang, state.lang);
   applyGateI18n();
-  if (appInitialized) applyI18n();
+  if (isUnlocked && appInitialized) applyI18n();
   updateCooldownUi();
 });
 document.getElementById("langSelect").addEventListener("change", () => applyGateI18n());
@@ -3708,7 +4171,7 @@ document.getElementById("gateForm").addEventListener("submit", async e => {
   }
   const pw = document.getElementById("gatePassword").value;
   const h = await hashAccessPassword(pw);
-  if (h === getActiveAccessHash()) {
+  if (h.toLowerCase() === getActiveAccessHash().toLowerCase()) {
     const rem = document.getElementById("gateRemember").value;
     unlockAccessGate(rem);
   } else {
@@ -3726,8 +4189,11 @@ document.getElementById("gateForm").addEventListener("submit", async e => {
   }
 });
 
-// Open Security/Password Settings Modal
-document.getElementById("btnOpenPw").addEventListener("click", () => {
+function openAdminCenterModal() {
+  if (!state.adminLoggedIn) {
+    alert(v6("adminOnlyAlert"));
+    return;
+  }
   document.getElementById("pwLocalMsg").textContent = "";
   document.getElementById("pwGenMsg").textContent = "";
   document.getElementById("pwGenOut").style.display = "none";
@@ -3735,8 +4201,12 @@ document.getElementById("btnOpenPw").addEventListener("click", () => {
   document.getElementById("pwChangeForm").reset();
   document.getElementById("pwGenInput").value = "";
   applyGateI18n();
+  if (typeof applyV3I18n === "function") applyV3I18n();
+  if (typeof renderAdminCenter === "function") renderAdminCenter();
   document.getElementById("pwModal").classList.add("open");
-});
+}
+document.getElementById("btnOpenPw").addEventListener("click", openAdminCenterModal);
+document.getElementById("btnOpenAdminCenter").addEventListener("click", openAdminCenterModal);
 
 // Local browser password/admin-key change
 document.getElementById("pwChangeForm").addEventListener("submit", async e => {
@@ -3751,7 +4221,7 @@ document.getElementById("pwChangeForm").addEventListener("submit", async e => {
   const curHash = isAccess ? await hashAccessPassword(cur) : await hashAdminKey(cur);
   const expected = isAccess ? getActiveAccessHash() : getActiveAdminHash();
 
-  if (curHash !== expected) {
+  if (curHash.toLowerCase() !== String(expected || "").toLowerCase()) {
     msg.className = "pw-msg err"; msg.textContent = gt("msgCurWrong"); return;
   }
   if (!n1) {
@@ -3782,7 +4252,7 @@ document.getElementById("btnPwResetDefault").addEventListener("click", async () 
   const curHash = isAccess ? await hashAccessPassword(cur) : await hashAdminKey(cur);
   const expected = isAccess ? getActiveAccessHash() : getActiveAdminHash();
 
-  if (curHash !== expected) {
+  if (curHash.toLowerCase() !== String(expected || "").toLowerCase()) {
     msg.className = "pw-msg err"; msg.textContent = gt("msgCurWrong"); return;
   }
   if (isAccess) {
@@ -3834,9 +4304,9 @@ document.getElementById("btnHeaderLock").addEventListener("click", lockAccessGat
  * ===================================================================== */
 const STEP3_I18N = {
   ko: {
-    gateTermsText: "이용약관(제1~6조)에 동의합니다.",
+    gateTermsText: "이용약관(제1~8조)에 동의합니다.",
     gateViewTerms: "📜 전문 보기",
-    termsReqErr: "입장하려면 이용약관(제1~6조)에 동의해 주세요.",
+    termsReqErr: "입장하려면 이용약관(제1~8조)에 동의해 주세요.",
     sunBtn: "태양 광선 스팟 찍기",
     sunPicking: "지도를 클릭해 광선 위치 지정 (취소: 재클릭)",
     sunLblTime: "기준 시각 / 날짜",
@@ -3857,7 +4327,7 @@ const STEP3_I18N = {
     trackBear: "인접 선로 진행방위"
   },
   en: {
-    gateTermsText: "I agree to the Terms of Use (Art. 1–6).",
+    gateTermsText: "I agree to the Terms of Use (Art. 1–8).",
     gateViewTerms: "📜 Read Terms",
     termsReqErr: "Please agree to the Terms of Use before entering.",
     sunBtn: "Pick Sun Position Spot",
@@ -3880,9 +4350,9 @@ const STEP3_I18N = {
     trackBear: "Nearest track heading"
   },
   ja: {
-    gateTermsText: "利用規約（第1〜6条）に同意します。",
+    gateTermsText: "利用規約（第1〜8条）に同意します。",
     gateViewTerms: "📜 規約を見る",
-    termsReqErr: "入室前に利用規約（第1〜6条）へ同意してください。",
+    termsReqErr: "入室前に利用規約（第1〜8条）へ同意してください。",
     sunBtn: "太陽光線スポット指定",
     sunPicking: "地図をクリックして光線位置を指定（再クリックで取消）",
     sunLblTime: "基準時刻 / 日付",
@@ -3903,9 +4373,9 @@ const STEP3_I18N = {
     trackBear: "最寄り線路進行方位"
   },
   "zh-CN": {
-    gateTermsText: "我已阅读并同意使用条款（第1至6条）。",
+    gateTermsText: "我已阅读并同意使用条款（第1至8条）。",
     gateViewTerms: "📜 查看条款",
-    termsReqErr: "进入前请先勾选同意使用条款（第1至6条）。",
+    termsReqErr: "进入前请先勾选同意使用条款（第1至8条）。",
     sunBtn: "点选太阳光线机位",
     sunPicking: "点击地图放置光线罗盘（再次点击取消）",
     sunLblTime: "基准时间 / 日期",
@@ -3926,9 +4396,9 @@ const STEP3_I18N = {
     trackBear: "邻近线路行驶方位"
   },
   "zh-TW": {
-    gateTermsText: "我已閱讀並同意使用條款（第1至6條）。",
+    gateTermsText: "我已閱讀並同意使用條款（第1至8條）。",
     gateViewTerms: "📜 檢視條款",
-    termsReqErr: "進入前請先勾選同意使用條款（第1至6條）。",
+    termsReqErr: "進入前請先勾選同意使用條款（第1至8條）。",
     sunBtn: "點選太陽光線機位",
     sunPicking: "點擊地圖放置光線羅盤（再次點擊取消）",
     sunLblTime: "基準時間 / 日期",
@@ -3986,20 +4456,32 @@ function compassDir8(az) {
 
 function nearestRouteSegmentBearing(lat, lng) {
   const route = activeRoute();
-  let bestDist = Infinity;
+  const cosLat = Math.cos(lat * DEG);
+  let bestDist2 = Infinity;
   let bestBearing = 0;
   let bestSegName = "";
   for (let i = 0; i < route.length - 1; i++) {
-    const sa = STATIONS[route[i].id];
-    const sb = STATIONS[route[i + 1].id];
+    const a = route[i], b = route[i + 1];
+    const sa = STATIONS[a.id], sb = STATIONS[b.id];
     if (!sa || !sb) continue;
-    const mx = (sa.lat + sb.lat) / 2;
-    const my = (sa.lng + sb.lng) / 2;
-    const d = Math.hypot(lat - mx, (lng - my) * Math.cos(lat * DEG));
-    if (d < bestDist) {
-      bestDist = d;
-      bestBearing = calcBearing(sa.lat, sa.lng, sb.lat, sb.lng);
-      bestSegName = `${sa.jp}→${sb.jp}`;
+    const pts = getTrackSlice(a.id, b.id);
+    for (let j = 0; j < pts.length - 1; j++) {
+      const p1 = pts[j], p2 = pts[j + 1];
+      const ax = (p1[1] - lng) * cosLat, ay = p1[0] - lat;
+      const bx = (p2[1] - lng) * cosLat, by = p2[0] - lat;
+      const dx = bx - ax, dy = by - ay;
+      const seg2 = dx * dx + dy * dy;
+      const u = seg2 > 1e-18 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / seg2)) : 0;
+      const px = ax + u * dx, py = ay + u * dy;
+      const d2 = px * px + py * py;
+      if (d2 < bestDist2) {
+        bestDist2 = d2;
+        // Average over nearby ±1 vertex when available so micro-jitter never skews sun lighting angle
+        const prevP = pts[Math.max(0, j - 1)];
+        const nextP = pts[Math.min(pts.length - 1, j + 2)];
+        bestBearing = calcBearing(prevP[0], prevP[1], nextP[0], nextP[1]);
+        bestSegName = `${sa.jp}→${sb.jp}`;
+      }
     }
   }
   return { bearing: bestBearing, segName: bestSegName };
@@ -4039,8 +4521,10 @@ function renderSunCompass() {
   const simM = Number(state.simMin);
   const sunTimes = calcSunTimes(state.date, lat, lng);
   const posNow = solarPosition(state.date, lat, lng, simM);
-  const posRise = solarPosition(state.date, lat, lng, sunTimes.sunrise);
-  const posSet = solarPosition(state.date, lat, lng, sunTimes.sunset);
+  const hasRise = Number.isFinite(sunTimes.sunrise);
+  const hasSet = Number.isFinite(sunTimes.sunset);
+  const posRise = hasRise ? solarPosition(state.date, lat, lng, sunTimes.sunrise) : null;
+  const posSet = hasSet ? solarPosition(state.date, lat, lng, sunTimes.sunset) : null;
 
   // Dynamic visual radius (~135px on screen at current zoom, clamped to sane ground meters)
   const mPerPx = 156543.03392 * Math.cos(lat * DEG) / Math.pow(2, map.getZoom());
@@ -4068,50 +4552,60 @@ function renderSunCompass() {
     }).addTo(sunCompassLayer);
   });
 
-  // 2. Daytime solar sweep sector (Sunrise -> Sunset)
-  const arcPts = [[lat, lng]];
-  const stepMin = Math.max(12, Math.round((sunTimes.sunset - sunTimes.sunrise) / 28));
-  for (let m = sunTimes.sunrise; m <= sunTimes.sunset; m += stepMin) {
-    const p = solarPosition(state.date, lat, lng, m);
-    arcPts.push(destPoint(lat, lng, p.az, radiusM));
+  // 2. Daytime solar sweep sector (Sunrise -> Sunset), guarded against null
+  if (hasRise && hasSet && sunTimes.sunset > sunTimes.sunrise && Number.isFinite(posSet.az)) {
+    const arcPts = [[lat, lng]];
+    const stepMin = Math.max(12, Math.round((sunTimes.sunset - sunTimes.sunrise) / 28));
+    for (let m = sunTimes.sunrise; m <= sunTimes.sunset; m += stepMin) {
+      const p = solarPosition(state.date, lat, lng, m);
+      if (Number.isFinite(p.az)) arcPts.push(destPoint(lat, lng, p.az, radiusM));
+    }
+    arcPts.push(destPoint(lat, lng, posSet.az, radiusM));
+    arcPts.push([lat, lng]);
+    L.polygon(arcPts, {
+      color: "#f59e0b",
+      weight: 1.2,
+      opacity: 0.55,
+      fillColor: "#f59e0b",
+      fillOpacity: 0.13,
+      interactive: false
+    }).addTo(sunCompassLayer);
   }
-  arcPts.push(destPoint(lat, lng, posSet.az, radiusM));
-  arcPts.push([lat, lng]);
-  L.polygon(arcPts, {
-    color: "#f59e0b",
-    weight: 1.2,
-    opacity: 0.55,
-    fillColor: "#f59e0b",
-    fillOpacity: 0.13,
-    interactive: false
-  }).addTo(sunCompassLayer);
 
-  // 3. Sunrise & Sunset rays + tags
-  const risePt = destPoint(lat, lng, posRise.az, radiusM);
-  const setPt = destPoint(lat, lng, posSet.az, radiusM);
-  L.polyline([[lat, lng], risePt], { color: "#fb923c", weight: 2, dashArray: "6 5", opacity: 0.9, interactive: false }).addTo(sunCompassLayer);
-  L.polyline([[lat, lng], setPt], { color: "#f87171", weight: 2.2, dashArray: "6 5", opacity: 0.95, interactive: false }).addTo(sunCompassLayer);
-  L.marker(destPoint(lat, lng, posRise.az, radiusM * 1.04), {
-    interactive: false,
-    icon: L.divIcon({ className: "", html: `<div class="sun-lbl-tag sunrise">🌅 ${fmtMin(sunTimes.sunrise)}</div>`, iconSize: [0, 0] })
-  }).addTo(sunCompassLayer);
-  L.marker(destPoint(lat, lng, posSet.az, radiusM * 1.04), {
-    interactive: false,
-    icon: L.divIcon({ className: "", html: `<div class="sun-lbl-tag sunset">🌇 ${fmtMin(sunTimes.sunset)}</div>`, iconSize: [0, 0] })
-  }).addTo(sunCompassLayer);
+  // 3. Sunrise & Sunset rays + tags (null-safe)
+  if (hasRise && posRise && Number.isFinite(posRise.az)) {
+    const risePt = destPoint(lat, lng, posRise.az, radiusM);
+    L.polyline([[lat, lng], risePt], { color: "#fb923c", weight: 2, dashArray: "6 5", opacity: 0.9, interactive: false }).addTo(sunCompassLayer);
+    L.marker(destPoint(lat, lng, posRise.az, radiusM * 1.04), {
+      interactive: false,
+      icon: L.divIcon({ className: "", html: `<div class="sun-lbl-tag sunrise">🌅 ${fmtMin(sunTimes.sunrise)}</div>`, iconSize: [0, 0] })
+    }).addTo(sunCompassLayer);
+  }
+  if (hasSet && posSet && Number.isFinite(posSet.az)) {
+    const setPt = destPoint(lat, lng, posSet.az, radiusM);
+    L.polyline([[lat, lng], setPt], { color: "#f87171", weight: 2.2, dashArray: "6 5", opacity: 0.95, interactive: false }).addTo(sunCompassLayer);
+    L.marker(destPoint(lat, lng, posSet.az, radiusM * 1.04), {
+      interactive: false,
+      icon: L.divIcon({ className: "", html: `<div class="sun-lbl-tag sunset">🌇 ${fmtMin(sunTimes.sunset)}</div>`, iconSize: [0, 0] })
+    }).addTo(sunCompassLayer);
+  }
 
   // 4. Key hourly ticks along daytime arc (09, 12, 14, 15, 16)
-  [540, 720, 840, 900, 960].forEach(hm => {
-    if (hm > sunTimes.sunrise + 20 && hm < sunTimes.sunset - 15) {
-      const hp = solarPosition(state.date, lat, lng, hm);
-      const hpt = destPoint(lat, lng, hp.az, radiusM * 0.94);
-      L.circleMarker(hpt, { radius: 2.5, color: "#fde68a", fillColor: "#f59e0b", fillOpacity: 1, interactive: false }).addTo(sunCompassLayer);
-      L.marker(destPoint(lat, lng, hp.az, radiusM * 0.78), {
-        interactive: false,
-        icon: L.divIcon({ className: "", html: `<div class="sun-lbl-tag hour">${fmtMin(hm)}</div>`, iconSize: [0, 0] })
-      }).addTo(sunCompassLayer);
-    }
-  });
+  if (hasRise && hasSet) {
+    [540, 720, 840, 900, 960].forEach(hm => {
+      if (hm > sunTimes.sunrise + 20 && hm < sunTimes.sunset - 15) {
+        const hp = solarPosition(state.date, lat, lng, hm);
+        if (Number.isFinite(hp.az)) {
+          const hpt = destPoint(lat, lng, hp.az, radiusM * 0.94);
+          L.circleMarker(hpt, { radius: 2.5, color: "#fde68a", fillColor: "#f59e0b", fillOpacity: 1, interactive: false }).addTo(sunCompassLayer);
+          L.marker(destPoint(lat, lng, hp.az, radiusM * 0.78), {
+            interactive: false,
+            icon: L.divIcon({ className: "", html: `<div class="sun-lbl-tag hour">${fmtMin(hm)}</div>`, iconSize: [0, 0] })
+          }).addTo(sunCompassLayer);
+        }
+      }
+    });
+  }
 
   // 5. Current Simulation Time Sun Beam + Opposite Shadow Ray
   const isSunUp = posNow.elev >= -2.5;
@@ -4196,8 +4690,8 @@ function renderSunCompass() {
   document.getElementById("sunCardTitle").textContent = `☀️ ${sunSpotState.label || st("sunSpotCustom")}`;
   document.getElementById("sunValTime").textContent = `${fmtMin(simM)} (${state.date.slice(5)})`;
   document.getElementById("sunValElevAz").textContent = `${posNow.elev.toFixed(1)}° / ${Math.round(posNow.az)}° ${compassDir8(posNow.az)}`;
-  document.getElementById("sunValRise").textContent = `${fmtMin(sunTimes.sunrise)} (${Math.round(posRise.az)}°)`;
-  document.getElementById("sunValSet").textContent = `${fmtMin(sunTimes.sunset)} (${Math.round(posSet.az)}°)`;
+  document.getElementById("sunValRise").textContent = hasRise && posRise && Number.isFinite(posRise.az) ? `${fmtMin(sunTimes.sunrise)} (${Math.round(posRise.az)}°)` : t("noSun");
+  document.getElementById("sunValSet").textContent = hasSet && posSet && Number.isFinite(posSet.az) ? `${fmtMin(sunTimes.sunset)} (${Math.round(posSet.az)}°)` : t("noSun");
   document.getElementById("sunVerdictMain").textContent = vTitle;
   document.getElementById("sunVerdictTip").textContent = vTip;
   document.getElementById("sunGmapsLink").href = gmapsViewUrl(lat, lng);
@@ -4274,7 +4768,7 @@ document.getElementById("gateLangSelect").addEventListener("change", () => {
 document.getElementById("langSelect").addEventListener("change", () => applyStep3I18n());
 
 // Pre-check terms box if user previously agreed to v2.03
-if (safeStorageGet("soya_v203_terms_agreed") === "2.03") {
+if (safeStorageGet("soya_v206_terms_agreed") === "2.06") {
   document.getElementById("gateAgreeTerms").checked = true;
 }
 applyStep3I18n();
@@ -4291,7 +4785,7 @@ const STEP4_I18N = {
     pocketBtn: "포켓·ICS",
     fcJrTitle: "JR 홋카이도 운행정보", fcJrSub: "소야본선 운휴·지연 실시간 확인",
     fcSnowTitle: "기상청 아메다스 적설량", fcSnowSub: "아사히카와·왓사무·호로노베·왓카나이",
-    fcCamTitle: "국도 40·106호 도로 라이브캠", fcCamSub: "홋카이도 개발국 실시간 노면·시야",
+    fcCamTitle: "홋카이도 도로 시간대별 카메라", fcCamSub: "국토교통성 정지화면 스냅샷·노면 확인",
     fcNaviTitle: "기타노미치 나비 (눈보라·통제)", fcNaviSub: "화이트아웃·국도 통행금지 속보",
     fcTtTitle: "JR 홋카이도 역별 시각표", fcTtSub: "보통·특급 열차 환승 확인",
     fovBtn: "렌즈 화각 (FOV)",
@@ -4345,7 +4839,7 @@ const STEP4_I18N = {
     pocketBtn: "Pocket·ICS",
     fcJrTitle: "JR Hokkaido Train Status", fcJrSub: "Live Soya Line delays & cancellations",
     fcSnowTitle: "JMA AMeDAS Snow Depth", fcSnowSub: "Asahikawa · Wassamu · Horonobe · Wakkanai",
-    fcCamTitle: "Route 40 & 106 Live Cams", fcCamSub: "Live road visibility & snowpack",
+    fcCamTitle: "Hokkaido Road Snapshot Cams", fcCamSub: "MLIT interval photo captures & road snow",
     fcNaviTitle: "Kita-no-Michi Navi", fcNaviSub: "Blizzard & road closure alerts",
     fcTtTitle: "JR Hokkaido Timetables", fcTtSub: "Local & Limited Express transfers",
     fovBtn: "Lens FOV Cone",
@@ -4399,7 +4893,7 @@ const STEP4_I18N = {
     pocketBtn: "ポケ・ICS",
     fcJrTitle: "JR北海道 列車運行情報", fcJrSub: "宗谷本線の運休・遅延リアルタイム確認",
     fcSnowTitle: "気象庁 アメダス積雪深", fcSnowSub: "旭川・和寒・幌延・稚内の積雪量",
-    fcCamTitle: "国道40・106号 ライブカメラ", fcCamSub: "北海道開発局 路面・視界状況",
+    fcCamTitle: "北海道 道路カメラ (時間帯静止画)", fcCamSub: "国土交通省 道路情報提供・路面スナップ",
     fcNaviTitle: "北の道ナビ (吹雪・通行止め)", fcNaviSub: "ホワイトアウト・道路規制情報",
     fcTtTitle: "JR北海道 駅別時刻表", fcTtSub: "普通・特急列車の乗継確認",
     fovBtn: "レンズ画角 (FOV)",
@@ -4453,7 +4947,7 @@ const STEP4_I18N = {
     pocketBtn: "口袋·ICS",
     fcJrTitle: "JR北海道 列车运行信息", fcJrSub: "宗谷本线停运与晚点实时查询",
     fcSnowTitle: "气象厅 AMeDAS 积雪深度", fcSnowSub: "旭川·和寒·幌延·稚内实时雪深",
-    fcCamTitle: "国道40·106号 路况监控", fcCamSub: "北海道开发局实时路面与能见度",
+    fcCamTitle: "北海道道路分时段抓拍相机", fcCamSub: "国土交通省定时路面快照与积雪查看",
     fcNaviTitle: "北之道导航 (暴风雪/封路)", fcNaviSub: "白化天气与道路封闭快讯",
     fcTtTitle: "JR北海道 各站时刻表", fcTtSub: "普通与特急列车换乘查询",
     fovBtn: "镜头视角 (FOV)",
@@ -4507,7 +5001,7 @@ const STEP4_I18N = {
     pocketBtn: "口袋·ICS",
     fcJrTitle: "JR北海道 列車運行資訊", fcJrSub: "宗谷本線停駛與誤點即時確認",
     fcSnowTitle: "氣象廳 AMeDAS 積雪深度", fcSnowSub: "旭川·和寒·幌延·稚內即時雪深",
-    fcCamTitle: "國道40·106號 路況監視器", fcCamSub: "北海道開發局即時路面與能見度",
+    fcCamTitle: "北海道道路分時段抓拍相機", fcCamSub: "國土交通省定時路面快照與積雪確認",
     fcNaviTitle: "北之道導航 (暴風雪/封路)", fcNaviSub: "白矇天與道路封閉快訊",
     fcTtTitle: "JR北海道 各站時刻表", fcTtSub: "普通與特急列車轉乘確認",
     fovBtn: "鏡頭視角 (FOV)",
@@ -4587,7 +5081,7 @@ function renderTransitBadge(stnId) {
     return;
   }
   box.style.display = "block";
-  box.innerHTML = `<strong>${s4("transitTitle")}:</strong> ${STATION_TRANSIT[stnId]}`;
+  box.innerHTML = `<strong>${escapeHtml(s4("transitTitle"))}:</strong> ${escapeHtml(STATION_TRANSIT[stnId])}`;
 }
 
 /* --- Cancel helper so map tools never collide --- */
@@ -4976,11 +5470,7 @@ document.addEventListener("click", () => {
 /* =====================================================================
  *  F4: LIVE JST D-TIMER (REAL-TIME COUNTDOWN TO TRAIN PASSAGE)
  * ===================================================================== */
-function getNowJst() {
-  const now = new Date();
-  const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
-  return new Date(utcMs + 9 * 3600000);
-}
+
 
 function fmtSecCountdown(sec) {
   const s = Math.max(0, Math.floor(sec));
@@ -4991,7 +5481,7 @@ function fmtSecCountdown(sec) {
 }
 
 function updateLiveDTimer() {
-  if (!appInitialized) return;
+  if (!appInitialized || !isUnlocked) return;
   const jst = getNowJst();
   const hh = String(jst.getHours()).padStart(2, "0");
   const mm = String(jst.getMinutes()).padStart(2, "0");
@@ -5133,7 +5623,7 @@ function downloadIcsCalendar() {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Soya Russell Spotting Map v2.04//EN",
+    "PRODID:-//Soya Russell Spotting Map v3.0//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH"
   ];
@@ -5161,10 +5651,12 @@ function downloadIcsCalendar() {
 
   lines.push("END:VCALENDAR");
   const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+  const blobUrl = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
+  a.href = blobUrl;
   a.download = `soya_russell_${state.date}.ics`;
   a.click();
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
 }
 
 function buildPocketHtml(forPrint) {
@@ -5207,7 +5699,14 @@ function openPocketModal() {
 function printPocketCard() {
   const w = window.open("", "_blank", "width=860,height=980");
   if (!w) return;
-  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>宗谷ラッセル ポケットスジ ${state.date}</title>
+  let printed = false;
+  const triggerPrint = () => {
+    if (printed) return;
+    printed = true;
+    try { w.focus(); w.print(); } catch (e) {}
+  };
+  w.document.open();
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>宗谷ラッセル ポケットスジ ${escapeHtml(state.date)}</title>
     <style>
       body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Hiragino Kaku Gothic ProN",sans-serif;color:#0f172a;padding:18px;font-size:11px;}
       .pocket-tbl{width:100%;border-collapse:collapse;margin-bottom:8px;font-size:10.5px;}
@@ -5215,8 +5714,9 @@ function printPocketCard() {
       .pocket-tbl th{background:#f1f5f9;}
       @media print{body{padding:0;}}
     </style></head><body>${buildPocketHtml(true)}</body></html>`);
+  w.onload = triggerPrint;
   w.document.close();
-  w.onload = () => w.print();
+  setTimeout(triggerPrint, 200);
 }
 
 function downloadPocketPng() {
@@ -5302,7 +5802,7 @@ function downloadPocketPng() {
   // Footer
   ctx.fillStyle = "#64748b";
   ctx.font = "20px sans-serif";
-  ctx.fillText("Soya Russell Spotting Map v2.04 · Offline Pocket Reference · 運転期日 12/10~3/14", 40, 1892);
+  ctx.fillText("Soya Russell Spotting Map v3.0 · Offline Pocket Reference · 運転期日 12/10~3/14", 40, 1892);
 
   const a = document.createElement("a");
   a.href = c.toDataURL("image/png");
@@ -5367,6 +5867,881 @@ document.getElementById("langSelect").addEventListener("change", () => applyStep
 document.getElementById("gateLangSelect").addEventListener("change", () => applyStep4I18n());
 applyStep4I18n();
 
+
+/* =====================================================================
+ *  v2.06 MODULE: GPS MY LOCATION (ON-DEMAND) + ADMIN-ONLY 🔐 SYNC (5-LANG)
+ * ===================================================================== */
+const V206_I18N = {
+  ko: {
+    myLocBtn: "내 위치 보기 (GPS)",
+    myLocLoading: "위치 확인 중...",
+    myLocTitle: "현재 내 위치 (GPS)",
+    myLocNearest: "최단거리 역",
+    myLocAcc: "정확도",
+    myLocHide: "숨기기",
+    myLocErrUnsupported: "이 브라우저는 GPS 위치 기능을 지원하지 않습니다.",
+    myLocErrDenied: "위치 권한이 거부되었습니다. 브라우저 설정에서 위치 권한을 허용해 주세요.",
+    myLocErrUnavail: "현재 위치 신호를 수신할 수 없습니다. 야외나 통신이 원활한 곳에서 다시 시도해 주세요.",
+    myLocErrTimeout: "위치 확인 시간이 초과되었습니다. 다시 시도해 주세요.",
+    adminOnlyAlert: "관리자 로그인 후에만 보안·비밀번호 설정에 접근할 수 있습니다.",
+    pwDbNote: "※ 관리자 전용 메뉴입니다. 정적 HTML의 로컬 변경은 현재 브라우저에만 반영되며, v3.0 Supabase DB 연동 시 서버 기반 관리자 페이지로 전환됩니다."
+  },
+  en: {
+    myLocBtn: "My Location (GPS)",
+    myLocLoading: "Locating...",
+    myLocTitle: "My Current Location (GPS)",
+    myLocNearest: "Nearest Station",
+    myLocAcc: "Accuracy",
+    myLocHide: "Hide",
+    myLocErrUnsupported: "Geolocation is not supported by this browser.",
+    myLocErrDenied: "Location permission denied. Please allow location access in browser settings.",
+    myLocErrUnavail: "Unable to determine GPS position right now.",
+    myLocErrTimeout: "Location request timed out. Please try again.",
+    adminOnlyAlert: "Admin Login is required to open Security & Password settings.",
+    pwDbNote: "※ Admin-only menu. Local changes apply to this browser only until the v3.0 Supabase DB backend is connected."
+  },
+  ja: {
+    myLocBtn: "現在地を表示 (GPS)",
+    myLocLoading: "測位中...",
+    myLocTitle: "現在地 (GPS)",
+    myLocNearest: "最寄り駅",
+    myLocAcc: "精度",
+    myLocHide: "非表示",
+    myLocErrUnsupported: "このブラウザはGPS位置情報に対応していません。",
+    myLocErrDenied: "位置情報の利用が拒否されました。ブラウザ設定で許可してください。",
+    myLocErrUnavail: "現在地を取得できませんでした。",
+    myLocErrTimeout: "位置情報の取得がタイムアウトしました。再度お試しください。",
+    adminOnlyAlert: "セキュリティ・パスワード設定は管理者ログイン後のみ利用できます。",
+    pwDbNote: "※ 管理者専用メニューです。静的HTMLでのローカル変更はこのブラウザのみに反映され、v3.0 Supabase DB連携時にサーバー管理画面へ移行されます。"
+  },
+  "zh-CN": {
+    myLocBtn: "显示我的位置 (GPS)",
+    myLocLoading: "正在定位...",
+    myLocTitle: "当前位置 (GPS)",
+    myLocNearest: "最近车站",
+    myLocAcc: "精度",
+    myLocHide: "隐藏",
+    myLocErrUnsupported: "当前浏览器不支持 GPS 定位功能。",
+    myLocErrDenied: "定位权限被拒绝，请在浏览器设置中允许访问位置。",
+    myLocErrUnavail: "暂时无法获取当前位置信息。",
+    myLocErrTimeout: "定位请求超时，请重试。",
+    adminOnlyAlert: "仅在管理员登录后才能访问安全与密码设置。",
+    pwDbNote: "※ 管理员专用菜单。静态 HTML 中的本地修改仅对当前浏览器生效，后续 v3.0 接入 Supabase DB 后将切换为服务器端管理后台。"
+  },
+  "zh-TW": {
+    myLocBtn: "顯示我的位置 (GPS)",
+    myLocLoading: "定位中...",
+    myLocTitle: "目前位置 (GPS)",
+    myLocNearest: "最近車站",
+    myLocAcc: "精準度",
+    myLocHide: "隱藏",
+    myLocErrUnsupported: "目前瀏覽器不支援 GPS 定位功能。",
+    myLocErrDenied: "定位權限遭拒絕，請於瀏覽器設定中允許存取位置。",
+    myLocErrUnavail: "暫時無法取得目前位置資訊。",
+    myLocErrTimeout: "定位請求逾時，請重新嘗試。",
+    adminOnlyAlert: "僅於管理員登入後才能開啟安全與密碼設定。",
+    pwDbNote: "※ 管理員專用選單。靜態 HTML 中的本機變更僅套用於目前瀏覽器，後續 v3.0 串接 Supabase DB 後將轉換為伺服器端管理後台。"
+  }
+};
+const v6 = k => (V206_I18N[state.lang] && V206_I18N[state.lang][k]) || V206_I18N.ko[k] || k;
+
+const myLocationLayer = L.layerGroup().addTo(map);
+let myLocCoords = null; // { lat, lng, acc }
+
+function syncAdminUi() {
+  const pwBtn = document.getElementById("btnOpenPw");
+  if (pwBtn) pwBtn.style.display = state.adminLoggedIn ? "inline-flex" : "none";
+  const sideAdmBtn = document.getElementById("btnOpenAdminCenter");
+  if (sideAdmBtn) sideAdmBtn.style.display = state.adminLoggedIn ? "inline-flex" : "none";
+}
+
+function findNearestSoyaStation(lat, lng) {
+  let bestId = null, bestDist = Infinity;
+  Object.entries(STATIONS).forEach(([id, s]) => {
+    const d = haversineMeters(lat, lng, s.lat, s.lng);
+    if (d < bestDist) { bestDist = d; bestId = id; }
+  });
+  return { id: bestId, distM: bestDist };
+}
+
+function clearMyLocation() {
+  myLocCoords = null;
+  myLocationLayer.clearLayers();
+  map.closePopup();
+}
+
+function renderMyLocationMarker(openPopup) {
+  myLocationLayer.clearLayers();
+  if (!myLocCoords) return;
+  const { lat, lng, acc } = myLocCoords;
+  const nearest = findNearestSoyaStation(lat, lng);
+  const stn = nearest.id ? STATIONS[nearest.id] : null;
+  const distStr = nearest.distM >= 1000 ? `${(nearest.distM / 1000).toFixed(2)} km` : `${Math.round(nearest.distM)} m`;
+  const accM = Math.round(acc || 0);
+
+  if (accM > 0 && accM < 50000) {
+    L.circle([lat, lng], {
+      radius: accM,
+      color: "#60a5fa",
+      weight: 1.5,
+      fillColor: "#3b82f6",
+      fillOpacity: 0.14,
+      interactive: false
+    }).addTo(myLocationLayer);
+  }
+
+  const m = L.marker([lat, lng], {
+    zIndexOffset: 1700,
+    icon: L.divIcon({ className: "", html: `<div class="gps-dot"></div>`, iconSize: [0, 0] })
+  }).addTo(myLocationLayer);
+
+  const popupHtml = `
+    <div style="min-width:210px;">
+      <div style="font-weight:800;font-size:13px;color:#60a5fa;margin-bottom:4px;">🧭 ${escapeHtml(v6("myLocTitle"))}</div>
+      <div style="font-family:monospace;font-size:11px;color:#cbd5e1;margin-bottom:5px;">
+        ${lat.toFixed(5)}, ${lng.toFixed(5)}${accM ? ` (±${accM}m)` : ""}<br/>
+        ${stn ? `🚉 ${escapeHtml(v6("myLocNearest"))}: <strong>${escapeHtml(stn.jp)}</strong> (${distStr})` : ""}
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <a href="${escapeAttr(gmapsViewUrl(lat, lng))}" target="_blank" rel="noopener noreferrer" style="background:#1e293b;border:1px solid #38bdf8;color:#e0f2fe;padding:3px 7px;border-radius:4px;font-size:11px;font-weight:700;">📍 Maps</a>
+        <button type="button" data-action="gps-sun" data-lat="${lat}" data-lng="${lng}" style="background:#b45309;color:#fef3c7;padding:3px 7px;border-radius:4px;font-size:11px;font-weight:700;">☀️ ${escapeHtml(t("sunPopupBtn"))}</button>
+        <button type="button" data-action="clear-my-loc" style="background:#334155;color:#e2e8f0;padding:3px 7px;border-radius:4px;font-size:11px;font-weight:700;">✕ ${escapeHtml(v6("myLocHide"))}</button>
+      </div>
+    </div>`;
+  m.bindPopup(popupHtml);
+  if (openPopup) m.openPopup();
+}
+
+function requestMyLocation() {
+  if (!navigator.geolocation) {
+    alert(v6("myLocErrUnsupported"));
+    return;
+  }
+  const btn = document.getElementById("btnMyLoc");
+  const lbl = document.getElementById("lblMyLoc");
+  btn.classList.add("locating");
+  lbl.textContent = v6("myLocLoading");
+
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      btn.classList.remove("locating");
+      lbl.textContent = v6("myLocBtn");
+      myLocCoords = {
+        lat: pos.coords.latitude,
+        lng: pos.coords.longitude,
+        acc: pos.coords.accuracy
+      };
+      applyScale(state.targetScale, L.latLng(myLocCoords.lat, myLocCoords.lng));
+      renderMyLocationMarker(true);
+    },
+    err => {
+      btn.classList.remove("locating");
+      lbl.textContent = v6("myLocBtn");
+      if (err && err.code === 1) alert(v6("myLocErrDenied"));
+      else if (err && err.code === 3) alert(v6("myLocErrTimeout"));
+      else alert(v6("myLocErrUnavail"));
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
+  );
+}
+
+document.getElementById("btnMyLoc").addEventListener("click", requestMyLocation);
+
+function applyV206I18n() {
+  const lblLoc = document.getElementById("lblMyLoc");
+  if (lblLoc && !document.getElementById("btnMyLoc").classList.contains("locating")) {
+    lblLoc.textContent = v6("myLocBtn");
+  }
+  syncAdminUi();
+  if (myLocCoords) renderMyLocationMarker(false);
+}
+
+document.getElementById("langSelect").addEventListener("change", applyV206I18n);
+document.getElementById("gateLangSelect").addEventListener("change", applyV206I18n);
+applyV206I18n();
+
+
+/* =====================================================================
+ *  v3.0 MODULE: SUPABASE CLOUD DB · STORAGE (soya-photos) · SERVER ADMIN AUTH
+ * ===================================================================== */
+const V3_I18N = {
+  ko: {
+    cloudConnecting: "🔄 Supabase 클라우드 동기화 중...",
+    cloudOk: "☁️ Supabase 실시간 연동 ({m} 메모 · {p} 핀)",
+    cloudOffline: "📴 오프라인 캐시 모드 (네트워크 연결 시 자동 동기화)",
+    cloudRefreshBtn: "🔄 새로고침",
+    savingCloud: "☁️ 클라우드 저장 중...",
+    errCloudSave: "클라우드 저장에 실패했습니다. 네트워크 연결을 확인해 주세요.",
+    errCloudNet: "서버 통신 중 오류가 발생했습니다.",
+    errServerDel: "서버에서 삭제가 거부되었습니다. 관리자 세션을 확인해 주세요.",
+    confirmAdminDel: "관리자 권한으로 [{t}] 항목을 서버 DB에서 영구 삭제할까요?",
+    admLoginTitle: "🛡 관리자 서버 로그인 (Supabase Auth)",
+    admLoginDesc: "Supabase에 등록된 관리자 이메일과 비밀번호로 로그인합니다. 인증된 관리자만 타인의 메모·핀·사진 삭제 및 관리자 센터에 접근할 수 있습니다.",
+    admLoginSubmit: "🔓 관리자 인증 로그인",
+    admLoggingIn: "🔄 서버 인증 중...",
+    admLoginFail: "이메일 또는 비밀번호가 올바르지 않습니다.",
+    admCenterTitle: "🛡 관리자 센터 (Supabase Server Auth)",
+    admTabMod: "📋 게시물 관리",
+    admTabSync: "☁️ DB · 이관",
+    admTabGate: "🔐 입장 잠금",
+    admStatMemos: "클라우드 메모",
+    admStatPins: "클라우드 핀",
+    admStatPhotos: "클라우드 사진",
+    admSearchPh: "작성자 · 제목 · 역 검색...",
+    admNoItems: "표시할 게시물이 없습니다.",
+    admSyncTitle: "☁️ Supabase 실시간 연동 상태",
+    admMigrateBtn: "⬆ 기존 로컬(v2.07) 메모·핀을 클라우드로 일괄 업로드",
+    admMigrateNone: "업로드할 로컬 전용 항목이 없습니다. (모두 클라우드에 동기화됨)",
+    admMigrateDone: "✅ 로컬 항목 {n}건을 클라우드 DB로 이관했습니다!",
+    admBackupTitle: "📦 클라우드 스냅샷 백업",
+    admBackupDesc: "현재 Supabase DB의 모든 메모와 커스텀 핀을 JSON 파일로 내려받습니다.",
+    admBackupBtn: "⬇ 전체 클라우드 JSON 내려받기",
+    admRefreshBtn: "🔄 DB 새로고침",
+    admLogoutBtn: "로그아웃",
+    admOpenShort: "🛡 관리"
+  },
+  en: {
+    cloudConnecting: "🔄 Syncing Supabase Cloud...",
+    cloudOk: "☁️ Supabase Live ({m} notes · {p} pins)",
+    cloudOffline: "📴 Offline cache mode (auto-syncs when online)",
+    cloudRefreshBtn: "🔄 Refresh",
+    savingCloud: "☁️ Saving to Cloud...",
+    errCloudSave: "Failed to save to Supabase Cloud. Check your connection.",
+    errCloudNet: "Server communication error.",
+    errServerDel: "Server rejected deletion. Verify your admin session.",
+    confirmAdminDel: "Permanently delete [{t}] from Supabase Cloud DB?",
+    admLoginTitle: "🛡 Admin Server Login (Supabase Auth)",
+    admLoginDesc: "Sign in with your Supabase admin email & password. Only server-authenticated admins can moderate posts or open the Admin Center.",
+    admLoginSubmit: "🔓 Sign In as Admin",
+    admLoggingIn: "🔄 Authenticating...",
+    admLoginFail: "Invalid admin email or password.",
+    admCenterTitle: "🛡 Admin Center (Supabase Server Auth)",
+    admTabMod: "📋 Moderation",
+    admTabSync: "☁️ DB & Migrate",
+    admTabGate: "🔐 Access Gate",
+    admStatMemos: "Cloud Notes",
+    admStatPins: "Cloud Pins",
+    admStatPhotos: "Cloud Photos",
+    admSearchPh: "Search author, title, station...",
+    admNoItems: "No matching records.",
+    admSyncTitle: "☁️ Supabase Live Connection",
+    admMigrateBtn: "⬆ Upload Legacy Local Notes & Pins to Cloud",
+    admMigrateNone: "No local-only records to migrate.",
+    admMigrateDone: "✅ Migrated {n} local records to Supabase Cloud!",
+    admBackupTitle: "📦 Cloud Snapshot Backup",
+    admBackupDesc: "Download all current Supabase DB notes and custom pins as JSON.",
+    admBackupBtn: "⬇ Export Cloud JSON",
+    admRefreshBtn: "🔄 Refresh DB",
+    admLogoutBtn: "Sign Out",
+    admOpenShort: "🛡 Admin"
+  },
+  ja: {
+    cloudConnecting: "🔄 Supabaseクラウド同期中...",
+    cloudOk: "☁️ Supabaseリアルタイム連携 ({m}メモ・{p}ピン)",
+    cloudOffline: "📴 オフラインキャッシュモード（通信復帰時に同期）",
+    cloudRefreshBtn: "🔄 更新",
+    savingCloud: "☁️ クラウド保存中...",
+    errCloudSave: "クラウド保存に失敗しました。通信環境をご確認ください。",
+    errCloudNet: "サーバー通信エラーが発生しました。",
+    errServerDel: "サーバー側で削除が拒否されました。管理者ログインを確認してください。",
+    confirmAdminDel: "管理者権限で [{t}] をサーバーDBから完全削除しますか？",
+    admLoginTitle: "🛡 管理者サーバーログイン (Supabase Auth)",
+    admLoginDesc: "Supabaseに登録した管理者メールアドレスとパスワードで認証します。",
+    admLoginSubmit: "🔓 管理者ログイン",
+    admLoggingIn: "🔄 認証中...",
+    admLoginFail: "メールアドレスまたはパスワードが正しくありません。",
+    admCenterTitle: "🛡 管理者センター (Supabase Server Auth)",
+    admTabMod: "📋 投稿管理",
+    admTabSync: "☁️ DB・移行",
+    admTabGate: "🔐 入室ロック",
+    admStatMemos: "クラウドメモ",
+    admStatPins: "クラウドピン",
+    admStatPhotos: "クラウド写真",
+    admSearchPh: "作成者・タイトル・駅名で検索...",
+    admNoItems: "該当する投稿はありません。",
+    admSyncTitle: "☁️ Supabaseリアルタイム連携状態",
+    admMigrateBtn: "⬆ ローカル(v2.07)のメモ・ピンをクラウドへ一括移行",
+    admMigrateNone: "移行対象のローカルデータはありません。",
+    admMigrateDone: "✅ {n}件のローカルデータをクラウドDBへ移行しました！",
+    admBackupTitle: "📦 クラウドスナップショット",
+    admBackupDesc: "現在のSupabase DB上の全メモとピンをJSON出力します。",
+    admBackupBtn: "⬇ クラウドJSON出力",
+    admRefreshBtn: "🔄 DB更新",
+    admLogoutBtn: "ログアウト",
+    admOpenShort: "🛡 管理"
+  },
+  "zh-CN": {
+    cloudConnecting: "🔄 正在同步 Supabase 云端...",
+    cloudOk: "☁️ Supabase 实时同步 ({m}笔记 · {p}标记)",
+    cloudOffline: "📴 离线缓存模式（联网后自动同步）",
+    cloudRefreshBtn: "🔄 刷新",
+    savingCloud: "☁️ 正在保存到云端...",
+    errCloudSave: "云端保存失败，请检查网络连接。",
+    errCloudNet: "服务器通信出错。",
+    errServerDel: "服务器拒绝删除，请检查管理员登录状态。",
+    confirmAdminDel: "确认以管理员权限从云端数据库永久删除 [{t}] 吗？",
+    admLoginTitle: "🛡 管理员服务器登录 (Supabase Auth)",
+    admLoginDesc: "请使用在 Supabase 中创建的管理员邮箱与密码登录。",
+    admLoginSubmit: "🔓 管理员验证登录",
+    admLoggingIn: "🔄 正在验证...",
+    admLoginFail: "邮箱或密码不正确。",
+    admCenterTitle: "🛡 管理员中心 (Supabase Server Auth)",
+    admTabMod: "📋 内容管理",
+    admTabSync: "☁️ 数据库与迁移",
+    admTabGate: "🔐 访问密码",
+    admStatMemos: "云端笔记",
+    admStatPins: "云端标记",
+    admStatPhotos: "云端图片",
+    admSearchPh: "搜索作者、标题、车站...",
+    admNoItems: "没有符合条件的记录。",
+    admSyncTitle: "☁️ Supabase 实时连接状态",
+    admMigrateBtn: "⬆ 将本地旧版(v2.07)笔记与标记批量上传至云端",
+    admMigrateNone: "没有需要迁移的本地数据。",
+    admMigrateDone: "✅ 已将 {n} 条本地数据迁移至 Supabase 云端！",
+    admBackupTitle: "📦 云端数据快照备份",
+    admBackupDesc: "将当前 Supabase 数据库中的全部笔记与标记导出为 JSON。",
+    admBackupBtn: "⬇ 导出全部云端 JSON",
+    admRefreshBtn: "🔄 刷新DB",
+    admLogoutBtn: "退出管理",
+    admOpenShort: "🛡 管理"
+  },
+  "zh-TW": {
+    cloudConnecting: "🔄 正在同步 Supabase 雲端...",
+    cloudOk: "☁️ Supabase 即時同步 ({m}筆記 · {p}圖釘)",
+    cloudOffline: "📴 離線快取模式（連線後自動同步）",
+    cloudRefreshBtn: "🔄 重新整理",
+    savingCloud: "☁️ 正在儲存至雲端...",
+    errCloudSave: "雲端儲存失敗，請檢查網路連線。",
+    errCloudNet: "伺服器通訊發生錯誤。",
+    errServerDel: "伺服器拒絕刪除，請確認管理員登入狀態。",
+    confirmAdminDel: "確定以管理員權限從雲端資料庫永久刪除 [{t}] 嗎？",
+    admLoginTitle: "🛡 管理員伺服器登入 (Supabase Auth)",
+    admLoginDesc: "請使用於 Supabase 建立之管理員信箱與密碼登入。",
+    admLoginSubmit: "🔓 管理員驗證登入",
+    admLoggingIn: "🔄 驗證中...",
+    admLoginFail: "信箱或密碼不正確。",
+    admCenterTitle: "🛡 管理員中心 (Supabase Server Auth)",
+    admTabMod: "📋 內容管理",
+    admTabSync: "☁️ 資料庫與遷移",
+    admTabGate: "🔐 存取密碼",
+    admStatMemos: "雲端筆記",
+    admStatPins: "雲端圖釘",
+    admStatPhotos: "雲端照片",
+    admSearchPh: "搜尋作者、標題、車站...",
+    admNoItems: "沒有符合條件的項目。",
+    admSyncTitle: "☁️ Supabase 即時連線狀態",
+    admMigrateBtn: "⬆ 將本機舊版(v2.07)筆記與圖釘批次上傳至雲端",
+    admMigrateNone: "沒有需要遷移的本機資料。",
+    admMigrateDone: "✅ 已將 {n} 筆本機資料遷移至 Supabase 雲端！",
+    admBackupTitle: "📦 雲端資料快照備份",
+    admBackupDesc: "將目前 Supabase 資料庫中的全部筆記與圖釘匯出為 JSON。",
+    admBackupBtn: "⬇ 匯出全部雲端 JSON",
+    admRefreshBtn: "🔄 更新DB",
+    admLogoutBtn: "登出管理",
+    admOpenShort: "🛡 管理"
+  }
+};
+const v3 = k => (V3_I18N[state.lang] && V3_I18N[state.lang][k]) || V3_I18N.ko[k] || k;
+
+const SB_ADMIN_STORAGE = "soya_v30_sb_admin";
+const sbState = {
+  online: false,
+  lastSync: null,
+  session: null // { access_token, refresh_token, expires_at, email }
+};
+
+function isUuid(id) {
+  return typeof id === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+}
+
+function formatCloudIsoToJst(isoStr) {
+  try {
+    const dt = new Date(isoStr);
+    if (isNaN(dt.getTime())) return "";
+    const jst = new Date(dt.getTime() + 9 * 3600000);
+    return `${jst.getUTCFullYear()}-${String(jst.getUTCMonth()+1).padStart(2,"0")}-${String(jst.getUTCDate()).padStart(2,"0")} ${String(jst.getUTCHours()).padStart(2,"0")}:${String(jst.getUTCMinutes()).padStart(2,"0")}`;
+  } catch { return ""; }
+}
+
+function sbHeaders(extra, useAuth) {
+  const h = Object.assign({ "apikey": SUPABASE_CONFIG.key }, extra || {});
+  if (useAuth && sbState.session && sbState.session.access_token) {
+    h["Authorization"] = "Bearer " + sbState.session.access_token;
+  } else if (SUPABASE_CONFIG.key.startsWith("eyJ")) {
+    h["Authorization"] = "Bearer " + SUPABASE_CONFIG.key;
+  }
+  return h;
+}
+
+function setCloudStatus(mode) {
+  const bar = document.getElementById("cloudStatusBar");
+  const txt = document.getElementById("cloudStatusText");
+  if (!bar || !txt) return;
+  if (mode === "loading") {
+    bar.className = "cloud-bar";
+    txt.textContent = v3("cloudConnecting");
+  } else if (mode === "ok") {
+    bar.className = "cloud-bar ok";
+    txt.textContent = v3("cloudOk").replace("{m}", String(state.memos.length)).replace("{p}", String(state.pins.length));
+  } else {
+    bar.className = "cloud-bar offline";
+    txt.textContent = v3("cloudOffline");
+  }
+}
+
+function saveSbAdminSession(sess) {
+  sbState.session = sess;
+  if (sess) {
+    safeSessionSet(SB_ADMIN_STORAGE, JSON.stringify(sess));
+    state.adminLoggedIn = true;
+  } else {
+    safeSessionRemove(SB_ADMIN_STORAGE);
+    state.adminLoggedIn = false;
+  }
+  syncAdminUi();
+}
+
+function clearSbAdminSession() {
+  saveSbAdminSession(null);
+}
+
+async function restoreSbAdminSession() {
+  const raw = safeSessionGet(SB_ADMIN_STORAGE);
+  if (!raw) { saveSbAdminSession(null); return; }
+  try {
+    const sess = JSON.parse(raw);
+    if (!sess || !sess.access_token || !sess.refresh_token) { saveSbAdminSession(null); return; }
+    sbState.session = sess;
+    if (Date.now() > Number(sess.expires_at || 0) - 60000) {
+      const ok = await refreshSbAdminToken();
+      if (!ok) { saveSbAdminSession(null); return; }
+    } else {
+      state.adminLoggedIn = true;
+      syncAdminUi();
+    }
+    renderMemos();
+  } catch {
+    saveSbAdminSession(null);
+  }
+}
+
+async function refreshSbAdminToken() {
+  if (!sbState.session || !sbState.session.refresh_token) return false;
+  try {
+    const res = await fetch(`${SUPABASE_CONFIG.url}/auth/v1/token?grant_type=refresh_token`, {
+      method: "POST",
+      headers: sbHeaders({ "Content-Type": "application/json" }, false),
+      body: JSON.stringify({ refresh_token: sbState.session.refresh_token })
+    });
+    if (!res.ok) return false;
+    const data = await res.json();
+    if (!data.access_token) return false;
+    saveSbAdminSession({
+      access_token: data.access_token,
+      refresh_token: data.refresh_token || sbState.session.refresh_token,
+      expires_at: Date.now() + (Number(data.expires_in) || 3600) * 1000,
+      email: (data.user && data.user.email) || sbState.session.email || ""
+    });
+    return true;
+  } catch { return false; }
+}
+
+async function ensureAdminJwt() {
+  if (!sbState.session || !sbState.session.access_token) return false;
+  if (Date.now() > Number(sbState.session.expires_at || 0) - 60000) {
+    const ok = await refreshSbAdminToken();
+    if (!ok) {
+      clearSbAdminSession();
+      renderMemos();
+      return false;
+    }
+  }
+  return true;
+}
+
+async function sbAdminLogin(email, password) {
+  const res = await fetch(`${SUPABASE_CONFIG.url}/auth/v1/token?grant_type=password`, {
+    method: "POST",
+    headers: sbHeaders({ "Content-Type": "application/json" }, false),
+    body: JSON.stringify({ email, password })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.access_token) {
+    throw new Error(data.error_description || data.msg || v3("admLoginFail"));
+  }
+  saveSbAdminSession({
+    access_token: data.access_token,
+    refresh_token: data.refresh_token || "",
+    expires_at: Date.now() + (Number(data.expires_in) || 3600) * 1000,
+    email: (data.user && data.user.email) || email
+  });
+  renderMemos();
+  renderCustomPins();
+}
+
+async function sbAdminLogout() {
+  try {
+    if (sbState.session && sbState.session.access_token) {
+      await fetch(`${SUPABASE_CONFIG.url}/auth/v1/logout`, {
+        method: "POST",
+        headers: sbHeaders({}, true)
+      });
+    }
+  } catch {}
+  clearSbAdminSession();
+  closeModalById("pwModal");
+  renderMemos();
+  renderCustomPins();
+}
+
+function mapCloudMemo(row) {
+  return sanitizeMemo({
+    id: row.id,
+    stationId: row.station_id,
+    author: row.author,
+    title: row.title,
+    text: row.text,
+    url: row.url || "",
+    img: row.img_url || "",
+    createdAt: formatCloudIsoToJst(row.created_at)
+  });
+}
+
+function mapCloudPin(row) {
+  return sanitizePin({
+    id: row.id,
+    lat: row.lat,
+    lng: row.lng,
+    author: row.author,
+    title: row.title,
+    note: row.note || "",
+    createdAt: formatCloudIsoToJst(row.created_at).slice(0, 10)
+  });
+}
+
+async function syncFromSupabase() {
+  setCloudStatus("loading");
+  try {
+    const [mRes, pRes] = await Promise.all([
+      fetch(`${SUPABASE_CONFIG.url}/rest/v1/memos?select=id,station_id,author,title,text,url,img_url,created_at&order=created_at.asc&limit=500`, {
+        headers: sbHeaders({}, false)
+      }),
+      fetch(`${SUPABASE_CONFIG.url}/rest/v1/pins?select=id,lat,lng,author,title,note,created_at&order=created_at.asc&limit=500`, {
+        headers: sbHeaders({}, false)
+      })
+    ]);
+    if (!mRes.ok || !pRes.ok) throw new Error(`HTTP ${mRes.status}/${pRes.status}`);
+    const [mRows, pRows] = await Promise.all([mRes.json(), pRes.json()]);
+    const cloudMemos = Array.isArray(mRows) ? mRows.map(mapCloudMemo).filter(Boolean) : [];
+    const cloudPins = Array.isArray(pRows) ? pRows.map(mapCloudPin).filter(Boolean) : [];
+
+    // Keep any unmigrated local-only records (non-UUID) alongside cloud records so nothing is ever lost
+    const localOnlyMemos = state.memos.filter(m => !isUuid(m.id));
+    const localOnlyPins = state.pins.filter(p => !isUuid(p.id));
+    state.memos = [...localOnlyMemos, ...cloudMemos];
+    state.pins = [...localOnlyPins, ...cloudPins];
+    persistState();
+
+    sbState.online = true;
+    sbState.lastSync = new Date();
+    setCloudStatus("ok");
+    renderMemos();
+    renderCustomPins();
+    if (document.getElementById("pwModal").classList.contains("open")) renderAdminCenter();
+  } catch (e) {
+    sbState.online = false;
+    setCloudStatus("offline");
+  }
+}
+
+async function sbUploadPhoto(blob) {
+  const bytes = new Uint8Array(8);
+  if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+  const rand = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+  const filePath = `${state.date}/${Date.now()}_${rand}.jpg`;
+  const res = await fetch(`${SUPABASE_CONFIG.url}/storage/v1/object/${SUPABASE_CONFIG.bucket}/${filePath}`, {
+    method: "POST",
+    headers: sbHeaders({ "Content-Type": "image/jpeg", "x-upsert": "false" }, true),
+    body: blob
+  });
+  if (!res.ok) {
+    const errTxt = await res.text().catch(() => String(res.status));
+    throw new Error(`Storage ${res.status}: ${errTxt.slice(0, 80)}`);
+  }
+  return `${SUPABASE_CONFIG.url}/storage/v1/object/public/${SUPABASE_CONFIG.bucket}/${filePath}`;
+}
+
+async function sbDeleteStoragePhoto(imgUrl) {
+  const prefix = `${SUPABASE_CONFIG.url}/storage/v1/object/public/${SUPABASE_CONFIG.bucket}/`;
+  if (typeof imgUrl !== "string" || !imgUrl.startsWith(prefix)) return;
+  const objPath = imgUrl.slice(prefix.length);
+  if (!objPath) return;
+  try {
+    await fetch(`${SUPABASE_CONFIG.url}/storage/v1/object/${SUPABASE_CONFIG.bucket}/${objPath}`, {
+      method: "DELETE",
+      headers: sbHeaders({}, true)
+    });
+  } catch {}
+}
+
+async function sbInsertMemo(payload) {
+  const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/memos`, {
+    method: "POST",
+    headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=representation" }, false),
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) {
+    const errTxt = await res.text().catch(() => String(res.status));
+    throw new Error(`DB ${res.status}: ${errTxt.slice(0, 80)}`);
+  }
+  const rows = await res.json();
+  const mapped = Array.isArray(rows) && rows[0] ? mapCloudMemo(rows[0]) : null;
+  if (!mapped) throw new Error("Empty DB response");
+  return mapped;
+}
+
+async function sbInsertPin(payload) {
+  const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/pins`, {
+    method: "POST",
+    headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=representation" }, false),
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) {
+    const errTxt = await res.text().catch(() => String(res.status));
+    throw new Error(`DB ${res.status}: ${errTxt.slice(0, 80)}`);
+  }
+  const rows = await res.json();
+  const mapped = Array.isArray(rows) && rows[0] ? mapCloudPin(rows[0]) : null;
+  if (!mapped) throw new Error("Empty DB response");
+  return mapped;
+}
+
+async function sbDeleteWithPass(kind, id, pw) {
+  const fn = kind === "memo" ? "delete_memo_with_pass" : "delete_pin_with_pass";
+  const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/rpc/${fn}`, {
+    method: "POST",
+    headers: sbHeaders({ "Content-Type": "application/json" }, false),
+    body: JSON.stringify({ p_id: id, p_pass: pw })
+  });
+  if (!res.ok) throw new Error(`RPC ${res.status}`);
+  const result = await res.json();
+  return result === true;
+}
+
+async function sbAdminDelete(kind, target) {
+  if (!(await ensureAdminJwt())) return false;
+  const tbl = kind === "memo" ? "memos" : "pins";
+  const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/${tbl}?id=eq.${encodeURIComponent(target.id)}`, {
+    method: "DELETE",
+    headers: sbHeaders({ "Prefer": "return=representation" }, true)
+  });
+  if (!res.ok) return false;
+  const deleted = await res.json().catch(() => []);
+  if (!Array.isArray(deleted) || deleted.length === 0) return false;
+  if (kind === "memo" && target.img) {
+    await sbDeleteStoragePhoto(target.img);
+  }
+  return true;
+}
+
+function sbDeleteRecord() {} // marker
+
+// Admin Center Dashboard Rendering
+function renderAdminCenter() {
+  const acctEl = document.getElementById("admCenterAccount");
+  if (acctEl) {
+    acctEl.textContent = sbState.session && sbState.session.email
+      ? `🔓 ${sbState.session.email}`
+      : "🔓 Admin";
+  }
+  const cloudMemos = state.memos.filter(m => isUuid(m.id));
+  const cloudPins = state.pins.filter(p => isUuid(p.id));
+  const cloudPhotos = cloudMemos.filter(m => !!m.img).length;
+
+  document.getElementById("admStatMemos").textContent = String(cloudMemos.length);
+  document.getElementById("admStatPins").textContent = String(cloudPins.length);
+  document.getElementById("admStatPhotos").textContent = String(cloudPhotos);
+
+  // Sync info tab
+  const localMemosCnt = state.memos.length - cloudMemos.length;
+  const localPinsCnt = state.pins.length - cloudPins.length;
+  document.getElementById("admSyncInfo").innerHTML = `
+    <div>Endpoint: <strong>${escapeHtml(SUPABASE_CONFIG.url)}</strong></div>
+    <div>Bucket: <strong>${escapeHtml(SUPABASE_CONFIG.bucket)}</strong> · Status: <strong style="color:${sbState.online ? "#34d399" : "#f59e0b"}">${sbState.online ? "ONLINE" : "OFFLINE"}</strong></div>
+    <div>Last Sync: ${sbState.lastSync ? escapeHtml(sbState.lastSync.toLocaleTimeString()) : "-"} · Local Unmigrated: ${localMemosCnt}M / ${localPinsCnt}P</div>
+  `;
+
+  // Moderation list
+  const q = (document.getElementById("admSearchInput").value || "").trim().toLowerCase();
+  const listEl = document.getElementById("admModList");
+  listEl.innerHTML = "";
+
+  const combined = [
+    ...state.memos.map(m => ({
+      kind: "memo", id: m.id, title: m.title, author: m.author,
+      sub: `${m.stationId === "general" ? "General" : (STATIONS[m.stationId]?.jp || m.stationId)} · ${m.createdAt}${m.img ? " · 🖼" : ""}${isUuid(m.id) ? " · ☁️" : " · 💾"}`,
+      body: m.text
+    })),
+    ...state.pins.map(p => ({
+      kind: "pin", id: p.id, title: p.title, author: p.author,
+      sub: `📌 ${p.lat.toFixed(4)}, ${p.lng.toFixed(4)} · ${p.createdAt}${isUuid(p.id) ? " · ☁️" : " · 💾"}`,
+      body: p.note
+    }))
+  ].reverse().filter(x => !q || `${x.title} ${x.author} ${x.sub} ${x.body}`.toLowerCase().includes(q));
+
+  if (!combined.length) {
+    listEl.innerHTML = `<p style="text-align:center;color:#94a3b8;padding:16px 6px;font-size:11.5px;">${escapeHtml(v3("admNoItems"))}</p>`;
+    return;
+  }
+
+  combined.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "adm-item-row";
+    row.innerHTML = `
+      <div class="adm-item-meta">
+        <strong>${item.kind === "memo" ? "📝" : "📌"} ${escapeHtml(item.title)}</strong>
+        <small>${escapeHtml(item.author)} · ${escapeHtml(item.sub)}</small>
+      </div>
+      <button type="button" class="mini-btn danger" data-adm-del-kind="${item.kind}" data-adm-del-id="${escapeAttr(item.id)}">${escapeHtml(t("deleteBtn"))}</button>
+    `;
+    listEl.appendChild(row);
+  });
+
+  listEl.querySelectorAll("[data-adm-del-id]").forEach(btn => {
+    btn.addEventListener("click", () => deleteProtectedItem(btn.dataset.admDelKind, btn.dataset.admDelId));
+  });
+}
+
+// Wire Admin Login Form
+document.getElementById("adminLoginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = document.getElementById("admEmail").value.trim();
+  const pw = document.getElementById("admPassword").value;
+  const msg = document.getElementById("admLoginMsg");
+  const btn = document.getElementById("btnAdmLoginSubmit");
+  if (!email || !pw) return;
+
+  btn.disabled = true;
+  btn.textContent = v3("admLoggingIn");
+  msg.textContent = "";
+  try {
+    await sbAdminLogin(email, pw);
+    closeModalById("adminLoginModal");
+    e.target.reset();
+    openAdminCenterModal();
+  } catch (err) {
+    msg.className = "pw-msg err";
+    msg.textContent = v3("admLoginFail");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = v3("admLoginSubmit");
+  }
+});
+
+// Wire Admin Center Tabs & Actions
+document.querySelectorAll(".adm-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".adm-tab").forEach(x => x.classList.remove("active"));
+    tab.classList.add("active");
+    const target = tab.dataset.admTab;
+    document.getElementById("admPaneMod").style.display = target === "mod" ? "block" : "none";
+    document.getElementById("admPaneSync").style.display = target === "sync" ? "block" : "none";
+    document.getElementById("admPaneGate").style.display = target === "gate" ? "block" : "none";
+    renderAdminCenter();
+  });
+});
+
+document.getElementById("admSearchInput").addEventListener("input", renderAdminCenter);
+document.getElementById("btnCloudRefresh").addEventListener("click", syncFromSupabase);
+document.getElementById("btnAdmCenterRefresh").addEventListener("click", syncFromSupabase);
+document.getElementById("btnAdmCenterLogout").addEventListener("click", sbAdminLogout);
+document.getElementById("btnAdmExportCloud").addEventListener("click", () => document.getElementById("btnExportJson").click());
+
+// One-Click Migrate Legacy Local Records -> Supabase Cloud
+document.getElementById("btnMigrateLocalToCloud").addEventListener("click", async () => {
+  const msg = document.getElementById("admMigrateMsg");
+  const localMemos = state.memos.filter(m => !isUuid(m.id));
+  const localPins = state.pins.filter(p => !isUuid(p.id));
+  if (!localMemos.length && !localPins.length) {
+    msg.className = "pw-msg ok";
+    msg.textContent = v3("admMigrateNone");
+    return;
+  }
+  const btn = document.getElementById("btnMigrateLocalToCloud");
+  btn.disabled = true;
+  let uploaded = 0;
+  try {
+    for (const m of localMemos) {
+      let imgUrl = m.img || "";
+      if (imgUrl.startsWith("data:image/")) {
+        const res = await fetch(imgUrl);
+        const blob = await res.blob();
+        imgUrl = await sbUploadPhoto(blob);
+      }
+      const passRec = m.passHash && m.passSalt ? { passSalt: m.passSalt, passHash: m.passHash } : await makePassRecord(newId("mig"));
+      await sbInsertMemo({
+        station_id: m.stationId || "general",
+        author: m.author,
+        title: m.title,
+        text: m.text,
+        url: m.url || "",
+        img_url: imgUrl,
+        pass_salt: passRec.passSalt,
+        pass_hash: passRec.passHash
+      });
+      uploaded++;
+    }
+    for (const p of localPins) {
+      const passRec = p.passHash && p.passSalt ? { passSalt: p.passSalt, passHash: p.passHash } : await makePassRecord(newId("mig"));
+      await sbInsertPin({
+        lat: p.lat, lng: p.lng,
+        author: p.author, title: p.title, note: p.note || "",
+        pass_salt: passRec.passSalt, pass_hash: passRec.passHash
+      });
+      uploaded++;
+    }
+    // Remove migrated local-only copies before re-syncing
+    state.memos = state.memos.filter(m => isUuid(m.id));
+    state.pins = state.pins.filter(p => isUuid(p.id));
+    await syncFromSupabase();
+    msg.className = "pw-msg ok";
+    msg.textContent = v3("admMigrateDone").replace("{n}", String(uploaded));
+  } catch (err) {
+    msg.className = "pw-msg err";
+    msg.textContent = v3("errCloudSave") + (err && err.message ? ` (${err.message})` : "");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+function applyV3I18n() {
+  document.getElementById("btnCloudRefresh").textContent = v3("cloudRefreshBtn");
+  document.getElementById("btnOpenAdminCenter").textContent = v3("admOpenShort");
+  document.getElementById("admLoginTitle").textContent = v3("admLoginTitle");
+  document.getElementById("admLoginDesc").textContent = v3("admLoginDesc");
+  document.getElementById("btnAdmLoginSubmit").textContent = v3("admLoginSubmit");
+  document.getElementById("pwModalTitle").textContent = v3("admCenterTitle");
+  document.getElementById("admTabMod").textContent = v3("admTabMod");
+  document.getElementById("admTabSync").textContent = v3("admTabSync");
+  document.getElementById("admTabGate").textContent = v3("admTabGate");
+  document.getElementById("admLblStatMemos").textContent = v3("admStatMemos");
+  document.getElementById("admLblStatPins").textContent = v3("admStatPins");
+  document.getElementById("admLblStatPhotos").textContent = v3("admStatPhotos");
+  document.getElementById("admSearchInput").placeholder = v3("admSearchPh");
+  document.getElementById("admSyncTitle").textContent = v3("admSyncTitle");
+  document.getElementById("btnMigrateLocalToCloud").textContent = v3("admMigrateBtn");
+  document.getElementById("admBackupTitle").textContent = v3("admBackupTitle");
+  document.getElementById("admBackupDesc").textContent = v3("admBackupDesc");
+  document.getElementById("btnAdmExportCloud").textContent = v3("admBackupBtn");
+  document.getElementById("btnAdmCenterRefresh").textContent = v3("admRefreshBtn");
+  document.getElementById("btnAdmCenterLogout").textContent = v3("admLogoutBtn");
+  setCloudStatus(sbState.online ? "ok" : "offline");
+}
+
+document.getElementById("langSelect").addEventListener("change", applyV3I18n);
+document.getElementById("gateLangSelect").addEventListener("change", applyV3I18n);
+applyV3I18n();
+
 // Bootstrap Gate (S3: Zero map/data render until authenticated)
 applyGateI18n();
 if (isPersistedUnlockValid()) {
@@ -5376,6 +6751,5 @@ if (isPersistedUnlockValid()) {
 }
 
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7218f52fdeaa0dd',t:'MTc5ODYzOTExMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7218f52fdeaa0dd',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
